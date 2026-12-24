@@ -337,9 +337,9 @@
 
   function result(hit) {
     const unit = find(hit.chapter);
-    const a = link(`cat ${path(unit)}`, finder.show(hit.title, 'name'), 'hit');
+    const a = link(`cat ${path(unit)}`, node('span', { className: 'where' }, `${file(unit)}:${hit.number}`), 'hit');
     a.dataset.at = hit.id;
-    a.append(node('span', { className: 'number' }, String(hit.number)), finder.show(hit.line, 'line'));
+    a.append(finder.show(hit.line, 'line'));
     return node('li', {}, a);
   }
 
