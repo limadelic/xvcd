@@ -127,7 +127,7 @@
     return out;
   }
 
-  const FORTUNES = ['Yeah, well, that is just, like, your opinion, man.', 'Sometimes you eat the bar, and sometimes the bar eats you.', 'A silo that asks is a silo that does not abide.', 'Strikes and gutters, ups and downs.', 'There is no spoon. There is a white russian.'];
+  const FORTUNES = ['Yeah, well, that is just, like, your opinion, man.', 'Sometimes you eat the bar, and sometimes the bar eats you.', 'A dude that asks is a dude that does not abide.', 'Strikes and gutters, ups and downs.', 'There is no spoon. There is a white russian.'];
   const quote = text => () => line(text);
   const EGGS = {
     abide: quote('The dude abides.'),
@@ -139,7 +139,7 @@
     sudo: quote('Careful, man, there is a beverage here.'),
     vim: quote('You are out of your element. This shell is read-only.'),
     emacs: quote('This aggression will not stand, man.'),
-    red: () => line('You stay in the shell. ', link('ls silos', 'ls silos')),
+    red: () => line('You stay in the shell. ', link('ls dudes', 'ls dudes')),
     pwd: () => line('/home/dude' + (cwd ? '/' + cwd : '')),
     date: () => line(new Date().toString()),
     uptime: quote('up since 1998, load average: 0.00, 0.00, 0.00'),
@@ -172,8 +172,8 @@
   }
 
   const help = () => node('dl', { className: 'help' }, ...[
-    ['ls', 'list the files'], ['ls silos', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
-    ['next', 'read the next file'], ['prev', 'read the file before'], ['grep silo', 'find a word'], ['/silo', 'search in the file pane'],
+    ['ls', 'list the files'], ['ls dudes', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
+    ['next', 'read the next file'], ['prev', 'read the file before'], ['grep dude', 'find a word'], ['/dude', 'search in the file pane'],
     ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
