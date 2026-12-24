@@ -5,19 +5,16 @@ A long-running background session with one job.
 A bounded context with one don.
 
 ### Don
-The boss of a dom.
-
-### Core
-A dude for one activity of a dom.
+The boss of a dom. It belongs to that one dom, and it is forked: a fork takes all of its don and adds one feature.
 
 ### Solo
-A dude that has only one of its kind.
+A singleton. There is only one of it, and it has no forks.
 
 ### Idol
-A persona for a role, which changes to fit its dom.
+A prototype. Each dom gets its own clone, which adapts to that dom.
 
 ### Fork
-A copy of a dude for one feature, shown as `core ⑂ fork`.
+A dude that takes all of its don and adds one feature, shown as `don ⑂ fork`.
 
 ### Minion
 The default sub of a dude. It does the legwork: read, search, run and write.
@@ -59,7 +56,7 @@ A script that Claude Code runs at a fixed event, like the start of a session.
 When the context is full, Claude Code cuts it to a summary.
 
 ### Kind
-The type of a dude or a file, like core, fork or local. Each kind has its own rules.
+The type of a dude or a file, like don, fork or local. Each kind has its own rules.
 
 ### Key
 The first words of a row, before the colon. A section uses a key one time.
