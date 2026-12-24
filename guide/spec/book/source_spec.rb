@@ -10,21 +10,21 @@ describe Book::Source do
   let(:units) { sut.units }
   let(:kinds) { units.map { |unit| [unit.kind, unit.id] } }
 
-  it 'lists the preface, then each part with its patterns' do
+  it 'lists each part with its patterns, also those with no text' do
     expect(kinds).to eq(
       [
-        %w[preface preface], %w[part orders], %w[pattern observer],
-        %w[part flow], %w[pattern mediator]
+        %w[part orders], %w[pattern observer], %w[pattern visitor],
+        %w[part flow], %w[pattern mediator], %w[part end]
       ]
     )
   end
 
   it 'gives each unit one page per --- piece of its file, and a part a list' do
-    expect(units.map { |unit| unit.pages.size }).to eq([2, 2, 2, 2, 1])
+    expect(units.map { |unit| unit.pages.size }).to eq([2, 2, 0, 2, 1, 0])
   end
 
   it 'gives a part a second page that lists its patterns' do
-    expect(units[1].pages.last).to include(
+    expect(units[0].pages.last).to include(
       '<a href="#observer">', '<span class="number">8</span>'
     )
   end
@@ -36,7 +36,7 @@ describe Book::Source do
         "# Extra #{i}\n\nMore.\n"
       )
     end
-    expect(units[1].pages.count { |page| page.include?('<ul>') }).to eq(2)
+    expect(units[0].pages.count { |page| page.include?('<ul>') }).to eq(2)
   end
 
   it 'starts every unit on a left page' do
@@ -45,12 +45,12 @@ describe Book::Source do
 
   it 'names each unit by the heading of its file' do
     expect(units.map(&:name)).to eq(
-      %w[Preface Orders Observer Flow Mediator]
+      %w[Orders Observer Visitor Flow Mediator End]
     )
   end
 
   it 'makes [[Names]] links to their patterns' do
-    expect(units[2].pages[1]).to include('<a href="#mediator">Mediator</a>')
+    expect(units[1].pages[1]).to include('<a href="#mediator">Mediator</a>')
   end
 
   it 'stops on an unknown [[name]] in a doc file that is no part or pattern' do

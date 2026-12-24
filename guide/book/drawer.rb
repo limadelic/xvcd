@@ -3,9 +3,7 @@ require_relative 'line'
 
 module Book
   class Drawer
-    HOME = '<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/>' \
-      '<path d="M10 20v-5h4v5"/>'.freeze
-    INDEX = '<path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/>'.freeze
+    MENU = '<path d="M4 7h16M4 12h16M4 17h16"/>'.freeze
 
     def initialize(units, numbers)
       @units = units
@@ -17,14 +15,9 @@ module Book
         <aside id="drawer" hidden>
         <div class="scrim"></div>
         <button type="button" aria-expanded="false"
-          aria-controls="drawer_panel" aria-label="Contents and index">
-          <span></span><span></span><span></span></button>
+          aria-controls="drawer_panel" aria-label="Contents">#{icon(MENU)}</button>
         <nav id="drawer_panel" tabindex="-1" data-end="#{end_id}">
-        <div class="icons">
-        <a href="#cover" aria-label="Cover" title="Cover">#{icon(HOME)}</a>
-        <a href="##{index_id}" aria-label="Index" title="Index">#{icon(INDEX)}</a>
-        </div>
-        <div class="list">#{groups}</div>
+        <div class="list"><a class="front" href="#cover">Cover</a>#{groups}</div>
         </nav>
         </aside>
       HTML
@@ -34,16 +27,12 @@ module Book
 
     def icon(paths)
       %(<svg width="22" height="22" viewBox="0 0 24 24" fill="none") +
-        %( stroke="currentColor" stroke-width="1" stroke-linecap="round") +
+        %( stroke="currentColor" stroke-width="1.5" stroke-linecap="round") +
         %( stroke-linejoin="round" aria-hidden="true">#{paths}</svg>)
     end
 
-    def index_id
-      @units.find { |unit| unit.kind == 'index' }.id
-    end
-
     def end_id
-      @units.find { |unit| unit.kind == 'map' }.id
+      @units.find { |unit| unit.kind == 'glossary' }.id
     end
 
     def groups
@@ -54,8 +43,13 @@ module Book
 
     def group(part, rest)
       entries = rest.take_while { |unit| unit.kind == 'pattern' }
-      %(<section class="group"><h2><a href="##{part.id}">) +
-        %(#{ERB::Util.html_escape(part.name)}</a></h2><ul>#{lines(entries)}</ul></section>)
+      list = entries.empty? ? '' : "<ul>#{lines(entries)}</ul>"
+      %(<section class="group"><h2>#{heading(part)}</h2>#{list}</section>)
+    end
+
+    def heading(part)
+      name = ERB::Util.html_escape(part.name)
+      part.pages.any? ? %(<a href="##{part.id}">#{name}</a>) : name
     end
 
     def lines(units)

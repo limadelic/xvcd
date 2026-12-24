@@ -22,16 +22,16 @@ describe Book::Build do
   let(:numbers) { sections.to_h { |_, id, body| [id, number_of(body)] } }
   let(:book_order) do
     %w[
-      cover title preface preface_2 contents contents_blank orders orders_2
-      observer observer_2 flow flow_2 mediator map glossary index back
+      cover title contents contents_blank orders orders_2
+      observer observer_2 flow flow_2 mediator glossary index back
     ]
   end
   let(:expected_numbers) do
     {
-      'title' => 1, 'preface' => 2, 'preface_2' => 3, 'contents' => 4,
-      'orders' => 6, 'orders_2' => 7, 'observer' => 8, 'observer_2' => 9,
-      'flow' => 10, 'flow_2' => 11, 'mediator' => 12,
-      'map' => 13, 'glossary' => 14, 'index' => 15
+      'title' => 1, 'contents' => 2,
+      'orders' => 4, 'orders_2' => 5, 'observer' => 6, 'observer_2' => 7,
+      'flow' => 8, 'flow_2' => 9, 'mediator' => 10,
+      'glossary' => 11, 'index' => 12
     }
   end
 
@@ -97,18 +97,16 @@ describe Book::Build do
     expect(html).not_to include('[[Mediator]]')
   end
 
-  it 'lists each part and pattern on the contents page with its number' do
+  it 'lists each pattern on the contents page with its number' do
     expect(html).to include(
       '<a href="#mediator"><span class="name">Mediator</span>' \
-      '<span class="number">12</span></a>'
+      '<span class="number">10</span></a>'
     )
   end
 
-  it 'lists the map, glossary and index on the contents page' do
-    expect(html).to include(
-      '<a href="#index"><span class="name">Index</span>' \
-      '<span class="number">15</span></a>'
-    )
+  it 'lists a chapter with no text dim, with no page' do
+    expect(html).to include('<li class="pattern dim" data-id="visitor">')
+    expect(ids).not_to include('visitor')
   end
 
   it 'inlines the book css and js in the template' do
@@ -126,7 +124,7 @@ describe Book::Build do
   it 'puts every pattern line of the contents page in the drawer' do
     drawer = html[%r{<aside.*</aside>}m]
     contents = html[%r{<section class="[^"]*" id="contents">.*?</section>}m]
-    expect(drawer).to include(*contents.scan(/<li class="pattern".*?<\/li>/))
+    expect(drawer).to include(*contents.scan(/<li class="pattern.*?<\/li>/))
   end
 
   it 'puts the theme switch between the book and the drawer' do
@@ -235,7 +233,9 @@ describe Book::Build do
 
     it 'gives each contents line the page number of its page' do
       contents = html.scan(/<section class="[^"]*" id="contents.*?<\/section>/m)
-      lines = contents.join.scan(/href="#([^"]+)".*?class="number">(\d+)</)
+      number = %r{<span class="number">(\d+)<}
+      line = %r{href="#([^"]+)"><span class="name">[^<]+</span>#{number}}
+      lines = contents.join.scan(line)
       expect(lines.size).to be > 20
       expect(lines).to all(satisfy { |id, number| numbers[id] == number.to_i })
     end
@@ -298,7 +298,7 @@ describe Book::Build do
     it 'adds its line to the contents with its page number' do
       expect(html).to include(
         '<a href="#relay"><span class="name">Relay</span>' \
-        '<span class="number">14</span></a>'
+        '<span class="number">12</span></a>'
       )
     end
   end
@@ -327,12 +327,12 @@ describe Book::Build, 'with a link to no pattern' do
   let(:output) { File.join(Dir.mktmpdir('site'), 'index.html') }
 
   it 'stops the build with the name and the file' do
-    BookDocs.write_file(File.join(docs, 'preface.md'), "See [[Nope]].\n")
+    BookDocs.write_file(File.join(docs, 'title.md'), "See [[Nope]].\n")
     sut = described_class.new(
       docs: docs, output: output, edition: '2026-12-22'
     )
     expect { sut.call }.to raise_error(
-      "unknown pattern [[Nope]] in #{File.join(docs, 'preface.md')}"
+      "unknown pattern [[Nope]] in #{File.join(docs, 'title.md')}"
     )
   end
 

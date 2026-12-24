@@ -37,7 +37,7 @@ module Book
     private
 
     def facts
-      facts = { edition: @edition, patterns: '', agents: '', terms: '' }
+      facts = { edition: @edition, chapters: '', terms: '' }
       facts.merge(shell: 'dude').map do |key, value|
         %(<dt>#{key}</dt><dd data-fact="#{key}">#{value}</dd>)
       end.join

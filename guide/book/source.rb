@@ -13,12 +13,12 @@ module Book
 
     def units
       check_links
-      [preface] + parts.flat_map { |dir| part_units(dir) }
+      parts.flat_map { |dir| part_units(dir) }
     end
 
     def names
       @names ||= Dir[File.join(@docs, 'parts', '*', '[0-9]*.md')].to_h do |file|
-        [name_of(raw(file)), id_of(file)]
+        [name_of(raw(file)), (id_of(file) if written?(raw(file)))]
       end
     end
 
@@ -32,31 +32,43 @@ module Book
       Dir[File.join(@docs, '**', '*.md')]
     end
 
-    def preface
-      unit('preface', 'preface', File.join(@docs, 'preface.md'))
-    end
-
     def parts
       Dir[File.join(@docs, 'parts', '*')].sort
     end
 
     def part_units(dir)
-      part = unit('part', id_of(dir), File.join(dir, 'part.md'))
       patterns = patterns(dir)
-      part.pages += PartList.new(patterns, @numbers).pages
-      [part] + patterns
+      [part(dir, patterns)] + patterns
+    end
+
+    def part(dir, patterns)
+      file = File.join(dir, 'part.md')
+      open = patterns.any? { |pattern| pattern.pages.any? }
+      unit('part', id_of(dir), file, open ? part_pages(file, patterns) : [])
+    end
+
+    def part_pages(file, patterns)
+      Pages.from(read(file)) + PartList.new(patterns, @numbers).pages
     end
 
     def patterns(dir)
       Dir[File.join(dir, '[0-9]*.md')].sort.map do |file|
-        unit('pattern', id_of(file), file)
+        unit('pattern', id_of(file), file, chapter(file))
       end
     end
 
-    def unit(kind, id, file)
+    def chapter(file)
+      written?(raw(file)) ? Pages.from(read(file)) : []
+    end
+
+    def written?(text)
+      text.sub(/^# .+$/, '').match?(/\S/)
+    end
+
+    def unit(kind, id, file, pages)
       Unit.new(
         kind: kind, id: id, name: name_of(raw(file)), left: true,
-        pages: Pages.from(read(file))
+        pages: pages
       )
     end
 

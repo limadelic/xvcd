@@ -12,22 +12,23 @@
   const on = () => root.dataset.theme === 'matrix';
   const slug = id => id.replace(/_\d+$/, '');
 
-  const units = [];
-  let dir = '';
-  document.querySelectorAll('#book > .page[id]').forEach(page => {
-    const text = page.querySelector(':scope > .text');
-    const kind = ['part', 'pattern', 'preface', 'map', 'glossary', 'index'].find(k => page.classList.contains(k));
-    if (!text || !kind) return;
-    const id = slug(page.id);
-    const last = units.at(-1);
-    if (last?.id === id) return last.texts.push(text);
-    if (kind === 'part') dir = id;
-    else if (kind !== 'pattern') dir = '';
-    units.push({ id, kind, dir: kind === 'part' ? '' : dir, texts: [text] });
+  const texts = new Map();
+  document.querySelectorAll('#book > .page[id] > .text').forEach(text => {
+    const id = slug(text.parentElement.id);
+    texts.set(id, [...(texts.get(id) ?? []), text]);
   });
 
-  const files = units.filter(u => u.kind !== 'part');
+  let dir = '';
+  const units = [...document.querySelectorAll('#book .contents li')].map(li => {
+    const id = li.dataset.id ?? li.querySelector('a').hash.slice(1);
+    const kind = li.classList.contains('part') ? 'part' : 'pattern';
+    if (kind === 'part') dir = id;
+    return { id, kind, dir: kind === 'part' ? '' : dir, texts: texts.get(id) ?? [] };
+  }).concat(['glossary', 'index'].map(id => ({ id, kind: id, dir: '', texts: texts.get(id) })));
+
   const parts = units.filter(u => u.kind === 'part');
+  const inside = folder => units.filter(u => u.dir === folder && u.kind === 'pattern');
+  const files = units.filter(u => u.kind !== 'part' && u.texts.length);
   const path = u => (u.dir ? u.dir + '/' : '') + u.id + (u.kind === 'part' ? '/' : '.md');
   const names = ['help', 'ls', 'cat', 'cd', 'next', 'prev', 'grep', 'man', 'home', 'split', 'clear', 'exit'];
   const terms = new Map([...document.querySelectorAll('#book dt[id]')].map(dt => [dt.id, dt]));
@@ -71,8 +72,12 @@
     return copy;
   }
 
-  const listing = list => node('div', { className: 'ls' }, ...list.map(u =>
-    link(u.kind === 'part' ? `ls ${u.id}` : `cat ${path(u)}`, u.kind === 'part' ? u.id + '/' : u.id + '.md', u.kind === 'part' ? 'dir' : 'file')));
+  const file = u => u.id + (u.kind === 'part' ? '/' : '.md');
+  const item = u => {
+    if (u.kind === 'part') return link(`ls ${u.id}`, file(u), 'dir');
+    return u.texts.length ? link(`cat ${path(u)}`, file(u), 'file') : node('span', { className: 'dim' }, file(u));
+  };
+  const listing = list => node('div', { className: 'ls' }, ...list.map(item));
 
   function cat(unit) {
     const body = unit.texts.flatMap(t => [...t.children].map(clean));
@@ -86,9 +91,9 @@
 
   function motd() {
     const out = document.getElementById('motd').content.cloneNode(true);
-    const count = { patterns: files.filter(u => u.dir === 'patterns').length, agents: files.filter(u => u.dir === 'agents').length, terms: terms.size };
+    const count = { chapters: files.filter(u => u.dir).length, terms: terms.size };
     Object.entries(count).forEach(([key, n]) => (out.querySelector(`[data-fact="${key}"]`).textContent = n));
-    out.querySelector('.facts').append(line('Tap a name or type a command. ', link('help', 'help'), ' lists them.'), listing(parts.concat(files.filter(u => !u.dir))));
+    out.querySelector('.facts').append(line('Tap a name or type a command. ', link('help', 'help'), ' lists them.'), listing(parts));
     return out;
   }
 
@@ -126,12 +131,11 @@
     bowl,
     rug: () => node('div', {}, node('pre', { className: 'rug' }, RUG.join('\n')), line('It really ties the shell together.')),
     fortune: () => line(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]),
-    ps: () => node('div', { className: 'ps' }, line('  PID  SILO'), ...files.filter(u => u.dir === 'agents').map((u, i) => line(String(1998 + i * 7).padStart(5) + '  ', link(`cat ${path(u)}`, '@' + u.id)))),
     rm: quote('rm: not allowed here. Use mv to /tmp, man.'),
     sudo: quote('Careful, man, there is a beverage here.'),
     vim: quote('You are out of your element. This shell is read-only.'),
     emacs: quote('This aggression will not stand, man.'),
-    red: () => line('You stay in the shell. ', link('ls patterns', 'ls patterns')),
+    red: () => line('You stay in the shell. ', link('ls silos', 'ls silos')),
     pwd: () => line('/home/dude' + (cwd ? '/' + cwd : '')),
     date: () => line(new Date().toString()),
     uptime: quote('up since 1998, load average: 0.00, 0.00, 0.00'),
@@ -140,7 +144,7 @@
   function grep(word) {
     if (!word) return line('usage: grep word');
     const low = word.toLowerCase();
-    const hits = files.filter(u => !['index', 'map'].includes(u.kind)).flatMap(u => u.texts
+    const hits = files.filter(u => u.kind !== 'index').flatMap(u => u.texts
       .flatMap(t => [...t.querySelectorAll('p, li, dt, pre')])
       .flatMap(el => el.textContent.split('\n'))
       .filter(text => text.toLowerCase().includes(low))
@@ -164,7 +168,7 @@
   }
 
   const help = () => node('dl', { className: 'help' }, ...[
-    ['ls', 'list the files'], ['ls patterns', 'list one folder'], ['cat nags', 'read a file'],
+    ['ls', 'list the files'], ['ls silos', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
     ['next', 'read the next file'], ['prev', 'read the file before'], ['grep silo', 'find a word'],
     ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
@@ -186,7 +190,7 @@
       if (word && !root && !unit) return [line(`ls: ${word}: No such file or directory`)];
       if (unit && unit.kind !== 'part') return [listing([unit])];
       const folder = word ? (root ? '' : unit.id) : cwd;
-      return [listing(folder ? files.filter(u => u.dir === folder) : parts.concat(files.filter(u => !u.dir))), folder || 'contents'];
+      return [listing(folder ? inside(folder) : parts), folder || 'contents'];
     }
     if (name === 'grep') return [grep(word)];
     if (name === 'man') {
@@ -199,6 +203,7 @@
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];
     if (target.kind === 'part') return name === 'cat' ? [line(`cat: ${word}: Is a directory`)] : answer(`ls ${target.id}`);
+    if (!target.texts.length) return [line(`cat: ${path(target)}: no page yet`)];
     here = target;
     return [cat(target), target.id];
   }
@@ -207,13 +212,13 @@
 
   function plant() {
     const row = (stem, u) => {
-      const a = link(u.kind === 'part' ? `ls ${u.id}` : `cat ${path(u)}`, u.id + (u.kind === 'part' ? '/' : '.md'), u.kind === 'part' ? 'dir' : 'file');
+      const a = item(u);
       a.dataset.id = u.id;
       return node('li', {}, node('span', { ariaHidden: 'true' }, stem), a);
     };
-    const top = twigs(parts.concat(files.filter(u => !u.dir)));
+    const top = twigs(parts);
     tree.replaceChildren(node('p', {}, link('home', '~', 'dir')), node('ul', {}, ...top.flatMap(([stem, u, pad]) =>
-      [row(stem, u), ...twigs(files.filter(f => u.kind === 'part' && f.dir === u.id)).map(([twig, f]) => row(pad + twig, f))])));
+      [row(stem, u), ...twigs(inside(u.id)).map(([twig, f]) => row(pad + twig, f))])));
   }
 
   function split(open) {

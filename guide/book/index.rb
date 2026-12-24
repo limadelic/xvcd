@@ -44,10 +44,13 @@ module Book
     end
 
     def entries
-      listed = @units.select { |unit| unit.kind == 'pattern' }
-      found = listed.map { |unit| pattern_entry(unit) }
+      found = chapters.map { |unit| pattern_entry(unit) }
       found += @terms.map { |term| term_entry(term) }
       found.sort_by { |entry| entry[:name].downcase }
+    end
+
+    def chapters
+      @units.select { |unit| unit.kind == 'pattern' && unit.pages.any? }
     end
 
     def pattern_entry(unit)

@@ -22,28 +22,23 @@
 #drawer button {
   position: fixed;
   z-index: 2;
-  left: 0;
-  top: 50%;
-  translate: 0 -50%;
-  width: 24px;
-  height: 64px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 5px;
-  padding: 0 0 0 4px;
+  left: calc((var(--rail) - 44px) / 2);
+  top: calc(var(--edge) + var(--mark) * 0.49 - 22px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
+  color: var(--paper);
   cursor: pointer;
   pointer-events: auto;
 }
 
-#drawer button span {
-  display: block;
-  width: 10px;
-  height: 2px;
-  background: var(--paper);
+#drawer button:hover {
+  background: rgba(245, 236, 213, 0.08);
 }
 
 #drawer_panel {
@@ -71,43 +66,40 @@
 }
 
 #drawer_panel h2 {
-  margin: 0 0 0.5rem;
-  font-size: 0.8rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a7b65;
+  color: var(--paper);
 }
 
 #drawer_panel ul {
   list-style: none;
-  margin: 0 0 1rem;
+  margin: 0.35rem 0 0;
   padding: 0;
 }
 
-#drawer_panel li {
-  margin: 0 0 0.35rem;
+#drawer_panel li.dim {
+  padding: 0.3rem 0;
+  opacity: 0.5;
 }
 
-#drawer_panel .icons {
+#drawer_panel li a {
   display: flex;
-  gap: 0.25rem;
-  flex: none;
-  padding: 0 2.5rem 0 calc(2.5rem - 11px);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
 }
 
-#drawer_panel .icons a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+#drawer_panel .front {
+  display: block;
+  padding: 0.2rem 0;
 }
 
 #drawer_panel .list {
   flex: 1;
   min-height: 0;
-  padding: 1rem 2.5rem 4rem;
+  padding: 1rem 1.25rem 4rem calc((var(--rail) - 16px) / 2);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -119,12 +111,8 @@
   display: none;
 }
 
-#drawer_panel .group + .group {
-  margin-top: 2rem;
-}
-
-#drawer_panel .group ul {
-  padding-left: 0.9rem;
+#drawer_panel .group {
+  margin-top: 1.75rem;
 }
 
 #drawer_panel a {
@@ -149,7 +137,8 @@
 }
 
 #drawer_panel .number {
-  margin-left: 0.6em;
+  flex: none;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 @media (max-width: 700px) {
@@ -165,13 +154,22 @@
 
   #drawer_panel {
     width: min(20rem, 30vw);
-    background: none;
+    background: rgba(245, 236, 213, 0.05);
+    transform: translateX(calc(var(--rail) - 100%));
+  }
+
+  #drawer:not(.open) #drawer_panel > * {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   #drawer_panel {
     transition: transform 0.7s ease-in-out;
+  }
+
+  #drawer_panel > * {
+    transition: opacity 0.4s ease-in-out;
   }
 }
 

@@ -21,15 +21,6 @@ module BookDocs
     'theme/rain.js' => "var rain = 1;\n",
     'theme/shell.js' => "var shell = 1;\n",
     'theme/theme.js' => "var theme = 1;\n",
-    'preface.md' => <<~MD,
-      # Preface
-
-      Why this book exists.
-
-      ---
-
-      More preface.
-    MD
     'glossary.md' => <<~MD,
       ### route
       The way through.
@@ -61,8 +52,9 @@ module BookDocs
 
       None.
     MD
+    'parts/01_orders/02_visitor.md' => "# Visitor\n",
     'parts/02_flow/part.md' => "# Flow\n\nHow work moves.\n",
-    'parts/02_flow/02_mediator.md' => <<~MD
+    'parts/02_flow/02_mediator.md' => <<~MD,
       # Mediator
 
       One object routes the talk.
@@ -71,6 +63,7 @@ module BookDocs
       A -> M
       ~~~
     MD
+    'parts/03_end/part.md' => "# End\n"
   }
 
   def self.write(docs)

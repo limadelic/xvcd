@@ -1,0 +1,1 @@
+# Extreme vibe coding

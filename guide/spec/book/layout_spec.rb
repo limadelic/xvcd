@@ -59,6 +59,11 @@ describe Book::Layout do
     )
   end
 
+  it 'gives no page and no blank to a unit with no text' do
+    empty = unit('pattern', 'visitor', true, [])
+    expect(described_class.new([title, empty]).numbers).to eq('title' => 1)
+  end
+
   context 'when the last page is even' do
     let(:units) { [title, part] }
 

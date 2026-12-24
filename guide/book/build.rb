@@ -8,7 +8,6 @@ require_relative 'glossary'
 require_relative 'index'
 require_relative 'links'
 require_relative 'layout'
-require_relative 'map'
 require_relative 'name'
 require_relative 'source'
 require_relative 'shell'
@@ -115,18 +114,10 @@ module Book
     end
 
     def units(numbers)
-      preface, *parts = Source.new(@docs, numbers).units
-      reference = reference_units(parts, numbers)
+      parts = Source.new(@docs, numbers).units
       [
-        Title.new(name, @edition).unit, preface,
-        Contents.new(parts + reference, numbers).unit,
-        *parts, *reference
-      ]
-    end
-
-    def reference_units(parts, numbers)
-      [
-        Map.new(parts).unit, glossary.unit,
+        Title.new(name, @edition).unit, Contents.new(parts, numbers).unit,
+        *parts, glossary.unit,
         Index.new(parts, glossary.terms, numbers).unit
       ]
     end

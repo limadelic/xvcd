@@ -18,7 +18,8 @@ module Book
 
     def link(name, file)
       id = @names.fetch(name) { raise "unknown pattern [[#{name}]] in #{file}" }
-      %(<a href="##{id}">#{ERB::Util.html_escape(name)}</a>)
+      text = ERB::Util.html_escape(name)
+      id ? %(<a href="##{id}">#{text}</a>) : text
     end
   end
 end

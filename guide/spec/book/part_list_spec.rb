@@ -11,7 +11,9 @@ describe Book::PartList do
   let(:pages) { sut.pages }
 
   def pattern(id, name)
-    Book::Unit.new(kind: 'pattern', id: id, name: name, left: true, pages: [])
+    Book::Unit.new(
+      kind: 'pattern', id: id, name: name, left: true, pages: ['x']
+    )
   end
 
   it 'lists the patterns of the part with their page numbers and links' do

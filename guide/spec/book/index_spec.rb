@@ -27,7 +27,7 @@ describe Book::Index do
   let(:html) { page.pages.first }
 
   def unit(kind, id, name)
-    Book::Unit.new(kind: kind, id: id, name: name, left: true, pages: [])
+    Book::Unit.new(kind: kind, id: id, name: name, left: true, pages: ['x'])
   end
 
   it 'is the index page, on no fixed side' do
@@ -57,6 +57,12 @@ describe Book::Index do
       '<li class="term"><a href="#term_route"><span class="name">route' \
       '</span><span class="number">15</span></a></li></ul>'
     )
+  end
+
+  it 'leaves out a chapter with no text' do
+    empty = unit('pattern', 'visitor', 'Visitor').tap { |u| u.pages = [] }
+    index = described_class.new([empty], terms, numbers)
+    expect(index.unit.pages.first).not_to include('Visitor')
   end
 
   def letters(prefix, count)

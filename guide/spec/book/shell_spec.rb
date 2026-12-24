@@ -35,6 +35,10 @@ describe Book::Shell do
     expect(described_class.new(name, '', '').html).not_to include('<img')
   end
 
+  it 'counts the chapters and the terms' do
+    expect(html).to include('data-fact="chapters"', 'data-fact="terms"')
+  end
+
   it 'has a prompt to type a command' do
     expect(html).to include('<form id="prompt"', '<input id="command"')
   end

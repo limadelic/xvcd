@@ -31,6 +31,11 @@ describe Book::Links do
     )
   end
 
+  it 'leaves the plain name of a chapter that has no text yet' do
+    sut = described_class.new('Visitor' => nil)
+    expect(sut.apply('See [[Visitor]].', 'x.md')).to eq('See Visitor.')
+  end
+
   it 'stops with the name and the file when no pattern has it' do
     expect { sut.apply('See [[Nope]].', 'docs/x.md') }.to raise_error(
       'unknown pattern [[Nope]] in docs/x.md'

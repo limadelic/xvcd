@@ -4,7 +4,7 @@ require_relative 'unit'
 
 module Book
   class Contents
-    KINDS = %w[part pattern map glossary index].freeze
+    KINDS = %w[part pattern].freeze
     ROWS = 20
 
     def initialize(units, numbers)

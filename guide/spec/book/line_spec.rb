@@ -5,7 +5,8 @@ require_relative '../../book/unit'
 describe Book::Line do
   it 'takes kind, id and name from a unit, and number from the numbers' do
     unit = Book::Unit.new(
-      kind: 'pattern', id: 'observer', name: 'Observer', left: true, pages: []
+      kind: 'pattern', id: 'observer', name: 'Observer', left: true,
+      pages: ['x']
     )
     line = described_class.of(unit, { 'observer' => 8 })
     expect(line.to_s).to eq(
@@ -26,14 +27,23 @@ describe Book::Line do
     )
   end
 
-  it 'links a part with its name and page number' do
+  it 'links a part with its name and no number' do
     line = described_class.new(
       kind: 'part', id: 'orders', name: 'Orders', number: 6
     )
     expect(line.to_s).to eq(
       '<li class="part"><a href="#orders">' \
-      '<span class="name">Orders</span>' \
-      '<span class="number">6</span></a></li>'
+      '<span class="name">Orders</span></a></li>'
+    )
+  end
+
+  it 'dims a chapter with no text: no link and no number' do
+    unit = Book::Unit.new(
+      kind: 'pattern', id: 'visitor', name: 'Visitor', left: true, pages: []
+    )
+    expect(described_class.of(unit, {}).to_s).to eq(
+      '<li class="pattern dim" data-id="visitor">' \
+      '<span class="name">Visitor</span></li>'
     )
   end
 

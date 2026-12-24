@@ -23,6 +23,8 @@ module Book
     private
 
     def place(unit)
+      return if unit.pages.empty?
+
       blank if unit.left && (@number + 1).odd?
       unit.pages.each_with_index { |body, index| put(unit, index, body) }
     end
