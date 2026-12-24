@@ -4,6 +4,7 @@ require_relative 'line'
 module Book
   class Drawer
     MENU = '<path d="M4 7h16M4 12h16M4 17h16"/>'.freeze
+    FIND = '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'.freeze
 
     def initialize(units, numbers)
       @units = units
@@ -14,10 +15,16 @@ module Book
       <<~HTML
         <aside id="drawer" hidden>
         <div class="scrim"></div>
-        <button type="button" aria-expanded="false"
+        <button type="button" class="menu" aria-expanded="false"
           aria-controls="drawer_panel" aria-label="Contents">#{icon(MENU)}</button>
+        <button type="button" class="find" aria-controls="drawer_panel"
+          aria-label="Search" aria-keyshortcuts="/">#{icon(FIND)}</button>
         <nav id="drawer_panel" tabindex="-1" data-end="#{end_id}">
+        <form role="search"><input id="search" type="search" placeholder="Search"
+          aria-label="Search the book" autocomplete="off" autocapitalize="none"
+          spellcheck="false" enterkeyhint="go"></form>
         <div class="list"><a class="front" href="#cover">Cover</a>#{groups}</div>
+        <div class="list hits" hidden></div>
         </nav>
         </aside>
       HTML

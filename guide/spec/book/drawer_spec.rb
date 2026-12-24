@@ -48,8 +48,8 @@ describe Book::Drawer do
     )
   end
 
-  it 'has one icon, on the button' do
-    expect(html.scan('<svg').size).to eq(1)
+  it 'has two icons: the menu and the search' do
+    expect(html.scan(%(<svg)).size).to eq(2)
   end
 
   it 'draws the icon at 22px in currentColor, thin line' do
@@ -91,6 +91,13 @@ describe Book::Drawer do
     part = unit('part', 'end', 'End').tap { |u| u.pages = [] }
     html = described_class.new([part, units.last(2).first], {}).html
     expect(html).to include('<section class="group"><h2>End</h2></section>')
+  end
+
+  it 'has a named search button and a named field' do
+    expect(html).to include(
+      'aria-label="Search" aria-keyshortcuts="/"', '<form role="search">',
+      'aria-label="Search the book"', '<div class="list hits" hidden>'
+    )
   end
 
   it 'has no index terms' do

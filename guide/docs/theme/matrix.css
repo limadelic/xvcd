@@ -81,6 +81,31 @@
     background: #39ff6a;
   }
 
+  #shell #tree a.hit {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.2rem 0;
+  }
+
+  #shell #tree .hit span {
+    overflow: hidden;
+    color: inherit;
+    text-overflow: ellipsis;
+  }
+
+  #shell #tree .hit .name {
+    color: #39ff6a;
+    font-weight: 700;
+  }
+
+  #shell #tree .hit .line {
+    grid-column: 1 / -1;
+  }
+
+  #shell #tree .hit:is(:hover, :focus-visible) span {
+    color: #030604;
+  }
+
   #ghost {
     display: none;
   }

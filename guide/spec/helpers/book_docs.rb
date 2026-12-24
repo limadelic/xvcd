@@ -19,6 +19,7 @@ module BookDocs
     'theme/matrix.css' => "p { color: green }\n",
     'theme/letters.json' => %({"T": ["TT", "T "]}),
     'theme/rain.js' => "var rain = 1;\n",
+    'theme/search.js' => "var search = 1;\n",
     'theme/shell.js' => "var shell = 1;\n",
     'theme/theme.js' => "var theme = 1;\n",
     'glossary.md' => <<~MD,

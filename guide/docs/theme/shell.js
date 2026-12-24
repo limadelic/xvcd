@@ -80,7 +80,11 @@
   const listing = list => node('div', { className: 'ls' }, ...list.map(item));
 
   function cat(unit) {
-    const body = unit.texts.flatMap(t => [...t.children].map(clean));
+    const body = unit.texts.flatMap(t => {
+      const kids = [...t.children].map(clean);
+      if (kids[0]) kids[0].dataset.at = t.parentElement.id;
+      return kids;
+    });
     if (body[0]?.tagName !== 'H1') body.unshift(node('h1', {}, unit.id[0].toUpperCase() + unit.id.slice(1).replace(/_/g, ' ')));
     const out = node('article', {}, ...body);
     const i = files.indexOf(unit);
@@ -169,7 +173,7 @@
 
   const help = () => node('dl', { className: 'help' }, ...[
     ['ls', 'list the files'], ['ls silos', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
-    ['next', 'read the next file'], ['prev', 'read the file before'], ['grep silo', 'find a word'],
+    ['next', 'read the next file'], ['prev', 'read the file before'], ['grep silo', 'find a word'], ['/silo', 'search in the file pane'],
     ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
@@ -298,6 +302,12 @@
 
   function run(text, address = true) {
     const command = text.trim();
+    if (command.startsWith('/')) {
+      input.value = command;
+      look();
+      return input.focus({ preventScroll: true });
+    }
+    if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
     if (command === 'clear') { log.replaceChildren(); return draw(); }
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
@@ -320,6 +330,46 @@
     screen.scrollTop += entry.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
     if (touch.matches) document.activeElement?.closest('[data-run]')?.blur();
     else input.focus({ preventScroll: true });
+  }
+
+  let seeking = false;
+  let peek = false;
+
+  function result(hit) {
+    const unit = find(hit.chapter);
+    const a = link(`cat ${path(unit)}`, finder.show(hit.title, 'name'), 'hit');
+    a.dataset.at = hit.id;
+    a.append(node('span', { className: 'number' }, String(hit.number)), finder.show(hit.line, 'line'));
+    return node('li', {}, a);
+  }
+
+  function look() {
+    const on = input.value.startsWith('/');
+    const word = input.value.slice(1);
+    if (!on && !seeking) return;
+    if (on && !seeking) peek = tree.hidden;
+    seeking = on;
+    tree.hidden = on ? false : peek;
+    const found = finder.find(on ? word : '');
+    if (!on || finder.blank(word)) {
+      plant();
+      return draw();
+    }
+    tree.replaceChildren(found.length ? node('ul', {}, ...found.map(result)) : line(finder.none(word)));
+    tree.scrollTop = 0;
+  }
+
+  function clear() {
+    input.value = '';
+    look();
+  }
+
+  function open(target) {
+    clear();
+    run(target.dataset.run);
+    const entry = log.lastElementChild;
+    const spot = entry.querySelector(`[data-at="${target.dataset.at}"]`);
+    if (spot) screen.scrollTop += spot.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
   }
 
   let woken = false;
@@ -375,6 +425,10 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     const text = input.value;
+    if (seeking) {
+      const first = tree.querySelector('.hit');
+      return first && open(first);
+    }
     if (text.trim()) past.push(text);
     back = past.length;
     input.value = '';
@@ -383,7 +437,8 @@
 
   input.addEventListener('keydown', e => {
     const page = screen.clientHeight * 0.9;
-    if (e.key === 'Tab' && input.value && !e.shiftKey) complete();
+    if (e.key === 'Escape' && seeking) clear();
+    else if (e.key === 'Tab' && input.value && !e.shiftKey) complete();
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       back = Math.max(0, Math.min(past.length, back + (e.key === 'ArrowUp' ? -1 : 1)));
       input.value = past[back] ?? '';
@@ -403,9 +458,10 @@
       e.preventDefault();
       if (target.dataset.run === 'grep') {
         input.value = 'grep ';
+        look();
         return input.focus();
       }
-      return run(target.dataset.run);
+      return target.dataset.at ? open(target) : run(target.dataset.run);
     }
     if (!e.target.closest('a') && !touch.matches && getSelection().isCollapsed) input.focus({ preventScroll: true });
   });
@@ -414,6 +470,7 @@
     if (!on() || e.target === input || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.length === 1 && e.key !== ' ') input.focus({ preventScroll: true });
   });
+  input.addEventListener('input', look);
   addEventListener('popstate', () => on() && run(runFor(location.hash.slice(1)), false));
   document.addEventListener('themed', start);
   plant();

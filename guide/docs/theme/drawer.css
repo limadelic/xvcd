@@ -5,6 +5,7 @@
   inset: 0;
   z-index: 10;
   pointer-events: none;
+  --menu: calc(var(--edge) + var(--mark) * 0.49 - 22px);
 }
 
 #drawer .scrim {
@@ -23,7 +24,7 @@
   position: fixed;
   z-index: 2;
   left: calc((var(--rail) - 44px) / 2);
-  top: calc(var(--edge) + var(--mark) * 0.49 - 22px);
+  top: var(--menu);
   width: 44px;
   height: 44px;
   display: grid;
@@ -35,6 +36,10 @@
   color: var(--paper);
   cursor: pointer;
   pointer-events: auto;
+}
+
+#drawer .find {
+  top: calc(var(--menu) + 44px);
 }
 
 #drawer button:hover {
@@ -50,7 +55,7 @@
   width: min(22rem, calc(100vw - 7rem));
   display: flex;
   flex-direction: column;
-  padding: 4.5rem 0 0;
+  padding: calc(var(--menu) + 44px) 0 0;
   overflow: hidden;
   background: var(--table);
   color: #a99a84;
@@ -63,6 +68,92 @@
 
 #drawer.open #drawer_panel {
   transform: none;
+}
+
+#drawer_panel form {
+  flex: none;
+  height: 44px;
+  margin: 0 1.25rem 0 var(--rail);
+}
+
+#drawer_panel input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #8a7b65;
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  background: none;
+  color: var(--paper);
+  font: 1rem/1.4 var(--serif);
+}
+
+#drawer_panel input:focus {
+  border-color: var(--gold);
+}
+
+#drawer_panel input::placeholder {
+  color: #a99a84;
+  opacity: 1;
+}
+
+#drawer_panel input::-webkit-search-cancel-button {
+  display: none;
+}
+
+#drawer_panel .hits ul {
+  margin: 0;
+}
+
+#drawer_panel .hits p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#drawer_panel .hits a {
+  display: block;
+  padding: 0.45rem 0;
+}
+
+#drawer_panel .hits .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--paper);
+}
+
+#drawer_panel .hits .line {
+  display: block;
+  overflow: hidden;
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#drawer_panel .hits a:is(:hover, :focus-visible) .top {
+  color: var(--gold);
+}
+
+#drawer_panel mark {
+  background: none;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+#drawer_panel [hidden] {
+  display: none;
+}
+
+.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #drawer_panel h2 {
@@ -142,6 +233,10 @@
 }
 
 @media (max-width: 700px) {
+  #drawer:not(.open) .find {
+    display: none;
+  }
+
   #drawer.open .scrim {
     background: rgba(0, 0, 0, 0.6);
   }

@@ -9,6 +9,7 @@ require_relative 'index'
 require_relative 'links'
 require_relative 'layout'
 require_relative 'name'
+require_relative 'search'
 require_relative 'source'
 require_relative 'shell'
 require_relative 'switch'
@@ -47,7 +48,7 @@ module Book
     end
 
     def js
-      theme('book.js') + theme('drawer.js') +
+      theme('book.js') + theme('search.js') + theme('drawer.js') +
         theme('rain.js') + theme('shell.js') + theme('theme.js')
     end
 
@@ -110,7 +111,9 @@ module Book
     end
 
     def tools(list, numbers)
-      [shell, Switch.new, Drawer.new(list, numbers)].map(&:html).join("\n")
+      [
+        shell, Switch.new, Drawer.new(list, numbers), Search.new(list, numbers)
+      ].map(&:html).join("\n")
     end
 
     def units(numbers)
