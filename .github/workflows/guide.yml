@@ -1,0 +1,46 @@
+name: Guide
+
+on:
+  push:
+    branches: [wip]
+    paths: ['guide/**', '.github/workflows/guide.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide
+  cancel-in-progress: false
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: guide
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+          working-directory: guide
+      - run: bundle exec rake
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: guide/site
+
+  deploy:
+    needs: book
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}guide/
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
