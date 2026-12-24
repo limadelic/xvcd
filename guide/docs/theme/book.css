@@ -635,6 +635,10 @@ body:has(#book.bound) {
   outline-offset: 3px;
 }
 
+:root:not([data-theme="matrix"]) body:has(#book .page.open:not(.cover)) .themes {
+  display: none;
+}
+
 @media print {
   .themes {
     display: none;
