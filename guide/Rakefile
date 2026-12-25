@@ -1,0 +1,19 @@
+require 'rspec/core/rake_task'
+
+RSpec::Core::RakeTask.new(:spec)
+
+desc 'Lint the book builder'
+task :cop do
+  sh 'bundle exec rubocop'
+end
+
+desc 'Build the two texts of the book into site/guide'
+task :book do
+  require_relative 'book/site'
+  puts Book::Site.new(
+    root: __dir__, output: File.join(__dir__, 'site', 'guide'),
+    edition: `git -C #{__dir__} log -1 --format=%cs -- .`.strip
+  ).call
+end
+
+task default: [:spec, :cop, :book]
