@@ -89,7 +89,9 @@ But there was always a governor on the engine, and it was us. Two people can pai
 
 The bird doesn't have a dentist.
 
-So that's extreme vibe coding. It's the same knobs, with the governor off. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
+So that's extreme vibe coding. It's the same knobs, with the governor off. You take each XP practice and ask what it turns into when there's an AI in it from the first minute to the last. You don't adapt it, and you don't water it down until it's fit for a meeting. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
+
+The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what Rails is to Ruby, a layer of strong opinions on top, so that one way of working gets practical. Everything he does goes back to something those programmers did, and he hasn't got a knob for anything else. That's a limit, and it's why he's worth having. What you're after is work that comes out right on Monday too, with the customer looking, on principle and not on cherries.
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
 
@@ -367,6 +369,8 @@ She rubs the line out, blows the crumbs off the paper, and there he is. Everywhe
 
 That's his whole life on one page: `new`, `ls`, `on`, `off`, `mv`, `rm`, and a dash for regret. You're wearing the shoes. Your own are back there in a little wooden box, with a number on it, and you've already forgotten the number.
 
+Never mind. The Dude remembers everything. It's early.
+
 ```
 🧠 ██▓▓░░░░░   🎳 X X X   30
 ```
@@ -525,6 +529,10 @@ bar is off
 The first one takes the bill off the door. The second one puts out the lights in the whole place, and the rest of your settings stay the way they were. Now put both back, with `dude bar on` and `dude bar models on`, because Chapter 4 needs them. Give it a week before you decide. You've only just found out who was carrying.
 
 The Dude's finished his drink. As far as I could tell he did nothing at all for three topics, and he knows exactly how full he is, how fast he's going and who's doing the work. When did you last know all three?
+
+"Do I get a frog?" says Donny.
+
+You told the Dude about the frog. Nobody told Donny. And you've said twice this week to run the tests before a commit, and there's somebody coming in the door right now who's never heard of it. Are you going to say it again to every one of them, every night? Walter's already on his feet. He's been waiting for this chapter since the shoes.
 
 ```
 🧠 ██▓▓▓▓░░░   🎳 X X X X X X   120
@@ -717,7 +725,7 @@ Here's what else gets a word out of him:
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
 
-(The Music one relaxes in the next release, when you'll be able to call a section whatever you like. Walter's appealing.)
+(The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
 You'll grumble about the limits, and you'll be right that seven's a made-up number. But try it once. You've got eight core rules, and he says `8 > 7`, and now you've got to look at all eight and decide which one you'd miss the least. You've been carrying that one for months. You'd never have looked if there'd been room.
 
@@ -726,6 +734,8 @@ And here's what I like best about him. He never touches the file, and he never s
 "So who decides if it's a *good* rule?" says Walter.
 
 You do, man. That's the job. It might be the only one left.
+
+And the Dude's read the board, and he's got the riley in his pocket, so he goes off to look for the rug. By himself. It's only forty files. He'll be right back.
 
 ```
 🧠 ██▓▓▓▓▓▓░   🎳 X X X X X X X X X   210
@@ -908,6 +918,12 @@ That puts three of them in Claude Code's settings, and by now you know what each
 They're for the Dude, by name. Walter doesn't get stopped. Walter does everything himself and tells everyone about it. If the Dude's awake when you turn them on, he's got them in about half a minute, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
 So that's the last piece. Look at what's sitting on that stool, you built that. He's got a name that he can't lose. He's got a meter, and rules, and somebody who checks the rules. He's got one thing that matters, in his pocket. He's got help, and a floor under him that remembers. A few hours ago he was three words in a file.
+
+And I went to change my count, and I couldn't remember when I'd last looked at it.
+
+```
+days without cursing: who's counting
+```
 
 There's only one way to know if it works, and it's to do the thing we've been afraid of all night. This ball's still in the rumble, though, so read it now and throw it when the hooks come up. If you throw it today, the barman sweeps for real, and there's no New in anybody's pocket. Once they're on, tell him something small, something you'd hate to have to say twice:
 

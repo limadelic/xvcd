@@ -59,11 +59,13 @@ A lot of vibe coding is that machine. You write a prompt, you hope, you look at 
 
 XP came from people who were tired of hoping too. They took the things that everybody agreed were good and did them all the time, on purpose. If a second pair of eyes helps, sit two people at one keyboard. If tests help, write the test before the code. If merging early hurts less, merge many times a day. It worked, and it was hard, because people get tired. Pairing for eight hours is exhausting, so a lot of shops kept the half that didn't hurt and called it XP anyway.
 
-Extreme vibe coding is the same list, with a partner who doesn't get tired. The machine will write the test first every time, if that's how the two of you work. It'll throw away an hour of code without taking it personally. The old limit was how much a couple of humans could stand, and that limit moved.
+Extreme vibe coding is the same list, with a partner who doesn't get tired. The machine will write the test first every time, if that's how the two of you work. It'll throw away an hour of code without taking it personally. The old limit was how much a couple of humans could stand, and that limit moved. So take each XP practice and ask what it becomes when AI is fully in the loop. Don't adapt it, and don't water it down.
 
-I'm not claiming I invented anything here. They're the same practices with the brake off, and a brake was also protecting us from a few things. A partner who never gets tired can go in the wrong direction all night. He's fast, he's agreeable, he forgets, and he doesn't look worried when he should. So the discipline has to come from somewhere, and in this book you'll put it in place piece by piece, in files you can read and commands you can run.
+I'm not claiming I invented anything here. They're the same practices with the brake off, and a brake was also protecting us from a few things. A partner who never gets tired can go in the wrong direction all night. He's fast, he's agreeable, he forgets, and he doesn't look worried when he should. So the discipline has to come from somewhere.
 
-If you do it right you stop treating him as a machine that takes prompts and he becomes your pair, somebody who knows how you work. That takes more than a night. We're starting tonight anyway.
+That's the dude's job. He isn't extreme vibe coding. He's to it what Rails is to Ruby, an opinionated layer on top that makes one way of working practical. Everything he does traces back to a practice, and that rule is what makes him worth having. The point is output that's consistent and principled, not lucky. In this book you'll put him in place piece by piece, in files you can read and commands you can run.
+
+If you do it right you stop treating him as a machine that takes prompts and he becomes your pair, somebody who has opinions, pushes back, and knows how you work. That takes more than a night. We're starting tonight anyway.
 
 ## The guide
 
@@ -561,7 +563,7 @@ If you already had a big CLAUDE.md before tonight, you probably got more than on
 - `lines 208 > 200`: the file is too long.
 - `Core rules bullets 8 > 7`: too many rules in one section. Shortcuts may have twenty.
 - `Core rules chars 279 > 255`: that rule has turned into an essay.
-- `Core rules is missing`: he expects that section.
+- `Core rules is missing`: he expects that section. In the next release he doesn't.
 - `Music is not a region`: he calls a section a region, and he only knows certain names. Any name will do (next release).
 - `Git link a.md is not there`: a rule points at a file that doesn't exist.
 
