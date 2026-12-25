@@ -3,7 +3,9 @@ require_relative 'fences'
 module Play
   class Script
     Step = Struct.new(:topic, :line, :command, :shown, :session)
-    TYPED = /\A(?:[$>] )?(! )?((?:dude|gem|git|ruby|mkdir|cd) \S.*)\z/
+    PROMPT = /(?:[$>]|you\$|dude:~\$) /
+    TYPED =
+      /\A#{PROMPT}?(! )?((?:dude|gem|git|ruby|mkdir|cd) \S.*)\z/
 
     def self.read(file, said)
       new(File.read(file, encoding: 'UTF-8'), said)
@@ -58,7 +60,7 @@ module Play
     end
 
     def under(fence, after)
-      return if fence.lines.first.match?(/\A[$>] /)
+      return if fence.lines.first.match?(/\A#{PROMPT}/)
       return if after&.topic != fence.topic || said?(after.lines.first)
 
       after.lines.join("\n")
