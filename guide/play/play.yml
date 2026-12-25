@@ -1,0 +1,55 @@
+said:
+  - tldr
+  - 'abide: '
+
+skip:
+  The dude: [dude off, gem uninstall duder]
+  The guide: [dude off, dude on]
+
+next:
+  - dude bar
+  - dude bar brain
+  - dude bar brain off
+  - dude hooks on
+
+before:
+  dude new:
+    run: claude --name donny
+  dude global:
+    file: '# Core rules'
+    swap: ['* tldr', '- tldr']
+  dude local riley:
+    local: |
+        ## Riley
+
+        - riley: find the rug
+
+        ## Todo
+
+        - car: get it back
+
+        ## Rules
+
+        - drink: white russian
+  dude eli global:
+    swap: ['- tldr', '* tldr']
+  'dude eli global #2':
+    swap: ['* tldr', '- tldr']
+  dude local new:
+    shown: true
+
+prose:
+  - shows: claude agents --dangerously-skip-permissions
+    run: dude yolo
+  - shows: 'failed: no session'
+    run: dude local riley
+  - shows: 0.2.6
+    run: gem list duder
+  - shows: no bar yet for dude
+    run: dude bar
+    next: true
+  - shows: another status line is there
+    settings: '{"statusLine": {"type": "command", "command": "mine"}}'
+    run: dude bar on
+
+last: gem uninstall duder

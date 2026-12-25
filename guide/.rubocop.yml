@@ -102,6 +102,7 @@ Naming/FileName:
     - book
   Exclude:
     - 'spec/**/*'
+    - 'play/claude'
 
 Style:
   Enabled: false

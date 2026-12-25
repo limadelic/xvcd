@@ -16,4 +16,13 @@ task :book do
   ).call
 end
 
+desc 'Play the commands of the two texts on the published gem'
+task :play do
+  require_relative 'play/check'
+  faults = %w[clear poignant].flat_map do |name|
+    Play::Check.faults(File.join(__dir__, 'text', "#{name}.md"))
+  end
+  abort faults.join("\n") if faults.any?
+end
+
 task default: [:spec, :cop, :book]

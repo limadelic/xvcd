@@ -1,0 +1,74 @@
+#!/usr/bin/env ruby
+require 'json'
+require 'fileutils'
+require 'securerandom'
+
+CLAUDE = File.join(Dir.home, '.claude')
+JOBS = File.join(CLAUDE, 'jobs')
+
+def rows
+  Dir[File.join(JOBS, '*', 'state.json')].map { JSON.parse(File.read(_1)) }
+end
+
+def save(row)
+  dir = File.join(JOBS, row['id'])
+  FileUtils.mkdir_p(dir)
+  File.write(File.join(dir, 'state.json'), JSON.generate(row))
+end
+
+def shown(row)
+  row['state'] == 'stopped' ? row : row.merge('pid' => 4242)
+end
+
+def put(key, changes)
+  row = rows.find { [_1['id'], _1['sessionId']].include?(key) }
+  abort "No job matching '#{key}'" unless row
+  save(row.merge(changes))
+  row
+end
+
+def list(all)
+  live = rows.reject { _1['removed'] }
+  live.reject! { _1['state'] == 'stopped' } unless all
+  puts JSON.generate(live.map { shown(_1) })
+end
+
+def transcript(row)
+  dir = File.join(CLAUDE, 'projects', Dir.pwd.tr('/.', '--'))
+  FileUtils.mkdir_p(dir)
+  FileUtils.touch(File.join(dir, "#{row['sessionId']}.jsonl"))
+end
+
+def start(name)
+  id = SecureRandom.hex(4)
+  row = {
+    'id' => id, 'name' => name, 'cwd' => Dir.pwd,
+    'sessionId' => "#{id}-0000-4000-8000-000000000000",
+    'state' => 'working', 'status' => 'idle'
+  }
+  save(row)
+  transcript(row)
+  row
+end
+
+def after(flag) = ARGV.include?(flag) && ARGV[ARGV.index(flag) + 1]
+
+def launch
+  resumed = after('--resume')
+  return start(after('--name')) unless resumed
+
+  put(resumed, 'state' => 'working', 'removed' => false)
+end
+
+if ARGV.first == 'agents' && ARGV.include?('--dangerously-skip-permissions')
+  puts "claude #{ARGV.join(' ')}"
+  exit
+end
+
+case ARGV.first
+when 'agents' then list(ARGV.include?('--all'))
+when 'stop' then put(ARGV[1], 'state' => 'stopped')
+when 'rm' then put(ARGV[1], 'state' => 'stopped', 'removed' => true)
+when 'respawn' then put(ARGV[1], 'state' => 'working')
+else puts "backgrounded · #{launch['id']}"
+end
