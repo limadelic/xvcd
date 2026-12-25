@@ -19,7 +19,8 @@ describe Book::Site do
   it 'writes the two pages, the icons and the two manifests' do
     expect(names).to contain_exactly(
       'index.html', 'poignant.html', 'icon_clear_180.png',
-      'clear.webmanifest', 'poignant.webmanifest', 'guide'
+      'clear.webmanifest', 'poignant.webmanifest', 'guide',
+      'apple-touch-icon.png', 'apple-touch-icon-precomposed.png'
     )
   end
 
