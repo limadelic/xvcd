@@ -9,6 +9,7 @@ require_relative 'index'
 require_relative 'layout'
 require_relative 'manifest'
 require_relative 'name'
+require_relative 'pictures'
 require_relative 'plan'
 require_relative 'search'
 require_relative 'shell'
@@ -96,7 +97,10 @@ module Book
       @source ||= begin
         plan = Plan.new(File.join(@root, 'index.yml'))
         text = Text.new(read('text', @version.text), plan, name)
-        Source.new(plan, text, File.join(@root, 'text', @version.text))
+        Source.new(
+          plan, text, File.join(@root, 'text', @version.text),
+          Pictures.new(@root)
+        )
       end
     end
 

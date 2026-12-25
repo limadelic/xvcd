@@ -26,3 +26,7 @@
 #tale:focus-visible::after { opacity: 1; visibility: visible; }
 @media (hover: hover) { #tale:hover::after { opacity: 1; visibility: visible; } }
 @media print { #tale { display: none; } }
+:is(.text, article) figure { margin: 0 auto 0.9em; text-align: center; }
+:is(.text, article) figure img { display: block; width: 100%; max-width: 48rem; height: auto; margin: 0 auto; }
+:is(.text, article) figcaption { margin-top: 0.35em; font-size: 0.85em; font-style: italic; line-height: 1.4; color: var(--muted); }
+:root[data-theme="matrix"] #shell figcaption { color: var(--text); }

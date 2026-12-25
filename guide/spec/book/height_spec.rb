@@ -9,7 +9,10 @@ describe Book::Height do
     'a quote' => ['> hey', 70],
     'a table' => ["| a | b |\n| :- | :- |\n| c | d |", 82],
     'a code block' => ["```\na\nb\n```", 98],
-    'two blocks' => ["one\n\ntwo", 96]
+    'two blocks' => ["one\n\ntwo", 96],
+    'a figure' => [
+      '![An empty bathrobe.](pictures/robe.webp "Nobody told the robe.")', 372
+    ]
   }.each do |kind, (page, pixels)|
     it "measures #{kind}" do
       expect(described_class.of(page)).to eq(pixels)

@@ -16,6 +16,8 @@ Then it got hands. It could open files and run things, and I gave it the first g
 
 That was a good month. Then the honeymoon ended, and if you've worked with one of these things you know how it ends. You ask for a door. It paints one on the wall. It's a beautiful door, there's a little shadow under the handle, and it tells you the door is production ready. You walk into the wall. You're absolutely right, it says, and paints a window.
 
+![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
+
 So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
 
 ```
@@ -71,6 +73,8 @@ Two tenants move out of the same apartment, and in the morning you open the door
 
 The first one's today's gem, 0.2.6. He left his key on the counter, and the key's the `dude` command, and it's the only thing that's gone. The dudes are still on the couch, with their files. If you've turned the bar on, it's still glowing away in the empty kitchen, so run `dude bar off` first, while there's somebody around to reach the switch.
 
+![An empty bathrobe sits upright on an old couch in an empty apartment.](pictures/robe.webp "Nobody told the robe.")
+
 The second one's the next release, and I'll explain those words in a minute. He packs a box: his own things, and the dudes you never wrote anything for. Your settings, your rules and your conversations he leaves where they are. He deletes none of it, either. The box goes to a temp folder, and he prints the path on his way out.
 
 So there you are in a clean apartment, with an address in your hand, and I'll warn you, it's the second one you miss.
@@ -94,6 +98,8 @@ So that's extreme vibe coding. It's the same knobs, with the governor off. You t
 The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what Rails is to Ruby, a layer of strong opinions on top, so that one way of working gets practical. Everything he does goes back to something those programmers did, and he hasn't got a knob for anything else. That's a limit, and it's why he's worth having. What you're after is work that comes out right on Monday too, with the customer looking, on principle and not on cherries.
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
+
+![A finger from a bathrobe sleeve pushes a coin back across a bar to a hand in a suit.](pictures/coin.webp "No.")
 
 They tell me programming is dead. Well, I was a natural-born programmer, and I feel fine. I like the new name. Vibe coder. You can laugh, it's a funny name. Now put *extreme* in front of it, tie your shoes, and see who's laughing.
 
@@ -176,6 +182,8 @@ Out of the box, Claude asks before it does things. May I run this? May I change 
 
 With yolo the questions stop. It goes quiet, your feet come up off the floor, and you're flying. It's night, the whole city's lit up underneath you, and you're so happy. He can run anything you can run, so there isn't a street down there he can't get to.
 
+![Two slippers and a blown bathrobe high over a city at night, with one safety net on a roof far to the right.](pictures/net.webp "You'll be fine.")
+
 Then you look down.
 
 One of those lights is your project, with a net under it. That's Git, and it brings the project back, up to your last commit. The other lights are the other files on your machine, and Git doesn't bring those back. The road out of town is the network, and Git can do nothing about what's gone out on it. The people who make Claude say to use this only in an isolated container or a VM, which is a city with nobody living in it.
@@ -238,6 +246,8 @@ With nothing typed on the line, press the left arrow, and you're back with the r
 Ctrl+S puts the rows by folder. Think of a folder as a lane: there's one, and Donny's on it. Space, and you're leaning over the rail for a peek. Tell him you're only trying the keys. He's thrilled to be part of it. Enter, and you're on the bench next to him. The left arrow gets you up again.
 
 Don't press Esc yet. It closes the *view*, and that's all. You've gone out for some air, and the sessions carry on without you.
+
+![A small dark figure waves from the one lit lane of a closed bowling alley, seen through the window at night.](pictures/wave.webp "Go on, wave back.")
 
 There's a card taped to the wall:
 
@@ -458,6 +468,8 @@ At eight o'clock, those four blocks are **red**. You're going more than twice as
 At half past eight, they're **yellow**. You're ahead of the clock, but not by double. The barman's got an eyebrow up.
 
 At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
+
+![A barman holds a bottle with one drop over an empty glass, and behind the bar are two slates, one with a sun and one with a moon.](pictures/moon.webp "You sure, man?")
 
 So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
 

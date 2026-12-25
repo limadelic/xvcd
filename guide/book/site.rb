@@ -3,6 +3,7 @@ require_relative 'build'
 require_relative 'forward'
 require_relative 'manifest'
 require_relative 'name'
+require_relative 'pictures'
 require_relative 'version'
 
 module Book
@@ -18,6 +19,7 @@ module Book
     def call
       FileUtils.mkdir_p(File.join(@output, 'guide'))
       icons
+      pictures
       Version.all.each { |version| [manifest(version), forward(version)] }
       Version.all.map { |version| page(version) }
     end
@@ -28,6 +30,13 @@ module Book
       FileUtils.cp(Dir[File.join(@root, 'app', '*.{png,ico}')], @output)
       touch = File.join(@output, Version.all.first.icon(180))
       TOUCH.each { |name| FileUtils.cp(touch, File.join(@output, name)) }
+    end
+
+    def pictures
+      texts = Version.all.map do |version|
+        File.join(@root, "text", version.text)
+      end
+      Pictures.new(@root).copy(@output, texts)
     end
 
     def page(version)
