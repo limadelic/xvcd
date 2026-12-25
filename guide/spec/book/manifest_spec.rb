@@ -12,7 +12,8 @@ describe Book::Manifest do
   it 'has the names, the start page and the display' do
     expect(json).to include(
       'name' => 'Tom & Jerry for Tests', 'short_name' => 'The Dude',
-      'start_url' => 'poignant.html', 'display' => 'browser'
+      'start_url' => 'poignant.html', 'scope' => './',
+      'display' => 'standalone'
     )
   end
 

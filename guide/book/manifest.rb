@@ -11,8 +11,9 @@ module Book
 
     def json
       JSON.pretty_generate(
-        name: @name.plain, short_name: SHORT, start_url: @version.file,
-        display: 'browser', icons: [192, 512].map { |size| icon(size) }
+        name: @name.plain, short_name: SHORT, start_url: @version.start,
+        scope: './', display: 'standalone',
+        icons: [192, 512].map { |size| icon(size) }
       )
     end
 

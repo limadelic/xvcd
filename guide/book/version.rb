@@ -24,6 +24,10 @@ module Book
       FILES.fetch(@name)
     end
 
+    def start
+      default? ? './' : file
+    end
+
     def text
       "#{@name}.md"
     end

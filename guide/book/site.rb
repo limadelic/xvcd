@@ -7,6 +7,8 @@ require_relative 'version'
 
 module Book
   class Site
+    TOUCH = %w[apple-touch-icon.png apple-touch-icon-precomposed.png].freeze
+
     def initialize(root:, output:, edition:)
       @root = root
       @output = output
@@ -15,12 +17,18 @@ module Book
 
     def call
       FileUtils.mkdir_p(File.join(@output, 'guide'))
-      FileUtils.cp(Dir[File.join(@root, 'app', '*.png')], @output)
+      icons
       Version.all.each { |version| [manifest(version), forward(version)] }
       Version.all.map { |version| page(version) }
     end
 
     private
+
+    def icons
+      FileUtils.cp(Dir[File.join(@root, 'app', '*.png')], @output)
+      touch = File.join(@output, Version.all.first.icon(180))
+      TOUCH.each { |name| FileUtils.cp(touch, File.join(@output, name)) }
+    end
 
     def page(version)
       Build.new(
