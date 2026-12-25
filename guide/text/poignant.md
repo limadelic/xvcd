@@ -108,6 +108,15 @@ $ this is for the computer
 > this is for the dude
 ```
 
+**Last call.** Learn these two before any others, because they're how every night at the Owlin ends, and how the next one starts:
+
+```
+$ dude off
+$ dude on
+```
+
+Off, he goes home. On, he's back. There's no name in there, so it's the Dude you mean, and nobody else in the place looks up. Don't type them yet, though. He doesn't exist. You'll make him in Chapter 1, with `dude new`, and until then you're turning off the lights on nobody.
+
 **Next release.** You'll see those words by some of the commands. They're built and tested, but they aren't in the gem you've just installed. You know how your ball goes in the hole at the far end, and there's a rumble under the floor, and you stand there with your hand out? It's in the rumble.
 
 **What's true.** I made up the alley and everybody who drinks in it. I didn't make up the commands. When the book says he prints a thing, he prints that thing. What he *says* is another matter, since he's a machine that talks, so your Dude will find his own words. If yours turns out funnier than mine, keep it to yourself.
@@ -248,7 +257,7 @@ $ dude new
 made: dude
 ```
 
-There isn't any lightning. Look who's here, though:
+There isn't any lightning. Look who's here, though. You can look all you like, `dude ls` only lists:
 
 ```
 $ dude ls
@@ -296,7 +305,7 @@ made: walter
 
 "I've *always* been blue," says Walter, who's four seconds old.
 
-Now that there are two, put a name in to say which one you mean. `dude off` is the Dude. `dude walter off` is Walter, in theory.
+Now that there are two, put a name in to say which one you mean. `dude off` is the Dude. `dude walter off` is Walter, in theory. `dude walter on` wakes him up, and that one's never been a problem.
 
 **A new name.** This keeps everything about him, the talk, the color, the grudges, and changes what's on the door:
 
