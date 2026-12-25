@@ -1,4 +1,5 @@
 require 'rspec/core/rake_task'
+require_relative 'play/texts'
 
 RSpec::Core::RakeTask.new(:spec)
 
@@ -16,17 +17,9 @@ task :book do
   ).call
 end
 
-def faults(release)
-  require_relative 'play/check'
-  %w[clear poignant].flat_map do |name|
-    Play::Check.faults(File.join(__dir__, 'text', "#{name}.md"), release)
-  end
-end
-
 desc 'Play the commands of the two texts on the gem of the book'
 task :play do
-  found = faults('book')
-  abort found.join("\n") if found.any?
+  Play::Texts.new(__dir__).play
 end
 
 desc 'Record the tapes of the book marks into a JSON file'
@@ -44,7 +37,7 @@ end
 
 desc 'List what the next gem will make wrong in the two texts'
 task :next do
-  puts faults('next')
+  Play::Texts.new(__dir__).next_release
 end
 
 task default: [:spec, :cop, :book]
