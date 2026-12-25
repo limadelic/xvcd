@@ -4,7 +4,6 @@ require_relative '../../book/topic'
 describe Book::Topic do
   let(:bodies) { { 'Sun and moon' => 'Look up.', 'Chapter 1' => 'Hey.' } }
   let(:text) { double.tap { |t| allow(t).to receive(:of) { |n| bodies[n] } } }
-  let(:draft) { '<p class="draft"><span>draft</span></p>' }
 
   def topic(chapter = nil)
     described_class.new('Sun and moon', text, chapter)
@@ -14,8 +13,8 @@ describe Book::Topic do
     expect(topic.id).to eq('sun_and_moon')
   end
 
-  it 'starts with its name and the draft mark' do
-    expect(topic.pages).to eq(["# Sun and moon\n\n#{draft}\n\nLook up."])
+  it 'starts with its name' do
+    expect(topic.pages).to eq(["# Sun and moon\n\nLook up."])
   end
 
   it 'puts the opening of the chapter on the pages before it' do

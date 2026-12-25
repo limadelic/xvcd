@@ -1,4 +1,3 @@
-require_relative 'draft'
 require_relative 'links'
 require_relative 'pages'
 require_relative 'part_list'
@@ -50,13 +49,8 @@ module Book
       list = PartList.new(patterns, numbers).pages
       Unit.new(
         kind: 'part', id: Slug.of(name[/\A[^:]+/]), name: name, left: true,
-        pages: open ? [html(front(name, patterns)), *list] : []
+        pages: open ? [html("# #{name}"), *list] : []
       )
-    end
-
-    def front(name, patterns)
-      draft = Draft.of(name) if patterns.any?(&:chapter)
-      "# #{name}\n\n#{draft}"
     end
 
     def html(page)
