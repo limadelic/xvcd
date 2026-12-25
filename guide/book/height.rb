@@ -2,6 +2,7 @@ module Book
   class Height
     CODE = /^```.*?^```/m.freeze
     LINE = 30
+    FIGURE = 372
 
     def self.of(page)
       new(page).pixels
@@ -23,12 +24,16 @@ module Book
     end
 
     def block_pixels(block)
+      return FIGURE if block.start_with?('![')
+
+      kind_pixels(block) || ((plain(block).size / 62.0).ceil * LINE) + 18
+    end
+
+    def kind_pixels(block)
       return 55 if block.start_with?('##')
       return table(block) if block.start_with?('|')
       return rows(block, 58) + 18 if block.match?(/\A[-\d]/)
       return rows(block, 56) + 40 if block.start_with?('>')
-
-      ((plain(block).size / 62.0).ceil * LINE) + 18
     end
 
     def rows(block, width)

@@ -1,9 +1,19 @@
 require_relative '../spec_helper'
+require_relative '../helpers/webp_bytes'
 require_relative '../../book/pages'
+require_relative '../../book/pictures'
 
 describe Book::Pages do
   let(:sut) { described_class }
   let(:text) { "# One\n\nFirst." }
+  let(:root) { Dir.mktmpdir('guide') }
+  let(:pictures) { Book::Pictures.new(root) }
+
+  before do
+    FileUtils.mkdir_p(File.join(root, 'pictures'))
+    bytes = WebpBytes.lossy(1536, 1024)
+    File.binwrite(File.join(root, 'pictures', 'robe.webp'), bytes)
+  end
 
   it 'renders markdown as html' do
     expect(sut.html(text)).to include('<h1>One</h1>')
@@ -38,5 +48,15 @@ describe Book::Pages do
 
   it 'keeps `code` inline' do
     expect(sut.html('Use `code` here.')).to include('<code>code</code>')
+  end
+
+  it 'writes a picture line as a figure with its size and caption' do
+    line = '![An empty bathrobe.](pictures/robe.webp "Nobody told the robe.")'
+    html = sut.html(line, pictures)
+    expect(html).to include(
+      '<figure><img src="pictures/robe.webp" alt="An empty bathrobe." ' \
+      'width="1536" height="1024" loading="lazy" decoding="async">' \
+      '<figcaption>Nobody told the robe.</figcaption></figure>'
+    )
   end
 end

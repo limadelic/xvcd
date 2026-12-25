@@ -7,9 +7,8 @@ require_relative 'unit'
 
 module Book
   class Source
-    def initialize(plan, text, file)
-      @plan = plan
-      @file = file
+    def initialize(plan, text, file, pictures = nil)
+      @plan, @file, @pictures = plan, file, pictures
       @topics = plan.topics.to_h do |name|
         [name, Topic.new(name, text, plan.chapter_at(name))]
       end
@@ -54,7 +53,7 @@ module Book
     end
 
     def html(page)
-      Pages.html(links.apply(page, @file))
+      Pages.html(links.apply(page, @file), @pictures)
     end
   end
 end
