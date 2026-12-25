@@ -157,8 +157,8 @@ describe Book::Build do
     FileUtils.cp(file, File.join(docs, 'theme', 'template.html.erb'))
     build
     expect(html).to include(
-      'sizes="32x32" href="tab_clear_32.png"',
-      'sizes="48x48" href="tab_clear_48.png"'
+      'sizes="32x32" href="head_clear_32.png"',
+      'sizes="48x48" href="head_clear_48.png"'
     )
   end
 
