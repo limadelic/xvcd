@@ -755,44 +755,50 @@ You're going to like this. Go to the board, and put one more line under Shortcut
 - abide: send a minion on haiku for the legwork
 ```
 
-Walk him around the block, so he's read it:
+Send the Dude out and back in, so he's read it:
 
 ```
 $ dude off
 $ dude on
 ```
 
-And then:
+And then, in his session:
 
 ```
 > which files in here say anything about a rug? abide
 ```
 
-Watch what he does. He doesn't go and look. He sends somebody.
+If there's no rug in your project, ask about something it does have. And `abide` can go at the front or at the end, he doesn't mind.
 
-A minion's a second Claude, a small one, a frog, with a counter of its own that's completely bare. It hops off and reads your forty files. It gets peanut shells everywhere. And then it comes back and says "these three," and it's gone, and so is its counter, and all forty files with it. What lands in front of the Dude is one line.
+Watch what he does. He doesn't get up. There's a pad of order slips on the bar, and he writes your question on the top one, tears it off and holds it out, and a frog takes it to the kitchen.
 
-I'll show you. While we've been talking, I had one read the fine print on the shoe rental. It's posted by the counter, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
+The frog's a minion. It's the Haiku helper from Chapter 2, sent on an errand: a second Claude, a small one, with a counter of its own that's completely bare. Back there it reads your forty files, and it gets peanut shells everywhere. Then the slip comes back with "these three" written on the back, and the frog's gone, and so is its counter, and all forty files with it. What landed in front of the Dude is one slip.
+
+I've got one of my own here. While we've been talking, I had a frog read the fine print on the shoe rental. It's posted by the counter, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
 
 > *Return the shoes. They're not liable for anything.*
 
-I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The brain hasn't moved.
+I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The brain hasn't moved since Eli, because the reading happened on somebody else's counter. The frog's number goes up, and now you know what it was carrying. In Chapter 2 the bar was only pretty. Now it's how you can tell.
 
-That's the whole trick, and now you can see it from the bar. The brain stays green for longer, because the reading happened on somebody else's counter. The frog's number goes up, because the frog did the carrying. The moon calms down. You had the bar in Chapter 2 and it was only pretty. Now it's how you know.
+"Give me that," says Walter, and takes the pad. He writes *look into the rug*, and underlines it, twice.
 
-It takes some getting used to, giving a good errand. You're the boss now, and so is he, and most of us have only ever had bosses.
+Don't ever send that one.
 
-| An errand | A cry for help |
+That frog takes a long time, and what it brings back is a painting of a rug. It's a beautiful rug, there's a little shadow under the fringe. Then the frog's gone, and its counter's gone, and the painting's on the Dude's counter, right in front of him, all of it, and he has to look at it for the rest of the night.
+
+So this gets taped up over the pad:
+
+| Slips that work | Slips that don't |
 |---|---|
 | which files use the old login? | look into the login |
 | run the tests, tell me which ones fail | make it work |
 | change this name to that one, in this file | clean up the code |
 
-You could give anything in the first column to a stranger with a bus ticket. Everything in the second one needs somebody who's been here all evening. If you send a frog out with one of those, it'll come back with a painting of a door. So take baby steps. If an errand comes back wrong, don't write a longer errand. Cut it in half.
+Could you give it to a stranger with a bus ticket? Anything on the left, you could. Anything on the right needs somebody who's been here all evening. If you can't say in one line what should come back, it's not a slip yet. So take baby steps, and if a slip comes back wrong, don't write a longer slip. Tear it in half.
 
-And he'll forget. I've got to be honest with you about that. You'll have the line on the board, he'll have read it, and an hour later there he is on his hands and knees in forty files, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
+And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad in his pocket, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
 
-There's something for that in the next release. It's called a hook, it's the last ball of the night, and once it's on, if he goes to run a command or change a file himself, he gets stopped before he does it, and he's told three words:
+In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command or change a file himself, it stops him halfway off the stool, with three words:
 
 ```
 send the minion
