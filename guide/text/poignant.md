@@ -465,7 +465,7 @@ The barman never cuts anybody off. You can be red and he'll pour, and ask if you
 > /model
 ```
 
-Pick a lighter one, and stay as late as you like. And if you'd rather drink without the slates looking at you, have the barman turn them to the wall:
+Pick a lighter one, and the blocks come slower. And if you'd rather drink without the slates looking at you, have the barman turn them to the wall:
 
 ```
 $ dude bar usage off
@@ -480,9 +480,9 @@ Put `on` where the `off` is, and they turn back around, up to date. The barman g
 
 ## Models
 
-And there's a band.
+The Dude's landlord has a show in the back room tonight, and everybody's going, because it's the landlord. The playbill's taped to the door:
 
-| | Plays | Good for |
+| | Name | Good for |
 |---|---|---|
 | 🐸 | Haiku | the small one, quick on its feet |
 | 🎸 | Sonnet | the one who can play anything you ask for |
@@ -491,25 +491,29 @@ And there's a band.
 
 "There's one called *Haiku?*" says Donny. It's the best night of his life.
 
-The small number by each one is its share of the answers, out of ten. So this:
+But the room's empty, and the chairs are still out in the van. Somebody's got to carry them in. One trip is one answer, and the small number next to a name is its share of all the answers in this session, out of ten. A light follows whoever's carrying right now. On your bar, the light is the color behind the emoji.
 
-```
-🐸⁸🎭²
-```
+The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
 
-means eight answers in every ten came from the frog and two from the masks. Helpers count too, and we haven't met the helpers. The one that's playing right now has a color behind it, like a spotlight. If you're on enterprise you only get the spotlight, not the numbers.
-
-Most people have never seen this about themselves. They turn it on, and it's `🎭¹⁰`. They've got the greatest tragic actor of the age, and they've had him carrying chairs. He'll do it, too! He'll carry a chair like nobody's ever carried a chair. You'll weep. You'll also look at the moon, and weep again.
-
-You don't need Opus to find out which file has the word *carpet* in it. The frog will do that and be back before you've put your glass down. So tell the Dude:
+Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
 ```
 > use a Haiku subagent for the small work
 ```
 
-He keeps the thinking and the frog hops off with the chairs. Come back to the bar a bit later and look at who's been playing. When the frog's number goes up and the work's still good, you've found the most useful trick in this book, and there's a whole chapter coming that's about nothing else.
+That gets you the frog as a helper, a second Claude, and a helper's trips count on the bill too. The other way to get a second name up there is `/model`.
 
-If you'd like the glass a little emptier:
+Look at the bill again later:
+
+```
+🐸⁸🎭²
+```
+
+Eight trips in ten were the frog's, and two were the actor's. The actor's in the front row now with his eyes shut, working out what the evening's about. That's the two. A big frog and a small mask is a good sign. Just check that the chairs face the stage, because it only counts if the work's still good. When it is, you've got the most useful trick in this book, and there's a whole chapter coming that's about nothing else.
+
+On an enterprise plan the bill has no numbers, only the light.
+
+And if you'd rather not know:
 
 ```
 $ dude bar models off
@@ -518,7 +522,7 @@ $ dude bar off
 bar is off
 ```
 
-The second one takes the whole bar down and leaves the rest of your settings the way they were. Now put them both back, with `dude bar on` and `dude bar models on`. I was only showing you the switch, and Chapter 4 needs the lights. Give it a week before you decide. Nobody ever got better at anything by looking at a number once.
+The first one takes the bill off the door. The second one puts out the lights in the whole place, and the rest of your settings stay the way they were. Now put both back, with `dude bar on` and `dude bar models on`, because Chapter 4 needs them. Give it a week before you decide. You've only just found out who was carrying.
 
 The Dude's finished his drink. As far as I could tell he did nothing at all for three topics, and he knows exactly how full he is, how fast he's going and who's doing the work. When did you last know all three?
 
