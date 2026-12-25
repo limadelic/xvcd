@@ -18,7 +18,7 @@ So I'm not here as the expert who has it figured out. I got here a bit earlier a
 
 The guy at the counter in the bathrobe is the dude. He's why we came.
 
-He started as therapy. I was working with an agent that kept getting things wrong with great confidence, and I was typing things at it that I didn't like seeing in my own handwriting. So I told it to be the Dude, from the movie, because I couldn't picture myself yelling at him. I lasted about a week. After that I was cursing at the Dude, and he was answering with rug jokes, and the rug jokes got old even faster than I did.
+He started as therapy. I was working with an agent that kept getting things wrong with great confidence, and I was typing things at it that I didn't like seeing in my own handwriting. So I told it to be the Dude, from The Big Lebowski, because I couldn't picture myself yelling at him. I lasted about a week. After that I was cursing at the Dude, and he was answering with rug jokes, and the rug jokes got old even faster than I did.
 
 As anger management he was a failure. But the name stuck. My whole team was calling their agent dude. When I moved from Windsurf to Claude Code I thought I'd left him behind, and he was already there when I arrived. I still can't fully explain that one.
 
@@ -26,7 +26,7 @@ What he became is easier to explain. Half of what I asked him to do every day ha
 
 That makes him two things with one name. There's the dude in the bathrobe, who is Claude Code with a name, some notes and a few habits. And there's `dude`, the command you type, which gives him all that. In this book you'll make the first with the second.
 
-Let's get the command in now, while there's no line at the counter. You need Claude Code, installed and logged in. You also need Ruby, 3.3 or newer:
+Let's get the command in now, while there's no line at the counter. You need Claude Code, installed, logged in and up to date (`claude update`), because the agent view, the screen we'll work from, needs a recent one. You also need Ruby, 3.3 or newer:
 
 ```
 ruby -v
@@ -40,14 +40,16 @@ gem install duder
 
 The gem is called `duder` and the command is `dude`.
 
-You should also know where the exit is before you sit down. To leave, turn him off and uninstall him (next release):
+You should also know where the exit is before you sit down. To leave, turn him off and uninstall him:
 
 ```
 dude off
 gem uninstall duder
 ```
 
-He takes his own things with him, along with any dude you made and never wrote anything for. Your settings, your rules and your sessions stay. Nothing gets deleted, either: it all moves to a temp folder, and he prints the path in case you regret it.
+With today's version, 0.2.6, the second line removes only the command. Whatever he put in place stays: the dudes and their files, and the bar from Chapter 2 if it's on, so run `dude bar off` first if you turned it on.
+
+The tidy way out is still coming (next release). With that one he takes his own things with him, along with any dude you made and never wrote anything for. Your settings, your rules and your sessions stay. Nothing gets deleted, either: it all moves to a temp folder, and he prints the path in case you regret it.
 
 ## Extreme vibe coding
 
@@ -80,7 +82,7 @@ dude on
 
 The first turns him off, the second brings him back. There's no name in them, so they're about the dude called dude, and they never touch anybody else. If you mean somebody else, you say who. He doesn't exist yet, so don't type them now. You'll make him in Chapter 1 with `dude new`, and they'll work from then on.
 
-A few things are written and working but not in the version you just installed. They're marked (next release). Read them, and try them when they arrive.
+A few things are written and working but not in duder 0.2.6, the version this book was written with. They're marked (next release). Read them, and try them when they arrive. `gem list duder` shows which version you have, and a later one may have them already.
 
 The dude is looking at your feet. You're in socks.
 
@@ -104,7 +106,7 @@ The flag has the word in its name. With it, Claude stops asking permission for a
 
 If you don't, and you go ahead anyway, know what you're holding. Git protects your project, as long as you commit first, and better if you also push, because the history lives in the same folder as the code. Git does nothing for your other files. It does nothing for your keys, or for what goes out over the network. Those are protected by luck and by Claude being reasonable, and it usually is.
 
-So go to a project folder. Never your home folder, where everything you own is within reach. Make a new one for tonight:
+So go to a project folder. Never your home folder, where everything you own is within reach. The best one has real code in it, all of it committed, because later on you'll send him looking through it. Pick one you wouldn't cry over. If you don't have one like that, make a new one:
 
 ```
 mkdir rug
@@ -113,7 +115,7 @@ git init
 git commit --allow-empty -m "before the dude"
 ```
 
-The last line is a commit with nothing in it, so there's a place to go back to. If you'd rather use a project you already have, pick one you wouldn't cry over, and commit everything first. Then:
+The last line is a commit with nothing in it, so there's a place to go back to. An empty folder works for now, but put some code in it before Chapter 4, or there'll be nothing to find. Then:
 
 ```
 dude yolo
@@ -183,7 +185,7 @@ dude new
 made: dude
 ```
 
-That's him. He also has two small files now, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
+That's him. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
 
 See who's in the building. This one only lists, it doesn't change anything:
 
@@ -270,7 +272,7 @@ dude -rm
 back: dude
 ```
 
-With a name, like `dude rm walter`, it's Walter who goes. Careful with the short one when you're tired.
+With a name, like `dude rm walter`, it's Walter who goes, and `dude walter rm` is the same. Careful with the short one when you're tired.
 
 So you have a dude, he's got shoes, and he's standing at the lane. You give him some work, real work this time, and for an hour he's wonderful. Then he asks you something you already told him. His next answer is slower, and a bit off. You look at the screen to see what's wrong with him, and the screen has nothing to say about it.
 
@@ -278,7 +280,7 @@ So you have a dude, he's got shoes, and he's standing at the lane. You give him 
 
 You've been bowling for an hour with somebody who may or may not be okay. He says he's fine. He'd say that in any case. So go to the bar, where there's a glass in front of everybody and you can see how full it is.
 
-This chapter turns on one line at the bottom of his session. You can work without it, plenty of people do. I'd say it's for later, for when you've calmed down enough to glance at a number and go on with what you were doing.
+This chapter turns on one line at the bottom of his session. Plenty of people work without it. Turn it on now anyway, because Chapter 4 needs it, and don't worry about it until then. By that time you'll have calmed down enough to glance at a number and go on with what you were doing.
 
 ## Brain
 
@@ -294,7 +296,7 @@ dude bar on
 bar is on
 ```
 
-If you already had a status line of your own, he says `another status line is there` and leaves it as it was. You'd have to take yours out first to use his, and that's up to you.
+If you already had a status line of your own, he says `another status line is there` and leaves it as it was. To use his you'd have to take yours out first, it's `statusLine` in `~/.claude/settings.json`, and that's up to you.
 
 Go back in with `dude yolo`, open his row and say something to him. At the bottom there's a line like this one:
 
@@ -415,7 +417,7 @@ The rest of your settings stay as they were. But turn it on again for now, and t
 
 On old agile teams there was always something on the wall: a chart, a lamp that went red when the build broke. You didn't open it or ask anybody for it. You walked past with your coffee and you knew. This line is that wall, one row high.
 
-And then comes the next morning. You open a new session. The bar is there, the glass is clean, and he's reading forty files himself again on the big model. You told him yesterday. You tell him again. You also tell him again to run the tests before he commits, and while you're typing it you notice that you know this sentence by heart.
+And then comes the next morning. You open a new session, somebody else this time, for another job. The bar is there, the glass is clean, and he's reading forty files himself on the big model. It was the dude you told yesterday, and nobody told this one. So you say it again. You also tell him to run the tests before he commits, and while you're typing it you notice that you know this sentence by heart.
 
 # Chapter 3: Rules
 
@@ -480,9 +482,9 @@ Keep the board short. Remember the ice in the glass: every line here is in his h
 
 You asked for one thing at nine. At eleven he's renaming variables in a file that has nothing to do with it, very happy, and when you look back you can see each step that took him there. The test failed because of the helper, the helper was ugly, there were three helpers. It all made sense at the time. Programmers were losing whole days like that long before there was an AI to do it for them.
 
-The global can't help here. It's for everybody, and this is about one dude and what he's doing tonight. That goes in his local, the notes file he got when you made him. So far it has his name in it.
+The global can't help here. It's for everybody, and this is about one dude and what he's doing tonight. That goes in his local, the notes file he got when you made him. It's `CLAUDE.local.md`, in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is and that his riley, his todos and his rules go in it. So far it only has his name.
 
-There are three sections in there. Riley is the main thing, and there's only one. Todo is for what can wait. Rules is for the ones that are only for him. Riley is a funny name for the main thing, and you'll be glad of it. "Is this the riley?" is a quicker question to ask at eleven than the long version.
+It takes three sections. Riley is the main thing, and there's only one. Todo is for what can wait. Rules is for the ones that are only for him. Riley is a funny name for the main thing, and you'll be glad of it. "Is this the riley?" is a quicker question to ask at eleven than the long version.
 
 You don't need to edit the file. Tell him, in the session:
 
@@ -581,7 +583,7 @@ You ask him a question with a small answer. Where do we set the timeout? He goes
 
 A minion fixes that. It's a subagent: a second Claude, with its own empty glass. It gets the errand, reads the thirty files, brings back the five words, and it's gone, with the thirty files. All that reached his brain was the errand and the answer.
 
-You've seen it already in Chapter 2, when you asked for a Haiku subagent. The trouble was asking again each day. You have a place for that now. Add a line under Shortcuts, in `~/.claude/CLAUDE.md`:
+You've seen it already in Chapter 2, when you asked for a Haiku subagent. The trouble was asking again with every new session. You have a place for that now. Add a line under Shortcuts, in `~/.claude/CLAUDE.md`:
 
 ```
 # Shortcuts
@@ -665,7 +667,9 @@ So he sends one. He can still read a file on his own, because sometimes he has t
 
 Don't take it for a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 
-He doesn't need a restart this time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it. In his session, tell him:
+He doesn't need a restart this time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it.
+
+That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` really squeezes the talk, and there's no New section to show for it. Once they're on, tell him, in his session:
 
 ```
 wash the car
@@ -691,9 +695,9 @@ And when it's done, quickly, before he gets around to it:
 - wash the car
 ```
 
-There it is, the way you typed it. Ask again a bit later and New is empty, and the car's in his Todo, where it can wait. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
+There it is, the way you typed it. He may wait for your next message before he empties New, so say something to him, then ask again. Now it's empty, and the car's in his Todo, where it can wait. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
 
-Now look at him. He's the same guy who came in wearing socks. He knows his name after a compact, he knows what he's looking for, he's got your rules on the wall and somebody to send for the ice. The brain's green and it's late. You could go on like this for hours, and I think you should be a little suspicious of how good that feels. It scares me, I told you that at the door. All night you've been taking the things you used to do yourself and giving them to him, and it was a relief each time.
+Now look at him. He's the same guy who stood there looking at your socks. He knows his name after a compact, he knows what he's looking for, he's got your rules on the wall and somebody to send for the ice. The brain's green and it's late. You could go on like this for hours, and I think you should be a little suspicious of how good that feels. It scares me, I told you that at the door. All night you've been taking the things you used to do yourself and giving them to him, and it was a relief each time.
 
 But he hasn't asked for anything. He's at the lane with the ball in his hand, looking back at you.
 
