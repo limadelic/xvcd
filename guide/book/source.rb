@@ -7,8 +7,11 @@ require_relative 'unit'
 
 module Book
   class Source
-    def initialize(plan, text, file, pictures = nil)
-      @plan, @file, @pictures = plan, file, pictures
+    def initialize(
+      plan, text, file, known = plan.topics, pictures = nil, front: false
+    )
+      @plan, @file, @known = plan, file, known
+      @pictures, @front = pictures, front
       @topics = plan.topics.to_h do |name|
         [name, Topic.new(name, text, plan.chapter_at(name))]
       end
@@ -22,9 +25,7 @@ module Book
     end
 
     def links
-      @links ||= Links.new(
-        @topics.transform_values { |topic| topic.id if topic.written? }
-      )
+      @links ||= Links.new(@known.to_h { |name| [name, id_of(name)] })
     end
 
     def tall
@@ -53,7 +54,12 @@ module Book
     end
 
     def html(page)
-      Pages.html(links.apply(page, @file), @pictures)
+      Pages.html(links.apply(page, @file), @pictures, front: @front)
+    end
+
+    def id_of(name)
+      topic = @topics[name]
+      topic.id if topic&.written?
     end
   end
 end

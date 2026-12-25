@@ -17,16 +17,17 @@ describe Book::Site do
     described_class.new(root: root, output: output, edition: 'today').call
   end
 
-  it 'writes the two pages, the icons and the two manifests' do
+  it 'writes the three pages, the icons and the three manifests' do
     expect(names).to contain_exactly(
-      'index.html', 'poignant.html', 'dude_clear_180.png', 'favicon.ico',
-      'clear.webmanifest', 'poignant.webmanifest', 'guide',
-      'apple-touch-icon.png', 'apple-touch-icon-precomposed.png'
+      'index.html', 'poignant.html', 'matrix.html', 'dude_clear_180.png',
+      'favicon.ico', 'clear.webmanifest', 'poignant.webmanifest',
+      'matrix.webmanifest', 'guide', 'apple-touch-icon.png',
+      'apple-touch-icon-precomposed.png'
     )
   end
 
-  it 'keeps the old address with two pages that lead to the root' do
+  it 'keeps the old address with three pages that lead to the root' do
     old = Dir.children(File.join(output, 'guide'))
-    expect(old).to contain_exactly('index.html', 'poignant.html')
+    expect(old).to contain_exactly('index.html', 'poignant.html', 'matrix.html')
   end
 end

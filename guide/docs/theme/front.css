@@ -1,0 +1,13 @@
+.front.dude { color: #00ff41; font-weight: 700; }
+
+.front.you { color: #e6ffe9; font-weight: 700; }
+
+.front.session { color: #3ba55d; font-weight: 700; }
+
+pre .front { user-select: none; }
+
+#shell .echo > span:first-child,
+#prompt label {
+  color: #00ff41;
+  font-weight: 700;
+}

@@ -5,12 +5,9 @@ module Book
       grep: 'grep', classic: 'exit'
     }.freeze
 
-    def initialize(name, edition, banner, dude: nil, avatar: nil)
-      @name = name
-      @edition = edition
-      @banner = banner
-      @dude = dude
-      @avatar = avatar
+    def initialize(name, edition, banner, dude: nil, avatar: nil, tapes: nil)
+      @name, @edition, @banner = name, edition, banner
+      @dude, @avatar, @tapes = dude, avatar, tapes
     end
 
     def html
@@ -27,6 +24,7 @@ module Book
         <div class="author">#{picture('avatar', @avatar, 'the human')}<p>#{@name.by}</p></div>
         </div></div></template>
         <div id="log" role="log"></div>
+        #{@tapes&.html}
         <form id="prompt" autocomplete="off"><label for="command"></label><input id="command" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command"></form>
         </div><div id="ghost" aria-hidden="true" hidden></div></div>
         <nav id="status" aria-label="Shell keys"><b>[dude]</b><span id="at"></span>#{keys}</nav>

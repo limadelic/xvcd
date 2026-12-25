@@ -88,7 +88,7 @@
     if (body[0]?.tagName !== 'H1') body.unshift(node('h1', {}, unit.id[0].toUpperCase() + unit.id.slice(1).replace(/_/g, ' ')));
     const out = node('article', {}, ...body);
     const i = files.indexOf(unit);
-    const next = files[i + 1];
+    const next = reach(i + 1);
     if (next) out.append(node('p', { className: 'more' }, '-- EOF -- ', link('next', `next: ${path(next)}`)));
     return out;
   }
@@ -166,9 +166,11 @@
     return node('article', {}, node('h1', {}, dt.textContent), ...[...dt.nextElementSibling.children].map(clean));
   }
 
+  const reach = i => (reel && ['glossary', 'index'].includes(files[i]?.kind) ? undefined : files[i]);
+
   function step(d) {
     const i = files.indexOf(here);
-    return files[i < 0 ? (d > 0 ? 0 : -1) : i + d];
+    return reach(i < 0 ? (d > 0 ? 0 : -1) : i + d);
   }
 
   const help = () => node('dl', { className: 'help' }, ...[
@@ -177,11 +179,78 @@
     ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
+  const tape = document.getElementById('tapes');
+  const reel = tape ? tapeRun(JSON.parse(tape.textContent)) : null;
+  let spot = reel ? tapeStart(reel) : 0;
+  const SCREEN = /^(dude yolo|claude( agents)?)( |$)/;
+  const SAY = {
+    screen: "That one opens a whole screen, and I haven't got it on tape. Type it in your own terminal, man.",
+    none: "I haven't got that one on tape. Type it in your own terminal, man.",
+  };
+  const say = text => node('p', { className: 'say' }, text);
+  const theRest = () => line("The rest isn't in here yet, man. ", node('a', { href: 'index.html#brain' }, 'Chapter 2'), ' is in the plain book.');
+  const leave = () => window.bookPick('clear', 'index.html', here ? here.id : '');
+  const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
+
+  function sgr(mode, params) {
+    const codes = params.split(';').map(Number);
+    let next = { ...mode };
+    for (let i = 0; i < codes.length; i++) {
+      const c = codes[i];
+      if (c === 0) next = {};
+      else if (c === 9 || c === 29) next.gone = c === 9;
+      else if (c === 38 || c === 48) {
+        next[c === 38 ? 'fg' : 'bg'] = true;
+        i += codes[i + 1] === 5 ? 2 : 4;
+      } else if (c === 39 || c === 49) next[c === 39 ? 'fg' : 'bg'] = false;
+      else if ((c >= 30 && c <= 37) || (c >= 90 && c <= 97)) next.fg = true;
+      else if ((c >= 40 && c <= 47) || (c >= 100 && c <= 107)) next.bg = true;
+    }
+    return next;
+  }
+
+  function paint(raw) {
+    const parts = raw.replace(/\r/g, '').split(/\x1b\[([\d;?]*)[ -\/]*([@-~])/);
+    const out = [];
+    let mode = {};
+    for (let i = 0; i < parts.length; i += 3) {
+      const text = parts[i].replace(/\x1b/g, '');
+      if (text) out.push(node('span', { className: [mode.fg && 'fg', mode.bg && 'bg', mode.gone && 'gone'].filter(Boolean).join(' ') }, text));
+      if (parts[i + 2] === 'm') mode = sgr(mode, parts[i + 1]);
+    }
+    return out;
+  }
+
+  function show(pieces) {
+    const out = node('pre', { className: 'tape' });
+    let raw = '';
+    (async () => {
+      for (const [ms, text] of pieces) {
+        await pause(ms);
+        raw += text;
+        out.replaceChildren(...paint(raw));
+        narrow(out);
+        out.scrollIntoView({ block: 'nearest' });
+      }
+    })();
+    return out;
+  }
+
+  function play(text) {
+    const typed = tapeWords(text);
+    if (SCREEN.test(typed)) return [say(SAY.screen)];
+    const step = tapeStep(reel, spot, typed);
+    if (!step) return [say(SAY.none)];
+    spot = step.place;
+    return step.take.pieces.length ? [show(step.take.pieces)] : [''];
+  }
+
   function answer(text) {
     const [name, ...rest] = text.split(/\s+/);
     const word = rest.join(' ');
     const unit = find(word || name);
     if (Object.hasOwn(EGGS, name)) return [EGGS[name](word)];
+    if (reel && ['dude', 'claude'].includes(name)) return play(text);
     if (name === 'home') { here = null; cwd = ''; return [motd(), 'cover']; }
     if (name === 'help') return [help()];
     if (name === 'cd') {
@@ -202,7 +271,7 @@
       return page ? [page, 'term_' + word.toLowerCase().replace(/[ -]/g, '_')] : [line(`No manual entry for ${word || 'nothing'}`)];
     }
     const target = name === 'next' ? step(1) : name === 'prev' ? step(-1) : unit;
-    if (['next', 'prev'].includes(name) && !target) return [line(`${name}: no more files`)];
+    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? theRest() : line(`${name}: no more files`)];
     if (name === 'cat' && !word) return [line('usage: cat file')];
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];
@@ -310,6 +379,7 @@
     if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
     if (command === 'clear') { log.replaceChildren(); return draw(); }
+    if (reel && ['exit', 'classic', 'blue'].includes(command)) return leave();
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
     const echo = node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + command);
     const entry = node('div', { className: 'entry' }, echo);

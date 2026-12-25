@@ -50,6 +50,14 @@ describe Book::Pages do
     expect(sut.html('Use `code` here.')).to include('<code>code</code>')
   end
 
+  it 'marks the fronts only when it is told to' do
+    text = "```\ndude:~$ ls\n```"
+    expect(sut.html(text)).not_to include('class="front')
+    expect(sut.html(text, front: true)).to include(
+      '<span class="front dude">dude:~$</span> ls'
+    )
+  end
+
   it 'writes a picture line as a figure with its size and caption' do
     line = '![An empty bathrobe.](pictures/robe.webp "Nobody told the robe.")'
     html = sut.html(line, pictures)
