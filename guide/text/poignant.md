@@ -137,6 +137,8 @@ Off, he goes home. On, he's back. There's no name in there, so it's the Dude you
 
 Bring socks.
 
+![Two feet in grey socks on a wet parking lot in pink neon light, with one big toe out through a hole.](pictures/socks.webp "Not those.")
+
 ---
 
 # Part 1: Solo Dude
@@ -368,6 +370,8 @@ removed: dude
 
 There wasn't a name in that, so that was the Dude himself. `dude ls` still shows him, with a line through him. For Walter you'd have to say so, `dude rm walter` or `dude walter rm`, she'll take it either way around. Donny's looking at the line.
 
+![An empty red bar stool with a bathrobe belt over its back, and a half full glass on the bar with a napkin on top.](pictures/stool.webp "He'll be back.")
+
 So she turns the pencil over:
 
 ```
@@ -419,6 +423,8 @@ Here's the thing I wish somebody had told me while I was still yelling at the pa
 Picture his spot at the bar, and say nobody ever clears it. Every glass stays, and every napkin, every peanut shell, everything you've said and he's said and every file he opened to check on something. When you say a new thing, he looks over the whole counter, from the beginning, and answers. Then your new thing goes on the counter too, with his answer next to it. The next time you speak, he looks at all of it again.
 
 So he's very attentive, and he's running out of counter.
+
+![A bar counter covered with used glasses, napkins and peanut shells, and a hand from a bathrobe holds one more glass over the only gap.](pictures/counter.webp "Put it anywhere.")
 
 That counter is called the context, and the brain shows you how much of it is taken:
 
@@ -511,6 +517,8 @@ But the room's empty, and the chairs are still out in the van. Somebody's got to
 
 The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
 
+![An actor in a long red velvet robe, seen from behind with a tragic mask on the back, carries one folding chair to the stage, and four more chairs lean on the wall.](pictures/chairs.webp "Four more.")
+
 Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
 ```
@@ -577,6 +585,8 @@ So you're up the ladder with the box of letters, and Walter's holding the ladder
 "I've got nine," says Walter, and starts dictating.
 
 You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
+
+![An arm reaches from a ladder and puts one white dash on a huge empty letter board over dark bowling lanes.](pictures/board.webp "That's one.")
 
 Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
 
@@ -682,6 +692,8 @@ You know the movie. A man wants his rug back. That's all he wants! It's a perfec
 
 That man had no riley.
 
+![A hand in a burnt bathrobe sleeve holds up an open matchbook, and a car burns on the street behind it.](pictures/matches.webp "Right. The rug.")
+
 You'd think it's laziness that kills a project, or bad code. But picture yourself at one in the morning with nineteen files changed. Every change is an improvement. It's all been fascinating. And the thing you sat down to do hasn't been started. What gets you is the second good idea. And you've got a partner now who'll chase any idea you mention, instantly, at full speed, and tell you it's a great one.
 
 So there's one line, and there's one of it. When something shiny comes by, it goes in Todo, where it'll be safe, and where nine times out of ten it'll turn out to have been a briefcase. When the main thing really does change, say so out loud and replace the line. You can't have two. If you've got two main things, what you have is a sentence with *and* in it, and a long night ahead.
@@ -736,6 +748,8 @@ Here's what else gets a word out of him:
 | `Git link a.md is not there` | you're pointing at a file that doesn't exist |
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
+
+![The tip of a red and cream bowling shoe is just on the black foul line, and a man on a low stool leans down to look at it.](pictures/line.webp "Over.")
 
 (The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
@@ -808,6 +822,8 @@ Don't ever send that one.
 
 That frog takes a long time, and what it brings back is a painting of a rug. It's a beautiful rug, there's a little shadow under the fringe. Then the frog's gone, and its counter's gone, and the painting's on the Dude's counter, right in front of him, all of it, and he has to look at it for the rest of the night.
 
+![A painting of a rug in a gold frame, taller than the man who holds it, stands on the pale place where the rug was.](pictures/painting.webp "He looked into it.")
+
 So this gets taped up over the pad:
 
 | Slips that work | Slips that don't |
@@ -857,6 +873,8 @@ It's a good summary! I can't find a mistake in it. It's all in there: the bird, 
 And the thing Donny said, the one I'd been saving all night? Don't look at me. It was on the counter.
 
 That's how it happened to him, too. There wasn't any drama. He'd been talking all evening, and his counter filled up, and the barman came by with a napkin and a cloth. If you go over there now, he's perfectly friendly. He knows there was a haiku, it says so right there on the napkin. Ask him how it went.
+
+![A man in a bowling shirt, seen from behind, sits alone at a nearly closed bar with one napkin on the counter.](pictures/recap.webp "Did I miss anything?")
 
 He's still sitting there. I think that's what gets me. He's got the same name and he's still blue, and he looks at you like somebody who's just come in halfway through a movie. The old words are in a log on your disk somewhere, if you know where to dig. But *he* doesn't have them, and he doesn't know there's anything to miss. Walter wanted to do something, so he put the bin with the peanut shells into a coffee can, and he's started on a few words, and it's turning out to be mostly about Walter.
 
@@ -967,6 +985,8 @@ But I'm not going to tell you it worked. You'll have to throw that one yourself.
 You pick up the ball. It's the ugly one, the one nobody else wanted, and it's been yours all night. Slide with the one foot, stop with the other. Eli's looking at the line. Walter's stopped talking, which you didn't know he could do. And it leaves your hand, and it feels like nothing, and that's how you know.
 
 It takes a long time to get down there.
+
+![Seen from between the pins, a bowling ball rolls down the lane, people stand and watch it, and a man in a bathrobe sits at the bar with his back to them.](pictures/pin.webp "Any minute now.")
 
 Behind you the Dude's on his stool, in front of a clean counter with one napkin on it. You don't turn around.
 
