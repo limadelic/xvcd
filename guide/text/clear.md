@@ -312,7 +312,7 @@ Think of the glass. The solid blocks are the ice, already in there when they han
 
 ![One glass on an empty bar counter, with ice at the bottom, a drink to a little more than half, and free space above it.](pictures/glass.webp "There's room.")
 
-He starts green. Past a third he goes yellow, and past two thirds he goes red. The one above has five of nine blocks taken, so he's yellow.
+He starts green. Past a third he goes yellow, and past two thirds he goes red. The brain in that line at the bottom has five of nine blocks taken, so he's yellow.
 
 When the glass is full, Claude does the squeeze from Chapter 1, the one that sent your favorite session back polite and new. It's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can also ask for it yourself, by typing `/compact` in his session, and it's nicer to do it between two jobs than to have it happen in the middle of one. Either way, think of what you'd remember of tonight if somebody asked you next week. You'd have the story, and you'd have lost the exact words.
 
