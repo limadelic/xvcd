@@ -1,4 +1,3 @@
-require_relative 'draft'
 require_relative 'fit'
 require_relative 'slug'
 
@@ -42,7 +41,7 @@ module Book
     end
 
     def heading
-      title = "# #{@name}\n\n#{Draft.of(@name)}"
+      title = "# #{@name}"
       @chapter && !opens? ? "#{mark('chapter')}\n\n#{title}" : title
     end
 

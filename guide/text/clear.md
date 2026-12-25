@@ -97,14 +97,16 @@ The flag has the word in its name. With it, Claude stops asking permission for a
 
 If you don't, and you go ahead anyway, know what you're holding. Git protects your project, as long as you commit first, and better if you also push, because the history lives in the same folder as the code. Git does nothing for your other files. It does nothing for your keys, or for what goes out over the network. Those are protected by luck and by Claude being reasonable, and it usually is.
 
-So go to a project folder. Never your home folder, where everything you own is within reach. Pick a project you wouldn't cry over.
+So go to a project folder. Never your home folder, where everything you own is within reach. Make a new one for tonight:
 
 ```
-cd your-project
-git status
+mkdir rug
+cd rug
+git init
+git commit --allow-empty -m "before the dude"
 ```
 
-If there's something uncommitted, commit it. When it's clean:
+The last line is a commit with nothing in it, so there's a place to go back to. If you'd rather use a project you already have, pick one you wouldn't cry over, and commit everything first. Then:
 
 ```
 dude yolo
@@ -224,34 +226,44 @@ dude new walter color blue
 Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name, like `dude walter off`. If you got the name wrong, change it:
 
 ```
-dude mv walter maude
+dude walter mv smokey
 ```
 
 ```
-walter is maude now
+walter is smokey now
 ```
 
-It's the same dude, with the same conversation and the same color. And if you're done with her:
+It's the same dude, with the same conversation and the same color. He was better as Walter, so put it back:
 
 ```
-dude rm maude
-```
-
-```
-removed: maude
-```
-
-Run `dude ls` and you'll still see her, struck through, like a name crossed off the score sheet. It's better than gone, because sooner or later you cross out the wrong one. This brings her back:
-
-```
-dude -rm maude
+dude smokey mv walter
 ```
 
 ```
-back: maude
+smokey is walter now
 ```
 
-Without a name, `dude rm` crosses out the dude himself, and `dude -rm` returns him. Careful with that one when you're tired.
+And when you're done with somebody:
+
+```
+dude rm
+```
+
+```
+removed: dude
+```
+
+There was no name in that one, so it was the dude himself. Run `dude ls` and you'll still see him, struck through, like a name crossed off the score sheet. It's better than gone, because sooner or later you cross out the wrong one. This brings him back:
+
+```
+dude -rm
+```
+
+```
+back: dude
+```
+
+With a name, like `dude rm walter`, it's Walter who goes. Careful with the short one when you're tired.
 
 So you have a dude, he's got shoes, and he's standing at the lane. You give him some work, real work this time, and for an hour he's wonderful. Then he asks you something you already told him. His next answer is slower, and a bit off. You look at the screen to see what's wrong with him, and the screen has nothing to say about it.
 
@@ -293,13 +305,19 @@ When the glass is full, Claude does what's called a compact. The whole talk beco
 
 It's easy to take the forgetting personally. Now you can look down, see that he's in the red, and stop explaining the same thing to him louder.
 
-You can have the same thing without going into the session (next release). `dude bar` prints the line in the shell, and this prints one piece of it:
+You can have the same thing without going into the session (next release). The first of these prints the line in the shell, the second prints one piece of it, and the third takes a piece away:
 
 ```
+dude bar
 dude bar brain
+dude bar brain off
 ```
 
-If he hasn't had a bar yet, it says `no bar yet for dude`. And `dude bar brain off` takes the piece away and prints `brain is off`, though I'd keep that one if I could only keep one.
+```
+brain is off
+```
+
+If he hasn't had a bar yet, it says `no bar yet for dude`. And put the brain back with `dude bar brain on`. If I could only keep one piece, I'd keep that one.
 
 ## Sun and moon
 
@@ -366,7 +384,17 @@ use a Haiku subagent for the small work
 
 Do that, give him a few small things to find, and watch the frog grow. A big frog and a small mask is a good sign. It means the expensive one is mostly thinking and somebody cheaper is walking around the building.
 
-You can turn this one off too, with `dude bar models off`, which prints `models is off`. And if you're done with the whole line:
+You can turn this one off too:
+
+```
+dude bar models off
+```
+
+```
+models is off
+```
+
+And if you're done with the whole line:
 
 ```
 dude bar off
@@ -376,7 +404,7 @@ dude bar off
 bar is off
 ```
 
-The rest of your settings stay as they were. But turn it on again for now, because we'll be looking at it in Chapter 4.
+The rest of your settings stay as they were. But turn it on again for now, and the models too, because we'll be looking at it in Chapter 4.
 
 On old agile teams there was always something on the wall: a chart, a lamp that went red when the build broke. You didn't open it or ask anybody for it. You walked past with your coffee and you knew. This line is that wall, one row high.
 
@@ -408,6 +436,24 @@ You can do better on the first try. Open `~/.claude/CLAUDE.md` in your editor. I
 
 The first section is how things are done here. The second is my favorite, because it saves your hands. A shortcut is a word, and the line says what he does when you type that word. He gives you nine paragraphs about a semicolon, you type `tldr`, and you get one line.
 
+When you want to know what's on the board without opening an editor, ask in the shell:
+
+```
+dude global
+dude global shortcuts
+dude global short
+```
+
+The first one prints the whole thing. The other two print one section, because part of the name is enough:
+
+```
+# Shortcuts
+
+- tldr: say it again in one line
+```
+
+It sounds like nothing while the file has two lines. In a month it'll have forty, and you'll be sure there was one about commits.
+
 He's been on all this time, though, and he read the file when he started, before your lines were in it. He needs to come in through the door again:
 
 ```
@@ -421,21 +467,7 @@ Now open his row, ask him to explain something with a lot of history, like time 
 tldr
 ```
 
-When you want to know what's on the board without opening an editor, ask in the shell:
-
-```
-dude global shortcuts
-```
-
-```
-# Shortcuts
-
-- tldr: say it again in one line
-```
-
-Part of the name is enough, so `dude global short` works too. `dude global` alone prints the whole thing. It sounds like nothing while the file has two lines. In a month it'll have forty, and you'll be sure there was one about commits.
-
-Keep it short all the same. Remember the ice in the glass: every line here is in his head from the first minute, in every session, before anybody says a word. A rule that you never miss is taking up room for one that you would.
+Keep the board short. Remember the ice in the glass: every line here is in his head from the first minute, in every session, before anybody says a word. A rule that you never miss is taking up room for one that you would.
 
 ## Local
 
@@ -507,7 +539,13 @@ If your file is the one from two topics ago and nothing else, he prints nothing.
 ~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
 ```
 
-You get the file, the line, the section, and what's wrong. One line for each fault. Put the dash back.
+You get the file, the line, the section, and what's wrong. One line for each fault. Put the dash back, and ask him again:
+
+```
+dude eli global
+```
+
+Nothing. That's the good answer.
 
 If you already had a big CLAUDE.md before tonight, you probably got more than one. These are the usual ones:
 
@@ -646,28 +684,12 @@ And when it's done, quickly, before he gets around to it:
 - wash the car
 ```
 
-There it is, the way you typed it. Ask again a bit later and New is empty. Look in the other place:
-
-```
-! dude local todo
-```
-
-The car's in there. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
+There it is, the way you typed it. Ask again a bit later and New is empty, and the car's in his Todo, where it can wait. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
 
 Now look at him. He's the same guy who came in wearing socks. He knows his name after a compact, he knows what he's looking for, he's got your rules on the wall and somebody to send for the ice. The brain's green and it's late. You could go on like this for hours, and I think you should be a little suspicious of how good that feels. It scares me, I told you that at the door. All night you've been taking the things you used to do yourself and giving them to him, and it was a relief each time.
 
 But he hasn't asked for anything. He's at the lane with the ball in his hand, looking back at you.
 
-You haven't built anything yet, you know. You've got a haiku and a clean car. Type it one more time, to see where you are:
-
-```
-! dude local riley
-```
-
-```
-## Riley
-
-- riley: find the rug
-```
+You haven't built anything yet, you know. You've got a haiku and a clean car. And there's still one line under Riley, if you look in his local: find the rug.
 
 It's still early for a place like this. Somebody two lanes over gets a strike and doesn't even turn around to see who saw it. The pins come down in front of you, all ten, and the prompt is empty.
