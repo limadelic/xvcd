@@ -578,7 +578,7 @@ Say: A rule is a request. A hook is under the floor, and it does it every time.
 
    The conversation becomes a summary.
 
-6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If you're slow, New is empty and the car is in his Todo. If he stops and asks, say `abide`: with the hooks on, only a minion can write in his local.
+6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If you're slow, New is empty and the car is in his Todo.
 
    (next release)
 

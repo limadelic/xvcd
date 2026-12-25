@@ -742,7 +742,7 @@ There's something for that in the next release. It's called a hook, it's the las
 send the minion
 ```
 
-He can still read with his own eyes. But somebody else throws.
+He can still read with his own eyes, and write in his own matchbook. But somebody else throws.
 
 ```
 🧠 ██▓▓▓▓▓▓░   🎳 X X X X X X X X X X   240

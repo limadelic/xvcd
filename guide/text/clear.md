@@ -616,7 +616,7 @@ The first one is the shortcut from before, with teeth. When he tries to run a co
 send the minion
 ```
 
-So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. And it's only for him, the dude called dude, that's the name at the end of the command. Donny can go on doing everything himself.
+So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. And it's only for him, the dude called dude, that's the name at the end of the command. Donny can go on doing everything himself.
 
 Don't take it for a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 

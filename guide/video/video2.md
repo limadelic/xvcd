@@ -40,7 +40,7 @@ You're where the topic Hooks of video 1 ended, before the way out. The gem is st
 
    Press Enter on the row `dude`. The bar is along the bottom.
 
-6. The riley is the rug, and New is empty. If New isn't empty, say `merge New into Todo and Rules, then empty it. abide`.
+6. The riley is the rug, and New is empty. If New isn't empty, tell him to merge it.
 
    (Claude can differ)
 
@@ -72,12 +72,12 @@ Say: Test first, watch it fail, then the smallest code that fixes it. Tell him o
 1. Three rules, one prompt.
 
    ```
-   > Three rules for your local. Test: first, in rug_test.rb with minitest, one test for each line the game prints, run ruby rug.rb and compare, then stop and wait for me. Code: only when I say so, the smallest that passes, in rug.rb. Commit: one for each green step, only those two files. abide
+   > Three rules for your local. Test: first, in rug_test.rb with minitest, one test for each line the game prints, run ruby rug.rb and compare, then stop and wait for me. Code: only when I say so, the smallest that passes, in rug.rb. Commit: one for each green step, only those two files.
    ```
 
-   The minion writes them down: with the hooks on, he can't touch a file himself, not even his local.
+   He writes them down.
 
-2. Check that he did. If one is missing, tell him that one again, with `abide`.
+2. Check that he did. If one is missing, tell him that one again.
 
    (Claude can differ)
 
@@ -214,7 +214,7 @@ Say: We're in an alley, so it should keep score, right? That's a briefcase.
 1. Put it where it's safe.
 
    ```
-   > Shiny idea: the game keeps a bowling score. Put it in your Todo, don't build it. abide
+   > Shiny idea: the game keeps a bowling score. Put it in your Todo, don't build it.
    ```
 
 2. It's in there, and nobody's building it. If he starts on it, press Esc and say `Todo only`.
@@ -358,10 +358,10 @@ Say: Somebody wanted the rug. That was you.
 3. The main thing is done, so it goes.
 
    ```
-   > We found the rug. Take the riley out of your local. abide
+   > We found the rug. Take the riley out of your local.
    ```
 
-4. No rug in his pocket. The score is still in Todo, where it can wait. If the riley is still there, tell him again, with `abide`.
+4. No rug in his pocket. The score is still in Todo, where it can wait. If the riley is still there, tell him again.
 
    (Claude can differ)
 
