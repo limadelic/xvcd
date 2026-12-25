@@ -2,7 +2,7 @@
 
 A book about working with Claude Code all night and still being fine in the morning.
 
-**[Read it here](https://limadelic.github.io/xvcd/guide/)**
+**[Read it here](https://xvcd.org/)**
 
 You need Ruby 3.3 or newer and [Claude Code](https://code.claude.com), installed and logged in.
 

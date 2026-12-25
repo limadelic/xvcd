@@ -4,7 +4,7 @@ require_relative '../../book/site'
 
 describe Book::Site do
   let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
-  let(:output) { File.join(Dir.mktmpdir('site'), 'guide') }
+  let(:output) { File.join(Dir.mktmpdir('site'), 'book') }
   let(:names) { Dir.children(output) }
 
   before do
@@ -19,7 +19,12 @@ describe Book::Site do
   it 'writes the two pages, the icons and the two manifests' do
     expect(names).to contain_exactly(
       'index.html', 'poignant.html', 'icon_clear_180.png',
-      'clear.webmanifest', 'poignant.webmanifest'
+      'clear.webmanifest', 'poignant.webmanifest', 'guide'
     )
+  end
+
+  it 'keeps the old address with two pages that lead to the root' do
+    old = Dir.children(File.join(output, 'guide'))
+    expect(old).to contain_exactly('index.html', 'poignant.html')
   end
 end
