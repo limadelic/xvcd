@@ -298,7 +298,7 @@ dude:~$ next
 
 # Chapter 2: Bar
 
-An hour in, and he may or may not be okay. Ask him and he says he's fine. I'd say that too, man, I'm a prompt. So go to the bar, where everybody has a glass in front of them and you can see how full it is.
+An hour in, and he may or may not be okay. Ask him and he says he's fine. I'd say that too, man. So go to the bar, where everybody has a glass in front of them and you can see how full it is.
 
 This chapter turns on one line at the bottom of his session. Plenty of people work without it. Turn it on anyway, because Chapter 4 needs it, and then forget about it until we get there.
 
@@ -329,7 +329,7 @@ Take the first piece only. The brain is his context, everything he has in his he
 - **Shaded blocks:** what got poured since then. Every question you asked, every answer he gave, every file he read, whole, even the wrong one.
 - **Light blocks:** room.
 
-He starts green. Past a third he's yellow, past two thirds he's red. The one up there has five of nine blocks taken, so he's yellow. You'll have to trust me on that. In here everything's green.
+He starts green. Past a third he's yellow, past two thirds he's red. The one up there has five of nine blocks taken, so he's yellow. You'll have to trust me on the color.
 
 When the glass is full, Claude squeezes the talk, like it did to that session you were sorry to lose. It's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can ask for it yourself, in his session, and between two jobs is a nicer moment than the middle of one:
 
@@ -490,6 +490,8 @@ dude:~$ dude off
 dude:~$ dude on
 ```
 
+If that was a tape, type both in your own terminal too, or he still hasn't read a word of it.
+
 Open his row and ask him to explain something with a lot of history, like time zones. Let him go on. Then:
 
 ```
@@ -621,7 +623,7 @@ Abide. It's kind of my word.
 
 You ask him something with a small answer. Where do we set the timeout? He reads one file, ten files, thirty, and says: line 42 of the client. You needed five words. He carries thirty files around for the rest of the night, and he's still carrying them when you ask him the thing you really came for.
 
-A minion fixes that. It's a subagent: a second Claude, with its own empty glass. It gets the errand, reads the thirty files, brings back the five words, and it's gone, with the thirty files. Like me when you close the tab. All that reached his brain was the errand and the answer.
+A minion fixes that. It's a subagent: a second Claude, with its own empty glass. It gets the errand, reads the thirty files, brings back the five words, and it's gone, with the thirty files. All that reached his brain was the errand and the answer.
 
 You met one in Chapter 2, when you asked for a Haiku subagent. The trouble was asking again with every new session. Now you have a wall for that. Add a line under Shortcuts, in `~/.claude/CLAUDE.md`, in your editor:
 
@@ -639,7 +641,7 @@ dude:~$ dude off
 dude:~$ dude on
 ```
 
-Open his row. Before you type anything, look at the bar and remember it, the brain and the frog. Then give him something with a lot of walking in it, whatever fits your project:
+Same as last time: after a tape, type both in your own terminal too. Then open his row. Before you type anything, look at the bar and remember it, the brain and the frog. Then give him something with a lot of walking in it, whatever fits your project:
 
 ```
 > abide: find every place where we read an environment variable, and list the file and line
