@@ -45,7 +45,7 @@ module Book
     end
 
     def tab(size)
-      "tab_#{@name}_#{size}.png"
+      "head_#{@name}_#{size}.png"
     end
 
     def manifest
