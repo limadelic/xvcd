@@ -28,6 +28,7 @@ jobs:
           bundler-cache: true
           working-directory: guide
       - run: bundle exec rake
+      - run: bundle exec rake play
       - if: github.ref == 'refs/heads/wip'
         uses: actions/upload-pages-artifact@v3
         with:
