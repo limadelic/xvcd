@@ -338,6 +338,7 @@
   }
 
   function narrow(pre) {
+    if (pre.classList.contains('says')) return;
     pre.style.fontSize = '';
     pre.style.whiteSpace = 'pre';
     const size = parseFloat(getComputedStyle(pre).fontSize);

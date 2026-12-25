@@ -202,7 +202,7 @@ The list shows your Claude sessions too, so Donny's on it. That doesn't make him
 
 To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
 
-```
+```says
 somebody ruined my rug and I want it replaced
 ```
 
@@ -391,7 +391,7 @@ The little number is the share of the answers in this session, out of ten. Here 
 
 You might wonder how one conversation gets to have two models in it. You can switch with `/model`, that's one way. But he can also send a helper, a second Claude with its own model, to do an errand and report back. The helpers count in these numbers. You just ask him:
 
-```
+```says
 use a Haiku subagent for the small work
 ```
 
@@ -494,7 +494,7 @@ It takes three sections. Riley is the main thing, and there's only one. Todo is 
 
 You don't need to edit the file. Tell him, in the session:
 
-```
+```says
 The main thing is: find the rug. Write it in your local as the riley.
 ```
 
@@ -609,7 +609,7 @@ dude on
 
 Open his row. Before you type anything, look at the bar and remember it, the brain and the frog. Then give him something with a lot of walking in it, whatever fits your project:
 
-```
+```says
 abide: find every place where we read an environment variable, and list the file and line
 ```
 
@@ -633,7 +633,7 @@ Just before the compact, `dude recap` takes what you typed since the last one an
 
 Then the compact happens, the talk becomes a summary, and as he comes back he's told where his local is and what to do with it:
 
-```
+```says
 Merge its New section into Todo and Rules, then empty it.
 ```
 

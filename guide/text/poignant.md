@@ -301,7 +301,7 @@ He'll tell you he's the Dude. He's very relaxed about it. People have climbed mo
 
 Now you tell him something:
 
-```
+```says
 > somebody ruined my rug and I want it replaced
 ```
 
@@ -515,7 +515,7 @@ The first time most people look, the bill says `🎭¹⁰`. That's the actor wit
 
 Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
-```
+```says
 > use a Haiku subagent for the small work
 ```
 
@@ -649,7 +649,7 @@ In the pocket of the bathrobe there's a matchbook. It's where he writes the thin
 
 It's called the local. It's that second small file from Chapter 1, the one for his notes, and so far it's got his name in it. The label says `CLAUDE.local.md`, it's in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is, and that his riley, his todos and his rules go in it. The riley is the main thing, so let's give him something to live for. Tell him, in his session:
 
-```
+```says
 > The main thing is: find the rug. Write it in your local as the riley.
 ```
 
@@ -794,7 +794,7 @@ $ dude on
 
 And then, in his session:
 
-```
+```says
 > which files in here say anything about a rug? abide
 ```
 
@@ -882,7 +882,7 @@ What's left is what *you* said.
 
 So that's what `dude recap` saves. You don't run it yourself, a hook does, and it comes with the last ball. Just before the barman's cloth comes down, it takes what you've typed since the last time, word for word, typos and all, and writes it in the matchbook under a section called New. It takes nothing Claude said. Then the counter's wiped, and somebody tells the Dude where his local is, and says one more thing to him:
 
-```
+```says
 Merge its New section into Todo and Rules, then empty it.
 ```
 
