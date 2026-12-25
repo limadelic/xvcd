@@ -318,11 +318,10 @@ describe Book::Build do
     )
   end
 
-  it 'gives each face its file and the topics of its text' do
+  it 'gives the button the file and the topics of the next text' do
     expect(html).to include(
-      'data-text="clear" data-file="index.html" ' \
-      'data-topics="observer visitor mediator"',
-      'data-text="matrix" data-file="matrix.html" data-topics="observer"'
+      'data-text="poignant" data-file="poignant.html" ' \
+      'data-topics="observer visitor mediator"'
     )
   end
 

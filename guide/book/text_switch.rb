@@ -2,7 +2,28 @@ module Book
   class TextSwitch
     Face = Struct.new(:version, :image, :topics)
 
-    SCRIPT = File.read(File.join(__dir__, '..', 'docs', 'theme', 'faces.js'))
+    SCRIPT = <<~'JS'
+      (() => {
+        const tale = document.getElementById('tale');
+        const keys = [' ', 'Enter'];
+        const hashTopic = () =>
+          location.hash.replace('#', '').replace(/_\d+$/, '');
+        const pick = (text, file, topics, topic) => {
+          const at = topics.includes(topic) ? '#' + topic : '';
+          try { localStorage.setItem('book_text', text) } catch (e) {}
+          location.href = file + location.search + at;
+        };
+        window.bookPick = (text, file, topic = hashTopic()) => {
+          const same = text === tale.dataset.text;
+          const topics = same ? tale.dataset.topics.split(' ') : [];
+          pick(text, file, topics, topic);
+        };
+        const stop = e => keys.includes(e.key) && e.stopPropagation();
+        const go = () => window.bookPick(tale.dataset.text, tale.dataset.file);
+        tale.addEventListener('keydown', stop);
+        tale.addEventListener('click', go);
+      })();
+    JS
 
     def initialize(version, faces)
       @version = version
@@ -20,43 +41,30 @@ module Book
     end
 
     def html
-      wrap = %(<div class="tale" data-text="#{@version.name}">)
-      [wrap, button, "#{menu}</div>", script].join("\n")
+      [button, "<script>\n#{SCRIPT}</script>"].join("\n")
     end
 
     private
 
-    def script
-      "<script>\n#{SCRIPT}</script>"
-    end
-
-    def menu
-      list = @faces.map { |face| choice(face) }.join("\n")
-      %(<div id="tale-faces" class="faces">\n#{list}\n</div>)
-    end
-
     def button
-      name = @version.name
-      %(<button id="tale" type="button" aria-expanded="false" ) +
-        %(aria-controls="tale-faces" aria-label="Text: #{name}. ) +
-        %(Choose a text."><img src="#{present.image}" alt=""></button>)
+      %(<button id="tale" type="button" aria-label="#{label}" ) +
+        %(data-tip="#{@version.name}" data-text="#{nxt.version.name}" ) +
+        %(data-file="#{nxt.version.file}" ) +
+        %(data-topics="#{nxt.topics.join(' ')}">) +
+        %(<img src="#{here.image}" alt=""></button>)
     end
 
-    def present
-      @faces.find { |face| current?(face) }
+    def label
+      "This is the #{@version.name} text. " \
+        "Switch to the #{nxt.version.name} one."
     end
 
-    def choice(face)
-      mark = current?(face) ? ' aria-current="true"' : ''
-      %(<button type="button" data-text="#{face.version.name}" ) +
-        %(data-file="#{face.version.file}" ) +
-        %(data-topics="#{face.topics.join(' ')}"#{mark}>) +
-        %(<img src="#{face.image}" alt="">) +
-        %(<span>#{face.version.name}</span></button>)
+    def here
+      @faces.find { |face| face.version.name == @version.name }
     end
 
-    def current?(face)
-      face.version.name == @version.name
+    def nxt
+      @faces.rotate(@faces.index(here) + 1).first
     end
   end
 end
