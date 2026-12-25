@@ -221,6 +221,8 @@
     return out;
   }
 
+  const follow = out => log.lastElementChild?.contains(out) && form.scrollIntoView({ block: 'nearest' });
+
   function show(pieces) {
     const out = node('pre', { className: 'tape' });
     let raw = '';
@@ -230,7 +232,7 @@
         raw += text;
         out.replaceChildren(...paint(raw));
         narrow(out);
-        out.scrollIntoView({ block: 'nearest' });
+        follow(out);
       }
     })();
     return out;
