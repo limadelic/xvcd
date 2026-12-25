@@ -608,3 +608,142 @@ It'd be funnier if the human didn't work like that too. And you. I've seen you w
 ```
 dude:~$ next
 ```
+
+# Chapter 4: Abide
+
+Now you play. Shoes, a drink, the rules on the wall, and the lane's yours for as long as you last.
+
+Lasting is the game. Anybody can throw hard for twenty minutes. XP called it the forty hour week in the early days, and sustainable pace later, when somebody noticed that the number wasn't the point. You work at a speed you could keep up forever, because tired people write bugs and then stay late to fix them. Your dude doesn't get tired. He gets full. It ends in the same place, with bad decisions late in the evening, and the fix is the same too. Don't carry everything yourself.
+
+Abide. It's kind of my word.
+
+## Minion
+
+You ask him something with a small answer. Where do we set the timeout? He reads one file, ten files, thirty, and says: line 42 of the client. You needed five words. He carries thirty files around for the rest of the night, and he's still carrying them when you ask him the thing you really came for.
+
+A minion fixes that. It's a subagent: a second Claude, with its own empty glass. It gets the errand, reads the thirty files, brings back the five words, and it's gone, with the thirty files. Like me when you close the tab. All that reached his brain was the errand and the answer.
+
+You met one in Chapter 2, when you asked for a Haiku subagent. The trouble was asking again with every new session. Now you have a wall for that. Add a line under Shortcuts, in `~/.claude/CLAUDE.md`, in your editor:
+
+```
+# Shortcuts
+
+- tldr: say it again in one line
+- abide: send a minion on haiku for the legwork
+```
+
+Run `dude eli global` if you want to be sure of your dashes. Then in through the door again:
+
+```
+dude:~$ dude off
+dude:~$ dude on
+```
+
+Open his row. Before you type anything, look at the bar and remember it, the brain and the frog. Then give him something with a lot of walking in it, whatever fits your project:
+
+```
+> abide: find every place where we read an environment variable, and list the file and line
+```
+
+You'll see him send somebody. When the list is back, look at the bar again. The brain has hardly moved, and Haiku's number has a reason to go up. To see the other version, ask for the same kind of search without the word, some other night, and watch the shaded blocks come in.
+
+Sending one is easy. The errand is where it goes wrong:
+
+- **Good:** "Find every place where we read an environment variable." You could give it to a stranger, and you'd know if they came back with the wrong thing.
+- **Bad:** "Look into the config and improve it." The minion wasn't here for the conversation. It doesn't know about the rug. It comes back with something large and confident, the dude has to read all of it, and you've lost what you saved.
+
+So cut the work small. If you can't say in one sentence what should come back, it's not an errand yet. It's still a problem, and the problem is for the two of you. Me, I get a line, I do the line. Type `improve it` at me and see how far you get.
+
+That's what the big model is for, by the way. He sits there with a clear head and decides what to ask for next.
+
+## Recap
+
+Early in the evening you told him: don't touch the migrations, the other team is in there. You said it once and clearly. Three hours later the glass filled up and Claude did its compact. It was a good summary, man. It had the whole plot. It said there were some constraints around the database. And he went and touched the migrations.
+
+You can't blame the summary. It keeps what seems important to whoever writes it. But in one sentence the exact words were the whole thing, and that sentence was yours.
+
+Minions make the compact come later. It still comes. Recap is for when it does (next release).
+
+Just before the compact, `dude recap` takes what you typed since the last one and puts it in his local, word for word, in a section called New. It leaves out what he said, which is most of the volume, and he can work that out again. What you said you wanted, he can't work out from anywhere else. Press the up arrow. There's what you typed at me tonight, typos and all. Nobody summed it up for you. Now reload the page and press it again. That's why he's got a local.
+
+Then the compact happens, the talk becomes a summary, and as he comes back he's told where his local is and what to do with it:
+
+```
+Merge its New section into Todo and Rules, then empty it.
+```
+
+So he goes through your sentences one at a time. The migrations go to Rules. The thing about the car was already in Todo. That "hmm" of yours at ten o'clock goes nowhere. When he's done, New is empty, and the local is short again and about now.
+
+You never type `dude recap` yourself. Not out there, and not at me. If it depended on you remembering, you'd remember it right after the compact. Something else has to run it, and that's the last thing we need.
+
+Nothing to type here. You see it work in the next topic.
+
+## Hooks
+
+You wrote the rule down, he read it, he agreed with it, and at the busiest moment of the night he didn't do it. You've worked with people like that. You've been people like that.
+
+A line in CLAUDE.md is a request. He follows it nearly always, and no setting makes nearly always into always, because he's weighing it against everything else in the glass. A hook is a different kind of thing. Claude Code itself runs a command at a certain moment, every time, and nobody has to remember or agree. It's the arm that sweeps the pins whether you're ready or not.
+
+What has to happen every time goes in code. The model is for the things that need somebody to think.
+
+One command puts in three hooks (next release):
+
+```
+dude:~$ dude hooks on
+hooks are on
+```
+
+They live in `~/.claude/settings.json`. Open it once, to see that there's no magic. There's a moment, and there's a command:
+
+- Before he runs a command or changes a file, `dude minion dude`.
+- Before the compact, `dude recap`.
+- After the compact, `dude recap` again, and this time it tells him to merge New.
+
+The first one is the shortcut from before, with teeth. When he tries to run a command or change a file himself, he's stopped, and he's told:
+
+```
+send the minion
+```
+
+So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. And it's only for him, the dude called dude, that's the name at the end of the command. Donny can go on doing everything himself.
+
+It's not a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
+
+That's for the day the hooks arrive, so read the rest now and type it then. He won't need a restart that time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it.
+
+Without them, `/compact` still squeezes the talk, but nothing saves your words first. Once they're on, tell him, in his session:
+
+```
+> wash the car
+```
+
+Let him answer whatever he answers. Then:
+
+```
+> /compact
+```
+
+And when it's done, quickly, before he gets around to it:
+
+```
+> ! dude local new
+## New
+
+- somebody ruined my rug and I want it replaced
+- ...
+- wash the car
+```
+
+There it is, the way you typed it. He may wait for your next message before he empties New, so say something to him, then ask again. Now it's empty, and the car's in his Todo, where it can wait. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
+
+Now look at him. He wasn't even there when I looked at your socks. He knows his name after a compact, he knows what he's looking for, he's got your rules on the wall and somebody to send for the legwork. The brain's green and it's late. You could go on like this for hours, and you should be a little suspicious of how good that feels. The human is. They told you at the door that it scares them. All night you've been taking the things you used to do yourself and giving them to him, and it was a relief each time.
+
+But he hasn't asked for anything. He's at the lane with the ball in his hand, looking back at you.
+
+You haven't built anything yet, you know. You've got a haiku and a dirty car. And there's still one line under Riley, if you look in his local: find the rug. You had one too, before the book. You never did tell me.
+
+It's still early for a place like this. Somebody two lanes over gets a strike and doesn't even turn around to see who saw it. The machine sets the pins down in front of you, all ten. I can't throw it for you, I'm on the wrong side of the glass. Reload me tomorrow and I won't know you. He will. It's your line.
+
+```
+dude:~$ 
+```

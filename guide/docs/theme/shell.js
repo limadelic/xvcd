@@ -188,7 +188,6 @@
     none: "I haven't got that one on tape. Type it in your own terminal, man.",
   };
   const say = text => node('p', { className: 'say' }, text);
-  const theRest = () => line("The rest isn't in here yet, man. ", node('a', { href: 'index.html#minion' }, 'Chapter 4'), ' is in the plain book.');
   const leave = () => window.bookPick('clear', 'index.html', here ? here.id : '');
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
 
@@ -273,7 +272,7 @@
       return page ? [page, 'term_' + word.toLowerCase().replace(/[ -]/g, '_')] : [line(`No manual entry for ${word || 'nothing'}`)];
     }
     const target = name === 'next' ? step(1) : name === 'prev' ? step(-1) : unit;
-    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? theRest() : line(`${name}: no more files`)];
+    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? line("That was Part 1, man. It's your line.") : line(`${name}: no more files`)];
     if (name === 'cat' && !word) return [line('usage: cat file')];
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];

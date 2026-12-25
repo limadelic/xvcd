@@ -6,7 +6,8 @@ describe 'the chapters of the Matrix page' do
   let(:chapters) do
     {
       'Chapter 2: Bar' => ['Brain', 'Sun and moon', 'Models'],
-      'Chapter 3: Rules' => ['Global', 'Local', 'Eli']
+      'Chapter 3: Rules' => ['Global', 'Local', 'Eli'],
+      'Chapter 4: Abide' => ['Minion', 'Recap', 'Hooks']
     }
   end
   let(:topics) { chapters.values.flatten }
@@ -51,8 +52,8 @@ describe 'the chapters of the Matrix page' do
     expect(filed - matrix.topics).to be_empty
   end
 
-  it 'points the end of the book to Chapter 4 in the plain book' do
-    expect(shell).to include("'Chapter 4'", 'index.html#minion')
-    expect(shell).not_to include("'Chapter 3'")
+  it 'ends the book on the Matrix page' do
+    expect(shell).to include("That was Part 1, man. It's your line.")
+    expect(shell).not_to include("The rest isn't in here yet")
   end
 end
