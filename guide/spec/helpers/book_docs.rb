@@ -17,6 +17,7 @@ module BookDocs
       ".cover { color: red; background: url(cover.webp) }\n",
     'docs/theme/cover.webp' => 'webp bytes',
     'docs/theme/face.css' => ".face { background: url(cover_face.webp) }\n",
+    'docs/theme/back.css' => ".back { background: url(back_face.webp) }\n",
     'docs/theme/book.js' => "var book = 1;\n",
     'docs/theme/drawer.css' => "#drawer[hidden] { display: none }\n",
     'docs/theme/drawer.js' => "var drawer = 1;\n",

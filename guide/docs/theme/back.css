@@ -1,0 +1,16 @@
+.back {
+  background: url(back_face.webp) center / 100% 100% no-repeat;
+  box-shadow: -4px 3px 0 var(--paper-edge), -6px 5px 0 #cdbb92, -8px 7px 0 var(--paper-edge), -10px 9px 0 #c4b088,
+    0 26px 40px rgba(0, 0, 0, 0.6);
+}
+
+#book.bound .back {
+  --pw: calc(var(--ph) * 5 / 7);
+}
+
+@media (max-width: 700px) {
+  #book.bound .back {
+    --ph: min(calc(100dvh - 2rem - var(--top)), calc((100vw - 2rem) * 7 / 5));
+    --pw: calc(var(--ph) * 5 / 7);
+  }
+}

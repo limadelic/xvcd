@@ -14,7 +14,7 @@ describe Book::Build do
     File.read(File.expand_path('../../docs/theme/matrix.css', __dir__))
   end
   let(:sections) do
-    html.scan(%r{<section class="([^"]+)" id="([^"]+)">(.*?)</section>}m)
+    html.scan(%r{<section class="([^"]+)" id="([^"]+)"[^>]*>(.*?)</section>}m)
   end
   let(:ids) { sections.map { |_, id| id } }
   let(:classes) { sections.to_h { |klass, id, _| [id, klass] } }
