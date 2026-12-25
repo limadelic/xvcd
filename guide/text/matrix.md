@@ -204,7 +204,7 @@ dude:~$ dude new
 made: dude
 ```
 
-That's him, on my tape. Type it in your own terminal and there's one that's yours. Not me, I come with the page.
+That's him, on my tape. Type it in your own terminal and there's one that's yours, already running in the background. Not me, I come with the page.
 
 He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He has two small files, in `.claude/dudes/dude/` of your project, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. Chapter 3 is about filling them in.
 
@@ -223,7 +223,9 @@ you$ dude ls
   donny
 ```
 
-To talk to him, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
+It lists your Claude sessions too, so Donny's on it. That doesn't make him a dude. He has no files, only the conversation.
+
+To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
 
 ```
 > somebody ruined my rug and I want it replaced
@@ -243,7 +245,7 @@ dude:~$ dude on
 on: dude
 ```
 
-Open his row again and ask him what you lost tonight. It's the same conversation, and he knows about the rug. Reload this page and ask me. I got nothing.
+Go back in with `dude yolo`, open his row again and ask him what you lost tonight. It's the same conversation, and he knows about the rug. Reload this page and ask me. I got nothing.
 
 Off and on, that's most of it. The rest is worth one try, and better on somebody else. Make Walter:
 

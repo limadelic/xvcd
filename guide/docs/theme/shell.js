@@ -188,7 +188,6 @@
     none: "I haven't got that one on tape. Type it in your own terminal, man.",
   };
   const say = text => node('p', { className: 'say' }, text);
-  const leave = () => window.bookPick('clear', 'index.html', here ? here.id : '');
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
 
   function sgr(mode, params) {
@@ -384,7 +383,6 @@
     if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
     if (command === 'clear') { log.replaceChildren(); return draw(); }
-    if (reel && ['exit', 'classic', 'blue'].includes(command)) return leave();
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
     const echo = node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + command);
     const entry = node('div', { className: 'entry' }, echo);
@@ -456,8 +454,10 @@
     const script = lines.flatMap((text, i) => [...[...text].map((_, n) => [text.slice(0, n + 1), 38]), [text, i === 2 ? 650 : 420]]);
     let timer = null;
     const stop = e => {
+      const button = e?.target.closest?.('.themes, #tale');
+      if (button && e.type === 'keydown') return;
       clearTimeout(timer);
-      if (e?.type === 'click' && !e.target.closest('.themes, #tale')) e.stopPropagation();
+      if (e?.type === 'click' && !button) e.stopPropagation();
       removeEventListener('keydown', stop, true);
       removeEventListener('click', stop, true);
       shell.classList.remove('waking');

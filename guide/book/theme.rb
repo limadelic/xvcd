@@ -7,14 +7,13 @@ module Book
     end
 
     def css(version)
-      fronts = version.fixed? ? read('front.css') : ''
+      fronts = version.matrix? ? read('front.css') : ''
       book_css + cover_css + face_css + back_css + read('drawer.css') +
         read('matrix.css') + fronts + read('edition.css')
     end
 
     def js(version)
-      names = version.fixed? ? JS - %w[theme] : JS
-      names -= %w[tape] unless version.taped?
+      names = version.taped? ? JS : JS - %w[tape]
       names.map { |name| read("#{name}.js") }.join
     end
 

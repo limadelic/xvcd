@@ -7,7 +7,6 @@ module Book
     PLANS = { 'matrix' => 'index_matrix.yml' }.freeze
     BASE = { 'matrix' => 'clear' }.freeze
     TAPED = %w[matrix].freeze
-    FIXED = %w[matrix].freeze
 
     attr_reader :name
 
@@ -27,8 +26,8 @@ module Book
       TAPED.include?(@name)
     end
 
-    def fixed?
-      FIXED.include?(@name)
+    def matrix?
+      @name == 'matrix'
     end
 
     def file
@@ -52,7 +51,7 @@ module Book
     end
 
     def face
-      "face_#{@name}.webp"
+      "face_#{base}.webp"
     end
 
     def icon(size)

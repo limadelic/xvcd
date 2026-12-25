@@ -16,12 +16,10 @@ describe Book::Switch do
     )
   end
 
-  it 'is not on the page when the open classic book is past the cover' do
+  it 'is on every page, on the cover and past it' do
     css = File.read(File.expand_path('../../docs/theme/book.css', __dir__))
-    past = 'body:has(#book .page.open:not(.cover)) .themes'
-    expect(css).to include(
-      %(:root:not([data-theme="matrix"]) #{past} {\n  display: none;\n})
-    )
+    expect(css).to include('.themes {')
+    expect(css).not_to match(/\.page\.open[^{]*\.themes/)
   end
 
   it 'gives each button the version it goes to' do

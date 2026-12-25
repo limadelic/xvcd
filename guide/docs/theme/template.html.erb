@@ -15,6 +15,7 @@
 let theme = location.search.slice(1)
 try { if (!['matrix', 'classic'].includes(theme)) theme = localStorage.getItem('book_theme') } catch (e) {}
 if (theme === 'matrix') document.documentElement.dataset.theme = 'matrix'
+if (theme === 'classic') delete document.documentElement.dataset.theme
 </script>
 <style>
 <%= css %>

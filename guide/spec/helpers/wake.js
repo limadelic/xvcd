@@ -24,6 +24,9 @@ const element = props => ({
   closest: () => null,
   ...props
 });
+let active = null;
+const command = thing();
+command.focus = () => (active = command);
 const classes = new Set(['shell']);
 const shell = element({
   classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) },
@@ -37,7 +40,7 @@ const other = element();
 other.addEventListener('click', () => (location.href = 'other'));
 const theme = element({ closest: sel => (sel.includes('.themes') ? {} : null) });
 theme.addEventListener('click', () => (location.href = 'theme'));
-const byId = { shell, tale, tapes: null };
+const byId = { shell, tale, command, tapes: null };
 globalThis.document = {
   documentElement: { dataset: { theme: 'matrix' } },
   getElementById: id => (id in byId ? byId[id] : thing()),
@@ -60,6 +63,8 @@ const fire = (type, target, extra = {}) => {
   return event;
 };
 const press = (key, target) => {
-  if (!fire('keydown', target, { key }).prevented && [' ', 'Enter'].includes(key)) fire('click', target);
+  active = target;
+  const { prevented } = fire('keydown', target, { key });
+  if (!prevented && active === target) fire('click', target);
 };
 const result = () => ({ href: location.href, waking: classes.has('waking') });
