@@ -652,15 +652,16 @@ The book shows this one at the start, in The dude. Here it comes last, because y
    bar is off
    ```
 
-5. Take him out. The number is the one of your gem.
+5. Take him out. It asks about the command `dude`: answer `y`. The number is the one of your gem.
 
    ```
    $ gem uninstall duder
+   Remove executables:
+   	dude
+
+   in addition to the gem? [Yn]  y
+   Removing dude
    Successfully uninstalled duder-0.2.6
    ```
 
    With 0.2.6 only the command goes: the dudes and their files stay. A later gem takes his own things out too, and prints the path of the temp folder. Your settings, your rules and your conversations stay with both.
-
-6. (not in the book)
-
-   If it asks to remove the executable `dude`, answer `y`.
