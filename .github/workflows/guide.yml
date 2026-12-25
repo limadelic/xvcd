@@ -2,14 +2,14 @@ name: Guide
 
 on:
   push:
-    branches: [wip]
+    branches: [main, wip]
     paths: ['guide/**', '.github/workflows/guide.yml']
 
 permissions:
   contents: read
 
 concurrency:
-  group: guide
+  group: guide-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,12 +28,14 @@ jobs:
           bundler-cache: true
           working-directory: guide
       - run: bundle exec rake
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: guide/site
 
   deploy:
     needs: book
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
