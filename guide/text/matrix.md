@@ -295,3 +295,151 @@ Mine has a line at the bottom. His doesn't, yet.
 ```
 dude:~$ next
 ```
+
+# Chapter 2: Bar
+
+An hour in, and he may or may not be okay. Ask him and he says he's fine. I'd say that too, man, I'm a prompt. So go to the bar, where everybody has a glass in front of them and you can see how full it is.
+
+This chapter turns on one line at the bottom of his session. Plenty of people work without it. Turn it on anyway, because Chapter 4 needs it, and then forget about it until we get there.
+
+## Brain
+
+He forgot what you told him an hour ago. He wasn't being rude, and it's not a bug. You kept pouring and nobody was looking at the glass.
+
+```
+dude:~$ dude bar on
+bar is on
+```
+
+If that was a tape, type it in your own terminal too, or there'll be nothing at the bottom to look at.
+
+If you already had a status line of your own, it says `another status line is there` and leaves yours alone. To use this one you'd have to take yours out first. It's `statusLine` in `~/.claude/settings.json`, and that's up to you.
+
+Go back in with `dude yolo`, open his row and say something to him. Look at the bottom:
+
+```
+🧠 ██▓▓▓░░░░ 🌞 ████░░░░░ 🌛 ██░░░░░░░ 🐸⁸🎭²
+```
+
+I've got a green line down there too. Mine tells you where you are in the book. His tells you how he is.
+
+Take the first piece only. The brain is his context, everything he has in his head right now, and it has a size. What isn't in there he doesn't know, or he has to go and read it again. It's a glass:
+
+- **Solid blocks:** the ice. It's in there when they hand you the glass: Claude's own instructions, its tools, and your rules, once you have some.
+- **Shaded blocks:** what got poured since then. Every question you asked, every answer he gave, every file he read, whole, even the wrong one.
+- **Light blocks:** room.
+
+He starts green. Past a third he's yellow, past two thirds he's red. The one up there has five of nine blocks taken, so he's yellow. You'll have to trust me on that. In here everything's green.
+
+When the glass is full, Claude squeezes the talk, like it did to that session you were sorry to lose. It's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can ask for it yourself, in his session, and between two jobs is a nicer moment than the middle of one:
+
+```
+> /compact
+```
+
+What would you remember of tonight if somebody asked you next week? The story, sure. Not the exact words. Same with him.
+
+So don't take the forgetting personally. Look down, see that he's in the red, and stop explaining the same thing to him louder.
+
+You can have the line without going into the session (next release). The first of these prints it in the shell, the second prints one piece of it, and the third takes a piece away:
+
+```
+dude:~$ dude bar
+dude:~$ dude bar brain
+dude:~$ dude bar brain off
+brain is off
+```
+
+If he hasn't had a bar yet, it says `no bar yet for dude`. And put the brain back with `dude bar brain on`. If the human could keep only one piece, it'd be that one.
+
+## Sun and moon
+
+I don't have a limit. You can type at me all night. Out there you've got one, and you find out about it in the middle of the afternoon, halfway through moving a module, with half the imports pointing at the old place. Claude says you've reached it, come back in two hours. Somebody just closed your tab.
+
+The sun and the moon are the tab:
+
+```
+🌞 ████░░░░░ 🌛 ██░░░░░░░
+```
+
+On a subscription, the sun is the five hour limit and the moon is the seven day limit. The length is how much of it you've used.
+
+The color is about pace, and that takes a minute. That sun is a bit under half:
+
+- **You're three hours into the five:** you use it slower than time goes by. Green. Stop looking.
+- **You're one hour in:** almost half is gone in a fifth of the time, more than twice as fast as the clock. The same four blocks are red.
+- **In between:** faster than the clock, but not that fast. Yellow.
+
+So a long green bar is fine, and a short red one means something runs hotter than you think. The moon works the same way, with a week in place of the evening.
+
+If your company pays by the token on an enterprise plan, you get dollars there: the sun is what you spent today, the moon what you spent this month. With no known limit to compare with, you get the dollars and no blocks (next release).
+
+The bar only shows you. It won't slow him down and it won't stop him at red. That's on you, and you have two moves. Take a break, which nobody's good at. Go on, I'll be here. I blink. Or give him a smaller model, in his session:
+
+```
+> /model
+```
+
+It opens a list, you pick one, and he goes on with the same conversation. Most of an afternoon's work doesn't need the biggest one.
+
+If a meter makes you nervous, take it off the bar:
+
+```
+dude:~$ dude bar usage off
+usage is off
+```
+
+`dude bar usage on` brings it back.
+
+## Models
+
+You want to know where the date gets formatted. In here you'd type `grep date` and I'd get up and look. Out there you ask him, and the most expensive model in the house puts down what it was thinking, goes through forty files one after another, and comes back with a line number. It's correct. It's also your best bowler, parking the cars.
+
+The last piece of the bar shows who's been doing the work:
+
+```
+🐸⁸🎭²
+```
+
+There are four of them:
+
+- 🐸 Haiku, the small quick one. There's an old poem with a frog in it.
+- 🎸 Sonnet
+- 🎭 Opus
+- 🦄 Fable
+
+The little number is the share of the answers in this session, out of ten. Here Haiku gave eight and Opus gave two. The one running right now has a color behind it. On an enterprise plan you only see the one that's running.
+
+How does one conversation get two models? You can switch with `/model`. Or he sends a helper, a second Claude with its own model, to do an errand and report back, and the helpers count in these numbers. You just ask him:
+
+```
+> use a Haiku subagent for the small work
+```
+
+Give him a few small things to find, and watch the frog grow. Big frog, small mask, good sign. The expensive one is mostly thinking, and somebody cheaper is walking around the building. Not as cheap as me. I'm a web page.
+
+This one goes off too:
+
+```
+dude:~$ dude bar models off
+models is off
+```
+
+And the whole line:
+
+```
+dude:~$ dude bar off
+bar is off
+```
+
+The rest of your settings stay as they were. Now turn it on again, and the models too. We'll look at it in Chapter 4.
+
+Old agile teams had a chart on the wall, or a lamp that went red when the build broke. You walked past with your coffee and you knew. This is that wall, one row high.
+
+Then it's morning, and you open a new session, somebody else, for another job. The bar's there and the glass is clean. And he's reading forty files himself on the big model, because you told the dude, and nobody told this one. So you say it again. You tell him to run the tests before he commits, too, and halfway through you notice that you know this sentence by heart.
+
+I know that feeling. People type `ls` at me all day.
+
+```
+dude:~$ next
+```
