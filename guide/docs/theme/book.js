@@ -101,6 +101,10 @@
     for (let size = 16.5; size >= 13 && over(text); size -= 0.5) text.style.fontSize = `${size}px`;
   }
 
+  const ends = (a, b) => a === 0 && b === starts.at(-1);
+  const loops = (a, b) => phone.matches && (ends(a, b) || ends(b, a));
+  const ahead = (from, to) => (loops(from, to) ? to < from : to > from);
+
   function paint(animate) {
     const k = opening();
     const start = starts[k];
@@ -113,7 +117,7 @@
     settle();
     pages.forEach((p, i) => p.classList.toggle('open', i >= start && i < end));
     next.forEach(fit);
-    if (animate && from !== null && from !== start && !calm.matches) spinPages(old, next, start > from);
+    if (animate && from !== null && from !== start && !calm.matches) spinPages(old, next, ahead(from, start));
     document.dispatchEvent(new Event('opened'));
   }
 
@@ -140,7 +144,7 @@
     sync('pushState');
   }
 
-  const turn = d => go(opening() + d);
+  const turn = d => go((opening() + d + starts.length) % starts.length);
 
   function jump(hash) {
     show(hash, true);
@@ -185,7 +189,6 @@
       return;
     }
     if (!inBook) return;
-    if (opening() === 0) return turn(1);
     turn(e.clientX < innerWidth / 2 ? -1 : 1);
   });
 
