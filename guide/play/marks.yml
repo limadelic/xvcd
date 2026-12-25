@@ -1,0 +1,125 @@
+- number: 0
+  topic: New dude
+  command: dude ls
+
+- number: 5
+  topic: New dude
+  command: dude new
+
+- number: 6
+  topic: New dude
+  command: dude ls
+
+- number: 8
+  topic: New dude
+  command: dude off
+
+- number: 9
+  topic: New dude
+  command: dude on
+
+- number: 11
+  topic: New dude
+  command: dude new walter color blue
+
+- number: 12
+  topic: New dude
+  command: |
+    dude walter off
+    dude walter on
+    dude off walter
+    dude on walter
+
+- number: 13
+  topic: New dude
+  command: dude walter mv smokey
+
+- number: 14
+  topic: New dude
+  command: dude smokey mv walter
+
+- number: 15
+  topic: New dude
+  command: |
+    dude rm
+    dude ls
+
+- number: 16
+  topic: New dude
+  command: dude -rm
+
+- number: 17
+  topic: Brain
+  command: dude bar on
+
+- number: 22
+  topic: Sun and moon
+  command: |
+    dude bar usage off
+    dude bar usage on
+
+- number: 24
+  topic: Models
+  command: dude bar models off
+
+- number: 25
+  topic: Models
+  command: |
+    dude bar off
+    dude bar on
+    dude bar models on
+
+- number: 26
+  topic: Global
+  command: |
+    dude global
+    dude global shortcuts
+    dude global short
+  before:
+    - global: |
+        # Core rules
+
+        - run the tests before a commit
+
+        # Shortcuts
+
+        - tldr: say it again in one line
+
+- number: 27
+  topic: Global
+  command: |
+    dude off
+    dude on
+
+- number: 31
+  topic: Riley
+  command: dude local riley
+  exit: 1
+
+- number: 32
+  topic: Eli
+  command: dude eli global
+
+- number: 33
+  topic: Eli
+  command: dude eli global
+  exit: 1
+  before:
+    - swap: ["- tldr", "* tldr"]
+
+- number: 34
+  topic: Eli
+  command: dude eli global
+  before:
+    - swap: ["* tldr", "- tldr"]
+
+- number: 35
+  topic: Minion
+  command: |
+    dude eli global
+    dude off
+    dude on
+  before:
+    - swap:
+        - "- tldr: say it again in one line"
+        - "- tldr: say it again in one line\n- abide: send a minion on haiku for the legwork"

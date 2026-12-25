@@ -89,7 +89,9 @@ But there was always a governor on the engine, and it was us. Two people can pai
 
 The bird doesn't have a dentist.
 
-So that's extreme vibe coding. It's the same knobs, with the governor off. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
+So that's extreme vibe coding. It's the same knobs, with the governor off. You take each XP practice and ask what it turns into when there's an AI in it from the first minute to the last. You don't adapt it, and you don't water it down until it's fit for a meeting. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
+
+The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what Rails is to Ruby, a layer of strong opinions on top, so that one way of working gets practical. Everything he does goes back to something those programmers did, and he hasn't got a knob for anything else. That's a limit, and it's why he's worth having. What you're after is work that comes out right on Monday too, with the customer looking, on principle and not on cherries.
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
 
@@ -208,7 +210,7 @@ Type this and press Enter:
 > write a haiku about bowling
 ```
 
-A row appears. Somebody's here! That row is a session, one conversation with one Claude, and it's already working. Press Enter on it and you're inside, and there's your haiku. Mine went:
+A row appears. Somebody's here! That row is a session, one conversation with one Claude, and it's already working. Move down to it, press Enter, and you're inside, and there's your haiku. Mine went:
 
 > *Ten pins wait in white.*\
 > *The ball thinks about it, long.*\
@@ -314,7 +316,7 @@ No name means the Dude. He lives in the folder where you typed `dude new`, but `
 
 He knows. It's the same dude and the same conversation, and as far as he can tell you never got up.
 
-Go back out to the shell, because the league secretary's here with the sheet. She does it all in pencil. She's met bowlers.
+Go back out to the shell, because the league secretary's here with the sheet. She does it all in pencil. She's met bowlers. The big man from the next bench is first in line.
 
 "Name?" she says. "Color?"
 
@@ -325,7 +327,7 @@ made: walter
 
 "I was blue," says Donny.
 
-"I've *always* been blue," says Walter, who's four seconds old.
+"I've *always* been blue," says Walter, who's been on the sheet for four seconds.
 
 With two of them on the sheet, a name says which one you mean. `dude walter off` sends Walter home, in theory. `dude walter on` wakes him up, and that one's never been a problem.
 
@@ -366,6 +368,8 @@ back: dude
 She rubs the line out, blows the crumbs off the paper, and there he is. Everywhere else in the shell, a dash near an `rm` means you're pressing harder. Here it's the end with the eraser.
 
 That's his whole life on one page: `new`, `ls`, `on`, `off`, `mv`, `rm`, and a dash for regret. You're wearing the shoes. Your own are back there in a little wooden box, with a number on it, and you've already forgotten the number.
+
+Never mind. The Dude remembers everything. It's early.
 
 ```
 🧠 ██▓▓░░░░░   🎳 X X X   30
@@ -443,34 +447,36 @@ The X's are strikes, one for each topic, and I'm being generous. The number's th
 
 ## Sun and moon
 
-That's the tab.
+The barman keeps two slates behind him, and he looks at the clock before he looks at the glasses.
 
-If you're on a subscription, there are two limits on how much Claude you can drink. The sun 🌞 is the one for five hours. The moon 🌛 is the one for seven days. The blocks tell you how much of each you've used up.
+The slates are your tab. If you're on a subscription, the sun 🌞 is tonight's, and it's the five hour limit. The moon 🌛 is the week's, and it's the seven day limit. The barman draws blocks for what you've drunk, so the blocks are how much you've used.
 
-But the blocks aren't the interesting part, it's the color, because the color is your *pace*. It knows how much you've used and how much time has gone by, and it compares the two.
+Say you sat down at seven, so the sun's evening is over at midnight. You drank four blocks out of nine in the first hour, and you've ordered nothing since. Is four a lot? The barman won't say until he's found the clock, because the blocks have a color, and the color's your *pace*: what you've used, against the time that's gone.
 
-- **Green:** you're drinking no faster than the clock.
-- **Yellow:** you're ahead of the clock.
-- **Red:** you're going more than twice as fast as the clock. Sir. *Sir.*
+At eight o'clock, those four blocks are **red**. You're going more than twice as fast as the clock. The barman puts both hands on the bar. "Sir," he says.
 
-It takes a moment to get used to. A sun that's nearly full and green is a lovely sight, it means the five hours are nearly up and you've spent them well. A sun with four short blocks, in red, one hour in, means you'll be finished long before the evening is. A long bar with a calm color beats a short bar with an angry one, and I'd say that's true outside of computers as well.
+At half past eight, they're **yellow**. You're ahead of the clock, but not by double. The barman's got an eyebrow up.
 
-If somebody else is paying, on an enterprise plan, the two of them count dollars: the sun is today and the moon is this month. There's a certain silence that comes over a person the first time they see the moon in dollars. In the next release, if there's no limit that he knows of, he'll show you just the money and leave out the blocks.
+At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-The bar doesn't stop you. It isn't your mother. It'll sit there, red as a stove, and let you order. If you want to slow down, that's on you, and one good way is to have something smaller:
+So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
+
+Down at the end there's a man whose company's paying, on an enterprise plan. His slates are in dollars. The sun is today and the moon is this month. The man was telling a story until he looked up at the moon. In the next release, if there's no limit that the bar knows of, his slates show only the money, and no blocks.
+
+The barman never cuts anybody off. You can be red and he'll pour, and ask if you want ice. Slowing down is your job, and there are two ways. Take a break, and let the clock catch up. Or ask for something smaller:
 
 ```
 > /model
 ```
 
-Pick a lighter one and carry on. And if you'd rather not see the tab at all:
+Pick a lighter one, and the blocks come slower. And if you'd rather drink without the slates looking at you, have the barman turn them to the wall:
 
 ```
 $ dude bar usage off
 usage is off
 ```
 
-Put `on` where the `off` is, and it's back. The tab was there the whole time, of course. That's the thing about tabs.
+Put `on` where the `off` is, and they turn back around, up to date. The barman goes on writing on them either way.
 
 ```
 🧠 ██▓▓▓░░░░   🎳 X X X X X   90
@@ -478,9 +484,9 @@ Put `on` where the `off` is, and it's back. The tab was there the whole time, of
 
 ## Models
 
-And there's a band.
+The Dude's landlord has a show in the back room tonight, and everybody's going, because it's the landlord. The playbill's taped to the door:
 
-| | Plays | Good for |
+| | Name | Good for |
 |---|---|---|
 | 🐸 | Haiku | the small one, quick on its feet |
 | 🎸 | Sonnet | the one who can play anything you ask for |
@@ -489,25 +495,29 @@ And there's a band.
 
 "There's one called *Haiku?*" says Donny. It's the best night of his life.
 
-The small number by each one is its share of the answers, out of ten. So this:
+But the room's empty, and the chairs are still out in the van. Somebody's got to carry them in. One trip is one answer, and the small number next to a name is its share of all the answers in this session, out of ten. A light follows whoever's carrying right now. On your bar, the light is the color behind the emoji.
 
-```
-🐸⁸🎭²
-```
+The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
 
-means eight answers in every ten came from the frog and two from the masks. Helpers count too, and we haven't met the helpers. The one that's playing right now has a color behind it, like a spotlight. If you're on enterprise you only get the spotlight, not the numbers.
-
-Most people have never seen this about themselves. They turn it on, and it's `🎭¹⁰`. They've got the greatest tragic actor of the age, and they've had him carrying chairs. He'll do it, too! He'll carry a chair like nobody's ever carried a chair. You'll weep. You'll also look at the moon, and weep again.
-
-You don't need Opus to find out which file has the word *carpet* in it. The frog will do that and be back before you've put your glass down. So tell the Dude:
+Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
 ```
 > use a Haiku subagent for the small work
 ```
 
-He keeps the thinking and the frog hops off with the chairs. Come back to the bar a bit later and look at who's been playing. When the frog's number goes up and the work's still good, you've found the most useful trick in this book, and there's a whole chapter coming that's about nothing else.
+That gets you the frog as a helper, a second Claude, and a helper's trips count on the bill too. The other way to get a second name up there is `/model`.
 
-If you'd like the glass a little emptier:
+Look at the bill again later:
+
+```
+🐸⁸🎭²
+```
+
+Eight trips in ten were the frog's, and two were the actor's. The actor's in the front row now with his eyes shut, working out what the evening's about. That's the two. A big frog and a small mask is a good sign. Just check that the chairs face the stage, because it only counts if the work's still good. When it is, you've got the most useful trick in this book, and there's a whole chapter coming that's about nothing else.
+
+On an enterprise plan the bill has no numbers, only the light.
+
+And if you'd rather not know:
 
 ```
 $ dude bar models off
@@ -516,9 +526,13 @@ $ dude bar off
 bar is off
 ```
 
-The second one takes the whole bar down and leaves the rest of your settings the way they were. Now put them both back, with `dude bar on` and `dude bar models on`. I was only showing you the switch, and Chapter 4 needs the lights. Give it a week before you decide. Nobody ever got better at anything by looking at a number once.
+The first one takes the bill off the door. The second one puts out the lights in the whole place, and the rest of your settings stay the way they were. Now put both back, with `dude bar on` and `dude bar models on`, because Chapter 4 needs them. Give it a week before you decide. You've only just found out who was carrying.
 
 The Dude's finished his drink. As far as I could tell he did nothing at all for three topics, and he knows exactly how full he is, how fast he's going and who's doing the work. When did you last know all three?
+
+"Do I get a frog?" says Donny.
+
+You told the Dude about the frog. Nobody told Donny. And you've said twice this week to run the tests before a commit, and there's somebody coming in the door right now who's never heard of it. Are you going to say it again to every one of them, every night? Walter's already on his feet. He's been waiting for this chapter since the shoes.
 
 ```
 🧠 ██▓▓▓▓░░░   🎳 X X X X X X   120
@@ -540,13 +554,21 @@ Your team's a bit odd. It's you, and a fellow who reads the whole counter every 
 
 ## Global
 
-There's one file that Claude reads at the start of every session, every time:
+The board over the lanes is the old kind, with plastic letters you push in by hand. Everybody who comes in reads it at the door, before hello. That's every dude, every session, and the board is this file:
 
 ```
 ~/.claude/CLAUDE.md
 ```
 
-This is the board over the lanes. Every dude you ever make will walk in and read it before he says hello. If you've got one already, keep it and add these lines to it. A fellow called Eli is going to quote you a line number later, and yours won't be the 7 in this book. If you don't, open it in your editor and start small:
+So you're up the ladder with the box of letters, and Walter's holding the ladder. If there are letters up there already, leave them and add yours underneath. A fellow called Eli is going to quote you a line number later, and it won't match the 7 in this book. That's fine. If there's no board, open that file in your editor and start small.
+
+"I've got nine," says Walter, and starts dictating.
+
+You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
+
+Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
+
+Here's what you type into the file, star and all:
 
 ```
 # Core rules
@@ -558,9 +580,7 @@ This is the board over the lanes. Every dude you ever make will walk in and read
 * tldr: say it again in one line
 ```
 
-(If you've already seen something wrong in there, shh.)
-
-You can check the board any time, without going to look for the file. Part of a section's name is enough for him:
+You can read the board from the shell, too, without opening the file:
 
 ```
 $ dude global
@@ -568,9 +588,9 @@ $ dude global shortcuts
 $ dude global short
 ```
 
-The first one prints it all, and the other two print the shortcuts.
+The first one prints it all. The other two print the shortcuts, because part of a section's name is enough.
 
-A shortcut is a word that means a sentence. You type the word, he does what the line says. But he only reads the board on his way in, and he's been sitting at the bar since Chapter 1, so walk him around the block:
+There's one person who hasn't read it. The Dude read the board on his way in, before you got the ladder out, and he's been at the bar ever since, with his back to it. Send him out and back in:
 
 ```
 $ dude off
@@ -587,9 +607,11 @@ And the next time he gives you eleven paragraphs and a table about a missing com
 
 There's one line. "It was the comma." Beautiful.
 
-You'll want to know what to put in there, and you'd like me to hand you mine. I could, and it wouldn't do much for you, because every line in it is a scar, and they're in the places where *I* got hit. A rule's a thing you got tired of saying. The first time he does something that makes your eye twitch, tell him. The second time, tell him again, and then go and write it on the board, because now you know there'll be a third.
+"That leaves eight," says Walter, who hasn't let go of the ladder.
 
-Go easy, though. Remember the solid part of the brain? This is in it. Every rule you write gets read by every dude, at the start of every session, forever, and a board with two hundred rules on it is wallpaper. Write few, write them short, and when one stops earning its spot, take it down.
+No, Walter. Every letter up here goes in the solid part of the brain, for every dude, from the first minute of every session. Two hundred lines is wallpaper, and one more than that and you'll hear it from Eli. So write few, and write them short, and when a rule stops earning its spot, climb up and take it down.
+
+Now come down, and mind the last step. One rule and one shortcut is plenty for now.
 
 And don't feel silly about your first one. My first one asked for Matrix quotes.
 
@@ -673,7 +695,7 @@ $ dude eli global
 ~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
 ```
 
-There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. I did tell you to shush. Go and change the star to a dash, and ask him again:
+There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. You were out of dashes, I know. Eli doesn't care. Go and change the star to a dash. Walter's got a pocketful. He's had them since the ladder. Then ask Eli again:
 
 ```
 $ dude eli global
@@ -703,7 +725,7 @@ Here's what else gets a word out of him:
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
 
-(The Music one relaxes in the next release, when you'll be able to call a section whatever you like. Walter's appealing.)
+(The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
 You'll grumble about the limits, and you'll be right that seven's a made-up number. But try it once. You've got eight core rules, and he says `8 > 7`, and now you've got to look at all eight and decide which one you'd miss the least. You've been carrying that one for months. You'd never have looked if there'd been room.
 
@@ -712,6 +734,8 @@ And here's what I like best about him. He never touches the file, and he never s
 "So who decides if it's a *good* rule?" says Walter.
 
 You do, man. That's the job. It might be the only one left.
+
+And the Dude's read the board, and he's got the riley in his pocket, so he goes off to look for the rug. By himself. It's only forty files. He'll be right back.
 
 ```
 🧠 ██▓▓▓▓▓▓░   🎳 X X X X X X X X X   210
@@ -741,44 +765,50 @@ You're going to like this. Go to the board, and put one more line under Shortcut
 - abide: send a minion on haiku for the legwork
 ```
 
-Walk him around the block, so he's read it:
+Send the Dude out and back in, so he's read it:
 
 ```
 $ dude off
 $ dude on
 ```
 
-And then:
+And then, in his session:
 
 ```
 > which files in here say anything about a rug? abide
 ```
 
-Watch what he does. He doesn't go and look. He sends somebody.
+If there's no rug in your project, ask about something it does have. And `abide` can go at the front or at the end, he doesn't mind.
 
-A minion's a second Claude, a small one, a frog, with a counter of its own that's completely bare. It hops off and reads your forty files. It gets peanut shells everywhere. And then it comes back and says "these three," and it's gone, and so is its counter, and all forty files with it. What lands in front of the Dude is one line.
+Watch what he does. He doesn't get up. There's a pad of order slips on the bar, and he writes your question on the top one, tears it off and holds it out, and a frog takes it to the kitchen.
 
-I'll show you. While we've been talking, I had one read the fine print on the shoe rental. It's posted by the counter, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
+The frog's a minion. It's the Haiku helper from Chapter 2, sent on an errand: a second Claude, a small one, with a counter of its own that's completely bare. Back there it reads your forty files, and it gets peanut shells everywhere. Then the slip comes back with "these three" written on the back, and the frog's gone, and so is its counter, and all forty files with it. What landed in front of the Dude is one slip.
+
+I've got one of my own here. While we've been talking, I had a frog read the fine print on the shoe rental. It's posted by the shoes, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
 
 > *Return the shoes. They're not liable for anything.*
 
-I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The brain hasn't moved.
+I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The book's brain hasn't moved since Eli, because the reading happened on somebody else's counter. It's the same on the Dude's bar, and over there the frog's number goes up too, and now you know what it was carrying. In Chapter 2 the bar was only pretty. Now it's how you can tell.
 
-That's the whole trick, and now you can see it from the bar. The brain stays green for longer, because the reading happened on somebody else's counter. The frog's number goes up, because the frog did the carrying. The moon calms down. You had the bar in Chapter 2 and it was only pretty. Now it's how you know.
+"Give me that," says Walter, and takes the pad. He writes *look into the rug*, and underlines it, twice.
 
-It takes some getting used to, giving a good errand. You're the boss now, and so is he, and most of us have only ever had bosses.
+Don't ever send that one.
 
-| An errand | A cry for help |
+That frog takes a long time, and what it brings back is a painting of a rug. It's a beautiful rug, there's a little shadow under the fringe. Then the frog's gone, and its counter's gone, and the painting's on the Dude's counter, right in front of him, all of it, and he has to look at it for the rest of the night.
+
+So this gets taped up over the pad:
+
+| Slips that work | Slips that don't |
 |---|---|
 | which files use the old login? | look into the login |
 | run the tests, tell me which ones fail | make it work |
 | change this name to that one, in this file | clean up the code |
 
-You could give anything in the first column to a stranger with a bus ticket. Everything in the second one needs somebody who's been here all evening. If you send a frog out with one of those, it'll come back with a painting of a door. So take baby steps. If an errand comes back wrong, don't write a longer errand. Cut it in half.
+Could you give it to a stranger with a bus ticket? Anything on the left, you could. Anything on the right needs somebody who's been here all evening. If you can't say in one line what should come back, it's not a slip yet. So take baby steps, and if a slip comes back wrong, don't write a longer slip. Tear it in half.
 
-And he'll forget. I've got to be honest with you about that. You'll have the line on the board, he'll have read it, and an hour later there he is on his hands and knees in forty files, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
+And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad right there on the bar, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
 
-There's something for that in the next release. It's called a hook, it's the last ball of the night, and once it's on, if he goes to run a command or change a file himself, he gets stopped before he does it, and he's told three words:
+In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command or change a file himself, it stops him halfway off the stool, with three words:
 
 ```
 send the minion
@@ -868,7 +898,7 @@ It's late. They've turned the lights off over the far lanes. You've got one ball
 
 Listen to the floor for a second. There's that rumble. You threw a ball down there, and it's coming back, and in your whole life you've never once had to ask for it. There's no sign on the wall that says *please remember to return the balls.* Nobody's relying on anybody's good intentions. There's a machine under the floor, and it does it every time.
 
-That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he uses a tool, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
+That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he changes a file, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
 
 *Next release:*
 
@@ -881,13 +911,19 @@ That puts three of them in Claude Code's settings, and by now you know what each
 
 | When | What runs | So that |
 |---|---|---|
-| before a tool | `dude minion dude` | somebody else throws |
+| before a command or a change | `dude minion dude` | somebody else throws |
 | before the compact | `dude recap` | your words go in the matchbook |
 | after the compact | `dude recap` | he knows to read them |
 
 They're for the Dude, by name. Walter doesn't get stopped. Walter does everything himself and tells everyone about it. If the Dude's awake when you turn them on, he's got them in about half a minute, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
 So that's the last piece. Look at what's sitting on that stool, you built that. He's got a name that he can't lose. He's got a meter, and rules, and somebody who checks the rules. He's got one thing that matters, in his pocket. He's got help, and a floor under him that remembers. A few hours ago he was three words in a file.
+
+And I went to change my count, and I couldn't remember when I'd last looked at it.
+
+```
+days without cursing: who's counting
+```
 
 There's only one way to know if it works, and it's to do the thing we've been afraid of all night. This ball's still in the rumble, though, so read it now and throw it when the hooks come up. If you throw it today, the barman sweeps for real, and there's no New in anybody's pocket. Once they're on, tell him something small, something you'd hate to have to say twice:
 
@@ -949,3 +985,5 @@ Nobody tells him he's out of his element. You think about it. And then you ask h
 ```
 🧠 ███▓░░░░░   🎳 X X X X X X X X X X X ·   270, and one in the air
 ```
+
+"Strike or gutter, man," says the Dude, who still hasn't turned around. "It comes back."

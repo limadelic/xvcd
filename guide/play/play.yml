@@ -1,0 +1,67 @@
+duder: 0.2.6
+elint: 0.0.1
+
+install:
+  book: >-
+    gem install --minimal-deps elint:%<elint>s duder:%<duder>s
+  next: >-
+    curl -fsSL https://github.com/limadelic/dude/archive/refs/heads/wip.tar.gz |
+    tar xz -C "$TMPDIR" && cd "$TMPDIR/dude-wip/code" &&
+    gem build duder.gemspec -o duder.gem &&
+    gem install ./duder.gem
+
+said:
+  - tldr
+  - 'abide: '
+
+skip:
+  The dude: [gem install duder, dude off, gem uninstall duder]
+  The guide: [dude off, dude on]
+
+next:
+  - dude bar
+  - dude bar brain
+  - dude bar brain off
+  - dude hooks on
+
+before:
+  dude new:
+    run: claude --name donny
+  dude global:
+    file: '# Core rules'
+    swap: ['* tldr', '- tldr']
+  dude local riley:
+    local: |
+        ## Riley
+
+        - riley: find the rug
+
+        ## Todo
+
+        - car: get it back
+
+        ## Rules
+
+        - drink: white russian
+  dude eli global:
+    swap: ['- tldr', '* tldr']
+  'dude eli global #2':
+    swap: ['* tldr', '- tldr']
+  dude local new:
+    shown: true
+
+prose:
+  - shows: claude agents --dangerously-skip-permissions
+    run: dude yolo
+  - shows: 'failed: no session'
+    run: dude local riley
+  - shows: '%<duder>s'
+    run: gem list duder
+  - shows: no bar yet for dude
+    run: dude bar
+    next: true
+  - shows: another status line is there
+    settings: '{"statusLine": {"type": "command", "command": "mine"}}'
+    run: dude bar on
+
+last: gem uninstall duder
