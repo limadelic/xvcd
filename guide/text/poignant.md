@@ -443,34 +443,36 @@ The X's are strikes, one for each topic, and I'm being generous. The number's th
 
 ## Sun and moon
 
-That's the tab.
+The barman keeps two slates behind him, and he looks at the clock before he looks at the glasses.
 
-If you're on a subscription, there are two limits on how much Claude you can drink. The sun 🌞 is the one for five hours. The moon 🌛 is the one for seven days. The blocks tell you how much of each you've used up.
+The slates are your tab. If you're on a subscription, the sun 🌞 is tonight's, and it's the five hour limit. The moon 🌛 is the week's, and it's the seven day limit. The barman draws blocks for what you've drunk, so the blocks are how much you've used.
 
-But the blocks aren't the interesting part, it's the color, because the color is your *pace*. It knows how much you've used and how much time has gone by, and it compares the two.
+Say you sat down at seven, so the sun's evening is over at midnight. You drank four blocks out of nine in the first hour, and you've ordered nothing since. Is four a lot? The barman won't say until he's found the clock, because the blocks have a color, and the color's your *pace*: what you've used, against the time that's gone.
 
-- **Green:** you're drinking no faster than the clock.
-- **Yellow:** you're ahead of the clock.
-- **Red:** you're going more than twice as fast as the clock. Sir. *Sir.*
+At eight o'clock, those four blocks are **red**. You're going more than twice as fast as the clock. The barman puts both hands on the bar. "Sir," he says.
 
-It takes a moment to get used to. A sun that's nearly full and green is a lovely sight, it means the five hours are nearly up and you've spent them well. A sun with four short blocks, in red, one hour in, means you'll be finished long before the evening is. A long bar with a calm color beats a short bar with an angry one, and I'd say that's true outside of computers as well.
+At half past eight, they're **yellow**. You're ahead of the clock, but not by double. The barman's got an eyebrow up.
 
-If somebody else is paying, on an enterprise plan, the two of them count dollars: the sun is today and the moon is this month. There's a certain silence that comes over a person the first time they see the moon in dollars. In the next release, if there's no limit that he knows of, he'll show you just the money and leave out the blocks.
+At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-The bar doesn't stop you. It isn't your mother. It'll sit there, red as a stove, and let you order. If you want to slow down, that's on you, and one good way is to have something smaller:
+So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
+
+Down at the end there's a man whose company's paying, on an enterprise plan. His slates are in dollars. The sun is today and the moon is this month. The man was telling a story until he looked up at the moon. In the next release, if there's no limit that the bar knows of, his slates show only the money, and no blocks.
+
+The barman never cuts anybody off. You can be red and he'll pour, and ask if you want ice. Slowing down is your job, and there are two ways. Take a break, and let the clock catch up. Or ask for something smaller:
 
 ```
 > /model
 ```
 
-Pick a lighter one and carry on. And if you'd rather not see the tab at all:
+Pick a lighter one, and stay as late as you like. And if you'd rather drink without the slates looking at you, have the barman turn them to the wall:
 
 ```
 $ dude bar usage off
 usage is off
 ```
 
-Put `on` where the `off` is, and it's back. The tab was there the whole time, of course. That's the thing about tabs.
+Put `on` where the `off` is, and they turn back around, up to date. The barman goes on writing on them either way.
 
 ```
 🧠 ██▓▓▓░░░░   🎳 X X X X X   90
