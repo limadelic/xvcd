@@ -306,6 +306,14 @@ describe Book::Build do
     expect(matrix_css).not_to match(/#shell \.dude \{/)
   end
 
+  it 'keeps the prompt in view after a tape, as long as it is the last' do
+    shell = File.expand_path('../../docs/theme/shell.js', __dir__)
+    expect(File.read(shell)).to include(
+      'log.lastElementChild?.contains(out) && form.scrollIntoView('
+    )
+    expect(File.read(shell)).not_to include('out.scrollIntoView(')
+  end
+
   it 'scrolls a wide tape in its own pane' do
     expect(matrix_css[/^#shell \.tape \{.*\}$/]).to include('overflow-x: auto')
   end

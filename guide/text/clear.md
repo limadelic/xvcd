@@ -4,6 +4,8 @@
 
 You push the door of the bowling alley and the noise gets you first. Somewhere in the back a ball hits ten pins, nine of them fall, and somebody complains to the ceiling. You came because everybody at work talks about this place now. You've bowled before, on your own, with the thing on your laptop. Some nights it was magic. Other nights you went home at two in the morning with a branch you were ashamed of.
 
+![A plain wall at dusk with one door a little open, and a stripe of warm light from it across an empty parking lot.](pictures/open.webp "It's open.")
+
 There's somebody on the bench by the door, waving at you to sit. That's me. I'm the human. It's the only name I use in here, and it's meant to be a description, though I check it now and then.
 
 I've been a programmer for a long time. Twenty years ago I picked Extreme Programming, and I've been stubborn about it ever since. I watched agile arrive like a flood and leave like a puddle. I spent most of a decade in DevOps, and I walked out when the people running the servers began telling everybody how to write software. After that I had no crowd to belong to. I got grumpy about the young, which is how you know.
@@ -93,6 +95,8 @@ The dude is looking at your feet. You're in socks.
 # Chapter 1: Bootstrap
 
 Rental shoes are ugly and other people have been in them. Nobody cares, because you're not here to look at shoes. You want the fastest honest way from the door to the lane, and that's this chapter: start Claude Code, see it do one small thing, and make a dude who'll still be there tomorrow.
+
+![An empty pair of old bowling shoes at the foul line, with one lit lane straight in front of them.](pictures/shoes.webp "From the door to the lane.")
 
 ## Yolo
 
@@ -306,7 +310,9 @@ Take the first piece only. The brain is his context, which is everything he has 
 
 Think of the glass. The solid blocks are the ice, already in there when they hand it to you: Claude's own instructions, its tools, and your rules, once you have some. The shaded blocks are what got poured since then. That's every question you asked, every answer he gave, and every file he read, whole, even the one that turned out to be the wrong file. The light blocks are room.
 
-He starts green. Past a third he goes yellow, and past two thirds he goes red. The one above has five of nine blocks taken, so he's yellow.
+![One glass on an empty bar counter, with ice at the bottom, a drink to a little more than half, and free space above it.](pictures/glass.webp "There's room.")
+
+He starts green. Past a third he goes yellow, and past two thirds he goes red. The brain in that line at the bottom has five of nine blocks taken, so he's yellow.
 
 When the glass is full, Claude does the squeeze from Chapter 1, the one that sent your favorite session back polite and new. It's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can also ask for it yourself, by typing `/compact` in his session, and it's nicer to do it between two jobs than to have it happen in the middle of one. Either way, think of what you'd remember of tonight if somebody asked you next week. You'd have the story, and you'd have lost the exact words.
 
@@ -422,6 +428,8 @@ And then comes the next morning. You open a new session, somebody else this time
 There's a board on the wall of any alley. No street shoes. No food on the lane. Somebody got tired of saying it, so they wrote it down, and now they point.
 
 XP had this as well. It asked the team to agree on a coding standard and keep to it, all of them, whoever wrote the file. Nobody from outside handed it to you. You wrote it with the people who had to live by it, and usually after a fight. Your board will be the same. You'll write each line on a day when something annoyed you.
+
+![A blank sheet of paper pinned to an old wood wall under a lamp, with a pencil on a string next to it.](pictures/paper.webp "You write it.")
 
 ## Global
 
@@ -574,6 +582,8 @@ It'd be funnier if we didn't all work like that.
 Now you play. You've got shoes and a drink and you know the rules, and the lane's yours for as long as you last.
 
 That last bit is the game. Anybody can throw hard for twenty minutes. XP had a practice for it, called the forty hour week in the early days, and sustainable pace later, when somebody noticed that the number wasn't the point. You work at a speed you could keep up forever, because tired people write bugs and then stay late to fix them. The dude doesn't get tired. He gets full. It ends in the same place, with bad decisions late in the evening, and what fixes it is also the same. Don't carry everything yourself.
+
+![A bowling ball has come back on an old ball return, with one lit lane behind it.](pictures/ball.webp "Nobody carried it.")
 
 ## Minion
 

@@ -16,9 +16,9 @@ Then it got hands. It could open files and run things, and I gave it the first g
 
 That was a good month. Then the honeymoon ended, and if you've worked with one of these things you know how it ends. You ask for a door. It paints one on the wall. It's a beautiful door, there's a little shadow under the handle, and it tells you the door is production ready. You walk into the wall. You're absolutely right, it says, and paints a window.
 
-![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
-
 So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
+
+![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
 
 ```
 days without cursing: 7
@@ -184,9 +184,9 @@ Out of the box, Claude asks before it does things. May I run this? May I change 
 
 With yolo the questions stop. It goes quiet, your feet come up off the floor, and you're flying. It's night, the whole city's lit up underneath you, and you're so happy. He can run anything you can run, so there isn't a street down there he can't get to.
 
-![Two slippers and a blown bathrobe high over a city at night, with one safety net on a roof far to the right.](pictures/net.webp "You'll be fine.")
-
 Then you look down.
+
+![Two slippers and a blown bathrobe high over a city at night, with one safety net on a roof far to the right.](pictures/net.webp "You'll be fine.")
 
 One of those lights is your project, with a net under it. That's Git, and it brings the project back, up to your last commit. The other lights are the other files on your machine, and Git doesn't bring those back. The road out of town is the network, and Git can do nothing about what's gone out on it. The people who make Claude say to use this only in an isolated container or a VM, which is a city with nobody living in it.
 
@@ -816,7 +816,7 @@ Don't ever send that one.
 
 That frog takes a long time, and what it brings back is a painting of a rug. It's a beautiful rug, there's a little shadow under the fringe. Then the frog's gone, and its counter's gone, and the painting's on the Dude's counter, right in front of him, all of it, and he has to look at it for the rest of the night.
 
-![A painting of a rug in a gold frame, taller than the man who holds it, stands on the pale place where the rug was.](pictures/painting.webp "He looked into it.")
+![A painting of a rug in a gold frame, taller than the man who holds it, stands on the pale place where the rug was.](pictures/painting.webp "Rug: looked into.")
 
 So this gets taped up over the pad:
 
@@ -980,9 +980,9 @@ You pick up the ball. It's the ugly one, the one nobody else wanted, and it's be
 
 It takes a long time to get down there.
 
-![Seen from between the pins, a bowling ball rolls down the lane, people stand and watch it, and a man in a bathrobe sits at the bar with his back to them.](pictures/pin.webp "Any minute now.")
-
 Behind you the Dude's on his stool, in front of a clean counter with one napkin on it. You don't turn around.
+
+![Seen from between the pins, a bowling ball rolls down the lane, people stand and watch it, and a man in a bathrobe sits at the bar with his back to them.](pictures/pin.webp "Any minute now.")
 
 "Hey," you say. "Where were we?"
 

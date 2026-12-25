@@ -221,6 +221,8 @@
     return out;
   }
 
+  const follow = out => log.lastElementChild?.contains(out) && form.scrollIntoView({ block: 'nearest' });
+
   function show(pieces) {
     const out = node('pre', { className: 'tape' });
     let raw = '';
@@ -230,7 +232,7 @@
         raw += text;
         out.replaceChildren(...paint(raw));
         narrow(out);
-        out.scrollIntoView({ block: 'nearest' });
+        follow(out);
       }
     })();
     return out;
@@ -452,7 +454,7 @@
     let timer = null;
     const stop = e => {
       clearTimeout(timer);
-      if (e?.type === 'click' && !e.target.closest('.themes')) e.stopPropagation();
+      if (e?.type === 'click' && !e.target.closest('.themes, #tale')) e.stopPropagation();
       removeEventListener('keydown', stop, true);
       removeEventListener('click', stop, true);
       shell.classList.remove('waking');
