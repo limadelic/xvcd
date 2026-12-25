@@ -28,14 +28,14 @@ jobs:
           bundler-cache: true
           working-directory: guide
       - run: bundle exec rake
-      - if: github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/wip'
         uses: actions/upload-pages-artifact@v3
         with:
           path: guide/site
 
   deploy:
     needs: book
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/wip'
     runs-on: ubuntu-latest
     permissions:
       pages: write
