@@ -29,6 +29,19 @@ task :play do
   abort found.join("\n") if found.any?
 end
 
+desc 'Record the tapes of the book marks into a JSON file'
+task :tapes, [:file] do |_, args|
+  require 'json'
+  require_relative 'play/recorder'
+  Play::Sandbox.open do |sandbox|
+    tapes = Play::Recorder.new(sandbox).call
+    File.write(
+      args.fetch(:file, File.join(__dir__, 'tapes.json')),
+      JSON.pretty_generate(tapes) + "\n"
+    )
+  end
+end
+
 desc 'List what the next gem will make wrong in the two texts'
 task :next do
   puts faults('next')
