@@ -1,6 +1,13 @@
 module Book
   class Version
-    FILES = { 'clear' => 'index.html', 'poignant' => 'poignant.html' }.freeze
+    FILES = {
+      'clear' => 'index.html', 'poignant' => 'poignant.html',
+      'matrix' => 'matrix.html'
+    }.freeze
+    PLANS = { 'matrix' => 'index_matrix.yml' }.freeze
+    BASE = { 'matrix' => 'clear' }.freeze
+    TAPED = %w[matrix].freeze
+    FIXED = %w[matrix].freeze
 
     attr_reader :name
 
@@ -12,12 +19,16 @@ module Book
       @name = name
     end
 
-    def other
-      self.class.new((FILES.keys - [@name]).first)
-    end
-
     def default?
       @name == FILES.keys.first
+    end
+
+    def taped?
+      TAPED.include?(@name)
+    end
+
+    def fixed?
+      FIXED.include?(@name)
     end
 
     def file
@@ -32,8 +43,12 @@ module Book
       "#{@name}.md"
     end
 
+    def plan
+      PLANS.fetch(@name, 'index.yml')
+    end
+
     def glossary
-      "#{@name}_glossary.md"
+      "#{base}_glossary.md"
     end
 
     def face
@@ -41,15 +56,21 @@ module Book
     end
 
     def icon(size)
-      "dude_#{@name}_#{size}.png"
+      "dude_#{base}_#{size}.png"
     end
 
     def tab(size)
-      "head_#{@name}_#{size}.png"
+      "head_#{base}_#{size}.png"
     end
 
     def manifest
       "#{@name}.webmanifest"
+    end
+
+    private
+
+    def base
+      BASE.fetch(@name, @name)
     end
   end
 end

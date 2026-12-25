@@ -1,18 +1,21 @@
 module Book
   class Theme
-    JS = %w[book search drawer rain shell theme].freeze
+    JS = %w[book search drawer rain tape shell theme].freeze
 
     def initialize(dir)
       @dir = dir
     end
 
-    def css
+    def css(version)
+      fronts = version.fixed? ? read('front.css') : ''
       book_css + cover_css + face_css + back_css + read('drawer.css') +
-        read('matrix.css') + read('edition.css')
+        read('matrix.css') + fronts + read('edition.css')
     end
 
-    def js
-      JS.map { |name| read("#{name}.js") }.join
+    def js(version)
+      names = version.fixed? ? JS - %w[theme] : JS
+      names -= %w[tape] unless version.taped?
+      names.map { |name| read("#{name}.js") }.join
     end
 
     def template

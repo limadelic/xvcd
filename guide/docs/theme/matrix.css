@@ -661,3 +661,9 @@
     padding: 0;
   }
 }
+
+#shell .tape { margin: 0 0 1em; color: var(--text); white-space: pre; overflow-x: auto; }
+#shell .tape .fg { color: var(--lit); }
+#shell .tape .bg { background-color: var(--dim); color: #03170a; }
+#shell .tape .gone { text-decoration: line-through; }
+#shell .say { color: var(--lit); font-style: italic; }

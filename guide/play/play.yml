@@ -50,6 +50,14 @@ before:
   dude local new:
     shown: true
 
+own:
+  matrix.md:
+    dude new: {}
+    'dude ls #2':
+      run: claude --name donny
+
+part: [matrix.md]
+
 prose:
   - shows: claude agents --dangerously-skip-permissions
     run: dude yolo

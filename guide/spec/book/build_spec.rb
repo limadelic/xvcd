@@ -302,13 +302,32 @@ describe Book::Build do
     end
   end
 
+  it 'scrolls a wide tape in its own pane' do
+    expect(matrix_css[/^#shell \.tape \{.*\}$/]).to include('overflow-x: auto')
+  end
+
   it 'puts the edition css after the matrix css' do
     matrix = html.index('p { color: green }')
     expect(matrix).to be < html.index('p { color: blue }')
   end
 
   it 'puts the guard and the switch of the texts in the page' do
-    expect(html).to include("location.replace('poignant.html'", 'id="tale"')
+    expect(html).to include(
+      "location.replace('poignant.html'", "location.replace('matrix.html'",
+      'id="tale"'
+    )
+  end
+
+  it 'gives each face its file and the topics of its text' do
+    expect(html).to include(
+      'data-text="clear" data-file="index.html" ' \
+      'data-topics="observer visitor mediator"',
+      'data-text="matrix" data-file="matrix.html" data-topics="observer"'
+    )
+  end
+
+  it 'puts the tape js in the matrix text only' do
+    expect(html).not_to include('var tape = 1;')
   end
 
   context 'with the real template' do
@@ -351,6 +370,36 @@ describe Book::Build, 'when it builds' do
   end
 end
 
+describe Book::Build, 'with the fronts of a code block' do
+  let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
+  let(:text) do
+    "# Orders\n\n# Chapter 1: Look\n\nOpen your eyes.\n\n## Observer\n\n" \
+      "One object tells many.\n\n```\ndude:~$ ls\n```\n"
+  end
+  let(:front) { '<span class="front dude">dude:~$</span>' }
+
+  def build(version)
+    output = File.join(Dir.mktmpdir('site'), 'page.html')
+    described_class.new(
+      root: root, version: Book::Version.new(version), output: output,
+      edition: '2026-12-22'
+    ).call
+    File.read(output)
+  end
+
+  before do
+    File.write(File.join(root, 'text', 'matrix.md'), text)
+    File.write(File.join(root, 'text', 'clear.md'), text)
+  end
+
+  it 'marks the fronts in the matrix text only' do
+    expect(build('matrix')).to include(front, '.front { color: red }')
+    expect(build('clear')).not_to include(
+      '<span class="front', '.front { color'
+    )
+  end
+end
+
 describe Book::Build, 'with a wrong text' do
   let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
   let(:sut) do
@@ -380,5 +429,66 @@ describe Book::Build, 'with a wrong text' do
   it 'names a page that is too tall' do
     add('clear.md', "\n#{'x ' * 1000}\n")
     expect { sut.call }.to output(/too tall in Mediator: x x/).to_stderr
+  end
+end
+
+describe Book::Build, 'as the matrix text' do
+  let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
+  let(:output) { File.join(Dir.mktmpdir('site'), 'matrix.html') }
+  let(:html) { File.read(output) }
+
+  before do
+    file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
+    FileUtils.cp(file, File.join(root, 'docs', 'theme', 'template.html.erb'))
+    described_class.new(
+      root: root, version: Book::Version.new('matrix'), output: output,
+      edition: '2026-12-25'
+    ).call
+  end
+
+  it 'has the matrix theme, with no theme switch and no theme js' do
+    expect(html).to include('<html lang="en" data-theme="matrix">')
+    expect(html).not_to include('<nav class="themes"', 'var theme = 1;')
+  end
+
+  it 'has only its own topics' do
+    expect(html).to include('<a href="#observer">')
+    expect(html).not_to include('Mediator')
+  end
+
+  it 'has the tape js and the text switch' do
+    expect(html).to include('var tape = 1;', 'id="tale"')
+  end
+
+  it 'has the glossary of clear' do
+    expect(html).to include('A hired hand.')
+  end
+
+  context 'with the real shell' do
+    before do
+      file = File.expand_path('../../docs/theme/shell.js', __dir__)
+      FileUtils.cp(file, File.join(root, 'docs', 'theme', 'shell.js'))
+      described_class.new(
+        root: root, version: Book::Version.new('matrix'), output: output,
+        edition: '2026-12-25'
+      ).call
+    end
+
+    it 'sends exit to clear through the text switch' do
+      expect(html).to include("bookPick('clear', 'index.html'")
+    end
+  end
+
+  it 'shows a link to a topic it has not got as plain text' do
+    BookDocs.write_file(
+      File.join(root, 'text', 'clear_glossary.md'),
+      "### route\nSee [[Mediator]].\n"
+    )
+    described_class.new(
+      root: root, version: Book::Version.new('matrix'), output: output,
+      edition: '2026-12-25'
+    ).call
+    expect(html).to include('See Mediator.')
+    expect(html).not_to include('[[Mediator]]')
   end
 end

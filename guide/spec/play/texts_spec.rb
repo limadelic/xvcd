@@ -26,10 +26,11 @@ RSpec.describe Play::Texts do
   end
 
   describe '#faults' do
-    it 'checks both texts for the release' do
+    it 'checks all the texts for the release' do
       texts = described_class.new('/root', check: check)
 
-      expect(texts.faults('next')).to eq ['clear.md:next', 'poignant.md:next']
+      expect(texts.faults('next'))
+        .to eq ['clear.md:next', 'poignant.md:next', 'matrix.md:next']
     end
   end
 
@@ -42,7 +43,7 @@ RSpec.describe Play::Texts do
         texts.play
       rescue SystemExit => error
         status = error.status
-      end.to output("bad\nbad\n").to_stderr
+      end.to output("bad\nbad\nbad\n").to_stderr
       expect(status).to eq 1
     end
 
@@ -58,7 +59,8 @@ RSpec.describe Play::Texts do
       texts = described_class.new('/root', check: check)
 
       expect { texts.next_release }
-        .to output("clear.md:next\npoignant.md:next\n").to_stdout
+        .to output("clear.md:next\npoignant.md:next\nmatrix.md:next\n")
+        .to_stdout
     end
   end
 end

@@ -19,7 +19,7 @@ module Play
       @script = Script.read(file, PLAN['said'])
       @sandbox = sandbox
       @release = release
-      @world = World.new(sandbox, @script, PLAN['before'])
+      @world = World.new(sandbox, @script, before)
     end
 
     def faults
@@ -32,6 +32,10 @@ module Play
     def install
       out, code = @sandbox.run(format(PLAN['install'][@release], VERSIONS))
       raise "no gem to play on:\n#{out}" unless code.zero?
+    end
+
+    def before
+      PLAN['before'].merge(PLAN['own'].fetch(@name, {}))
     end
 
     def next? = @release == 'next'
@@ -102,13 +106,19 @@ module Play
 
     def shows(shown, command, early: false)
       line = @script.text.lines.index { _1.include?(shown) }
-      return "#{@name}: `#{shown}` is not in the text" unless line
+      return missing(shown) unless line
 
       out, = @sandbox.run(command)
       return unless out.include?(shown) == !!early
 
       "#{@name}:#{line + 1} `#{command}` #{says(early)} `#{shown}`\n" +
         indent(out)
+    end
+
+    def missing(shown)
+      return if PLAN['part'].include?(@name)
+
+      "#{@name}: `#{shown}` is not in the text"
     end
 
     def says(early) = early ? 'now prints' : 'does not print'

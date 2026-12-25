@@ -22,11 +22,14 @@ module BookDocs
     'docs/theme/drawer.css' => "#drawer[hidden] { display: none }\n",
     'docs/theme/drawer.js' => "var drawer = 1;\n",
     'docs/theme/matrix.css' => "p { color: green }\n",
+    'docs/theme/front.css' => ".front { color: red }\n",
     'docs/theme/edition.css' => "p { color: blue }\n",
     'docs/theme/letters.json' => %({"T": ["TT", "T "]}),
     'docs/theme/rain.js' => "var rain = 1;\n",
     'docs/theme/search.js' => "var search = 1;\n",
     'docs/theme/shell.js' => "var shell = 1;\n",
+    'docs/theme/tape.js' => "var tape = 1;\n",
+    'tapes.json' => "{}\n",
     'docs/theme/theme.js' => "var theme = 1;\n",
     'index.yml' => <<~YML,
       - Orders:
@@ -37,6 +40,22 @@ module BookDocs
           - Mediator
       - End
     YML
+    'index_matrix.yml' => <<~YML,
+      - Orders:
+          - "Chapter 1: Look":
+              - Observer
+    YML
+    'text/matrix.md' => <<~MD,
+      # Orders
+
+      # Chapter 1: Look
+
+      Open your eyes.
+
+      ## Observer
+
+      One object tells many.
+    MD
     'text/clear_glossary.md' => <<~MD,
       ### route
       The way through.

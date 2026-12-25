@@ -13,12 +13,15 @@ require_relative 'pictures'
 require_relative 'plan'
 require_relative 'search'
 require_relative 'shell'
+require_relative 'slug'
 require_relative 'source'
 require_relative 'switch'
+require_relative 'tapes'
 require_relative 'text'
 require_relative 'text_switch'
 require_relative 'theme'
 require_relative 'title'
+require_relative 'version'
 
 module Book
   class Build
@@ -41,23 +44,39 @@ module Book
 
     def page
       locals = {
-        title: name.full, css: @theme.css, js: @theme.js,
-        main: main, version: @version,
+        title: name.full, css: @theme.css(@version), js: @theme.js(@version),
+        main: main, version: @version, theme_attr: theme_attr,
         short: Manifest::SHORT, guard: text_switch.guard,
         text_switch: text_switch.html
       }
       ERB.new(@theme.template).result_with_hash(locals)
     end
 
+    def theme_attr
+      @version.fixed? ? ' data-theme="matrix"' : ''
+    end
+
     def text_switch
-      TextSwitch.new(@version, @theme.image(@version.face))
+      TextSwitch.new(@version, faces)
+    end
+
+    def faces
+      Version.all.map do |version|
+        image = @theme.image(version.face)
+        TextSwitch::Face.new(version, image, topics(version))
+      end
+    end
+
+    def topics(version)
+      file = File.join(@root, version.plan)
+      Plan.new(file).topics.map { |name| Slug.of(name) }
     end
 
     def shell
       Shell.new(
         name, @edition, Banner.new(@theme.letters).of(name.title),
         dude: @theme.image('cover_matrix.webp'),
-        avatar: @theme.image('author_matrix.webp')
+        avatar: @theme.image('author_matrix.webp'), tapes: tapes
       )
     end
 
@@ -76,8 +95,16 @@ module Book
 
     def tools(list, numbers)
       [
-        shell, Switch.new, Drawer.new(list, numbers), Search.new(list, numbers)
+        shell, *switch, Drawer.new(list, numbers), Search.new(list, numbers)
       ].map(&:html).join("\n")
+    end
+
+    def tapes
+      Tapes.new(File.join(@root, 'tapes.json'), plan.topics) if @version.taped?
+    end
+
+    def switch
+      @version.fixed? ? [] : [Switch.new]
     end
 
     def units(numbers)
@@ -94,14 +121,22 @@ module Book
     end
 
     def source
-      @source ||= begin
-        plan = Plan.new(File.join(@root, 'index.yml'))
-        text = Text.new(read('text', @version.text), plan, name)
-        Source.new(
-          plan, text, File.join(@root, 'text', @version.text),
-          Pictures.new(@root)
-        )
-      end
+      @source ||= Source.new(
+        plan, text, File.join(@root, 'text', @version.text), everything,
+        Pictures.new(@root), front: @version.fixed?
+      )
+    end
+
+    def text
+      Text.new(read('text', @version.text), plan, name)
+    end
+
+    def plan
+      @plan ||= Plan.new(File.join(@root, @version.plan))
+    end
+
+    def everything
+      Plan.new(File.join(@root, 'index.yml')).topics
     end
 
     def glossary

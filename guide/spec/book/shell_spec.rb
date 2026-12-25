@@ -43,6 +43,14 @@ describe Book::Shell do
     expect(html).to include('<form id="prompt"', '<input id="command"')
   end
 
+  it 'has the tapes only when it is given them' do
+    tapes = double(html: '<script id="tapes"></script>')
+    expect(described_class.new(name, '', '', tapes: tapes).html).to include(
+      '<script id="tapes"></script>'
+    )
+    expect(html).not_to include('id="tapes"')
+  end
+
   it 'has a key for each command that a phone needs' do
     keys = html.scan(/data-run="(\w+)"/).flatten
     expect(keys).to eq(%w[home split ls prev next grep classic])

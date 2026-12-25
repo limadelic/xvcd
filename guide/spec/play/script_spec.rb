@@ -16,6 +16,16 @@ describe Play::Script do
     )
   end
 
+  it 'knows the prompts of the Matrix' do
+    text = "## New\n```\ndude:~$ dude off\noff: dude\nyou$ dude ls\n```\n"
+    expect(steps(text)).to eq(
+      [
+        ['New', 3, 'dude off', 'off: dude', false],
+        ['New', 5, 'dude ls', nil, false]
+      ]
+    )
+  end
+
   it 'takes the next block when there is no prompt' do
     text = "## New\n```\ndude ls\n```\nhe says\n```\n  dude\n```\n"
     expect(steps(text)).to eq([['New', 3, 'dude ls', '  dude', false]])
