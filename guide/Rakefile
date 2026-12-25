@@ -1,4 +1,5 @@
 require 'rspec/core/rake_task'
+require_relative 'book/make'
 require_relative 'play/tapes'
 require_relative 'play/texts'
 
@@ -11,11 +12,7 @@ end
 
 desc 'Build the two texts of the book into site'
 task :book do
-  require_relative 'book/site'
-  puts Book::Site.new(
-    root: __dir__, output: File.join(__dir__, 'site'),
-    edition: `git -C #{__dir__} log -1 --format=%cs -- .`.strip
-  ).call
+  Book::Make.new(__dir__).call
 end
 
 desc 'Play the commands of the two texts on the gem of the book'
