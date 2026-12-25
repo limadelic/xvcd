@@ -371,7 +371,7 @@
     z-index: 1;
   }
 
-  #shell .dude {
+  #shell .motd > .dude {
     flex: 0 1 auto;
     min-width: 0;
     margin-right: 3vw;
@@ -593,7 +593,7 @@
     padding: 2.6rem 1rem 0;
   }
 
-  #shell .dude {
+  #shell .motd > .dude {
     align-self: center;
     margin: 0;
   }

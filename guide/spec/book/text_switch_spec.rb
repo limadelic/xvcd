@@ -12,34 +12,40 @@ describe Book::TextSwitch do
   let(:poignant) { described_class.new(Book::Version.new('poignant'), faces) }
   let(:matrix) { described_class.new(Book::Version.new('matrix'), faces) }
 
-  it 'shows the face of the text it is in and names the switch' do
+  it 'is one button with the face of the text it is in' do
+    expect(poignant.html.scan('<button').size).to eq(1)
+    expect(poignant.html).to include('<img src="data:poignant" alt="">')
+  end
+
+  it 'names the text it is in and the next one, in the old form' do
     expect(poignant.html).to include(
-      '<img src="data:poignant" alt="">',
-      'aria-label="Text: poignant. Choose a text."'
+      'aria-label="This is the poignant text. Switch to the matrix one."'
     )
   end
 
-  it 'has the three faces in order, each with its file' do
-    expect(clear.html.scan(/data-text="(\w+)" data-file="([^"]+)"/)).to eq(
-      [%w[clear index.html], %w[poignant poignant.html], %w[matrix matrix.html]]
+  it 'goes to the next text, and from matrix back to clear' do
+    expect(clear.html).to include(
+      'data-text="poignant" data-file="poignant.html"'
     )
+    expect(poignant.html).to include(
+      'data-text="matrix" data-file="matrix.html"'
+    )
+    expect(matrix.html).to include('data-text="clear" data-file="index.html"')
   end
 
-  it 'gives each face the topics of its text' do
+  it 'gives the button the topics of the next text' do
     expect(clear.html).to include('data-topics="observer"')
   end
 
-  it 'marks only the face of the text it is in as current' do
-    expect(poignant.html.scan('aria-current="true"').size).to eq(1)
-    expect(poignant.html).to include(
-      'data-text="poignant" data-file="poignant.html"',
-      'data-topics="observer" aria-current="true"'
-    )
+  it 'keeps the small name of the open text for hover and focus' do
+    expect(clear.html).to include('data-tip="clear"')
+    expect(matrix.html).to include('data-tip="matrix"')
   end
 
-  it 'says the button opens the faces it controls' do
-    expect(clear.html).to include(
-      'aria-expanded="false" aria-controls="tale-faces"', 'id="tale-faces"'
+  it 'has no menu, no list and no frame' do
+    expect(clear.html).not_to include(
+      'faces', 'aria-expanded', 'aria-controls', 'aria-current',
+      'class="tale"', 'data-topics="observer clear'
     )
   end
 
@@ -55,22 +61,14 @@ describe Book::TextSwitch do
     expect([poignant.guard, matrix.guard]).to eq(['', ''])
   end
 
-  it 'saves the pick, goes to its file, and never writes the theme' do
+  it 'goes on Enter and Space, saves the pick, and never writes the theme' do
     expect(clear.html).to include(
-      "setItem('book_text', text)", 'location.href = file'
+      "[' ', 'Enter']", "setItem('book_text', text)", 'location.href = file'
     )
     expect(clear.html + clear.guard).not_to include('book_theme')
   end
 
-  it 'marks the wrapper with the text it is in' do
-    expect(matrix.html).to include('<div class="tale" data-text="matrix">')
-  end
-
   it 'exposes the pick to the shell, so exit sends matrix to clear' do
     expect(matrix.html).to include('window.bookPick = ')
-  end
-
-  it 'gives the prompt the focus again when the faces close in matrix' do
-    expect(clear.html).to include("getElementById('command')")
   end
 end
