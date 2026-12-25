@@ -152,12 +152,14 @@ describe Book::Build do
     expect(read).to be < template.index('<style>')
   end
 
-  it 'puts the icon in the page, so the browser asks for no file' do
+  it 'has the tab icons of its text' do
     file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
-    BookDocs.write_file(File.join(docs, 'theme', 'icon.png'), 'dude')
     FileUtils.cp(file, File.join(docs, 'theme', 'template.html.erb'))
     build
-    expect(html).to include('href="data:image/png;base64,ZHVkZQ=="')
+    expect(html).to include(
+      'sizes="32x32" href="tab_clear_32.png"',
+      'sizes="48x48" href="tab_clear_48.png"'
+    )
   end
 
   it 'keeps matrix on the screen, so print stays classic' do

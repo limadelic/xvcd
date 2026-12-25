@@ -40,8 +40,8 @@ module Book
 
     def page
       locals = {
-        title: name.full, icon: @theme.image('icon.png', 'png'),
-        css: @theme.css, js: @theme.js, main: main, version: @version,
+        title: name.full, css: @theme.css, js: @theme.js,
+        main: main, version: @version,
         short: Manifest::SHORT, guard: text_switch.guard,
         text_switch: text_switch.html
       }

@@ -25,7 +25,7 @@ module Book
     private
 
     def icons
-      FileUtils.cp(Dir[File.join(@root, 'app', '*.png')], @output)
+      FileUtils.cp(Dir[File.join(@root, 'app', '*.{png,ico}')], @output)
       touch = File.join(@output, Version.all.first.icon(180))
       TOUCH.each { |name| FileUtils.cp(touch, File.join(@output, name)) }
     end

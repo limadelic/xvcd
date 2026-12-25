@@ -44,6 +44,10 @@ module Book
       "icon_#{@name}_#{size}.png"
     end
 
+    def tab(size)
+      "tab_#{@name}_#{size}.png"
+    end
+
     def manifest
       "#{@name}.webmanifest"
     end
