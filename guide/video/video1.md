@@ -74,18 +74,6 @@ Say: He stops asking, so put a commit under your feet first. And not on a laptop
 
    Claude asks if you trust this folder. Say yes. Read the disclaimer, and accept it. Then the empty agent view.
 
-5. (not in the book)
-
-   Press Esc. You're in the shell.
-
-6. Extra words go along for the ride.
-
-   ```
-   $ dude yolo --model opus
-   ```
-
-   The empty agent view again.
-
 ## Agent view
 
 Say: These are the lanes. Every row is one conversation with one Claude.

@@ -198,12 +198,6 @@ Then don't run it on that laptop.
 
 "Good," he says, and pulls the knot tight. His name's Walter. He hasn't been introduced yet, and he's not going to wait for it.
 
-One more thing. If you put extra words after it, they go along for the ride:
-
-```
-$ dude yolo --model opus
-```
-
 Those old XP people had a short list of things they valued, and one of them was courage. Everybody loved that one. It looked great on a mug. But it always came as part of a set: they had the courage to change anything because they had the tests to catch them. So those are your shoes, and you need the pair. Be as brave as you like, with a commit under you.
 
 ```
