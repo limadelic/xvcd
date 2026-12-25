@@ -14,6 +14,7 @@
   --rail: 56px;
   --mark: calc(min(100dvh - 3rem, (100vw - 2 * var(--rail) - 3rem) / 1.44) * 0.0646);
   --edge: 20px;
+  --foot: 0rem;
   --table: #1c1714;
   --paper: #f5ecd5;
   --paper-light: #fbf6e6;
@@ -293,8 +294,9 @@ body:has(#book.bound) {
 
 #book.bound {
   --top: 0rem;
-  --ph: min(calc(100dvh - 3rem - var(--top)), calc((100vw - max(var(--side), 2 * var(--rail)) - 3rem) / 1.44));
+  --ph: min(calc(100dvh - 3rem - var(--top)), calc((100vw - max(var(--side), var(--rail)) - var(--rail) - 3rem) / 1.44));
   --pw: calc(var(--ph) * 0.72);
+  --mid: calc(50% + max(0px, var(--side) - var(--rail)) / 2);
   position: relative;
   display: flex;
   flex-direction: row;
@@ -311,7 +313,7 @@ body:has(#book.bound) {
 #book.bound .page {
   display: none;
   position: absolute;
-  top: calc(50% - (var(--ph) - var(--top)) / 2);
+  top: min(50% - (var(--ph) - var(--top)) / 2, 100% - var(--ph) - var(--foot) - 1rem);
   width: var(--pw);
   height: var(--ph);
 }
@@ -374,12 +376,12 @@ body:has(#book.bound) {
 
   #book.bound .page.right,
   #book.bound .cover {
-    left: calc(50% + var(--side) / 2 + var(--shift) * var(--pw));
+    left: calc(var(--mid) + var(--shift) * var(--pw));
   }
 
   #book.bound .page.left,
   #book.bound .back {
-    left: calc(50% + var(--side) / 2 - var(--pw) + var(--shift) * var(--pw));
+    left: calc(var(--mid) - var(--pw) + var(--shift) * var(--pw));
   }
 
   #book.bound .page.left::before,
@@ -533,13 +535,14 @@ body:has(#book.bound) {
 @media (max-width: 700px) {
   :root {
     --rail: 44px;
-    --mark: calc(min(100dvh - 4.5rem, (100vw - 2rem) / 0.72) * 0.0646);
+    --mark: min(2.25rem, calc(min(100dvh - 4.5rem, (100vw - 2rem) / 0.72) * 0.0646));
     --edge: 12px;
+    --foot: calc(2.5rem + env(safe-area-inset-bottom));
   }
 
   #book.bound {
     --top: 2.5rem;
-    --ph: calc(100dvh - 2rem - var(--top));
+    --ph: calc(100dvh - 2rem - var(--top) - var(--foot));
     --pw: calc(100vw - 2rem);
     padding: 1rem;
   }
@@ -624,10 +627,6 @@ body:has(#book.bound) {
 .themes button:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 3px;
-}
-
-:root:not([data-theme="matrix"]) body:has(#book .page.open:not(.cover)) .themes {
-  display: none;
 }
 
 @media print {

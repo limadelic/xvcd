@@ -31,13 +31,51 @@ describe Book::Theme do
     expect(Dir[real].map { |file| File.read(file) }.join).not_to include('svg')
   end
 
-  it 'puts the phone wake under the face padding, after the matrix wake' do
-    real = described_class.new(File.expand_path('../../docs/theme', __dir__))
-    css = real.css(Book::Version.new('matrix'))
-    pad = 'top: calc(var(--edge) + var(--mark) * 0.49 + 28px); }'
-    rule = %(:root:has(#tale[data-tip="matrix"]) #shell .wake { #{pad})
-    narrow = "#shell .wake {\n    top: 1.5rem;"
-    expect(css).to include(rule)
-    expect(css.index(rule)).to be > css.index(narrow)
+  it 'puts the theme js in each version, and the tape js in the matrix' do
+    js = Book::Version.all.map { |version| sut.js(version) }
+    expect(js).to all(include('var theme = 1;'))
+    expect(js.map { |text| text.include?('var tape') }).to eq(
+      [false, false, true]
+    )
+  end
+
+  context 'with the real css' do
+    let(:dir) { File.expand_path('../../docs/theme', __dir__) }
+    let(:css) { sut.css(Book::Version.new('matrix')) }
+
+    it 'hides the bottom button on paper print only' do
+      hidden = css.scan(/^.*#tale[^{}]*\{ display: none; \}.*$/)
+      expect(hidden).to eq(['@media print { #tale { display: none; } }'])
+    end
+
+    it 'gives the shell of each version its rail, and no top space' do
+      expect(css).to include('#shell { padding-left: var(--rail); }')
+      expect(css).not_to match(/data-tip="|#shell \{ padding-top/)
+    end
+
+    it 'puts the phone button at the bottom, beside the shell keys' do
+      safe = 'env(safe-area-inset-bottom)'
+      expect(css).to include(
+        "#tale { bottom: calc(6px + #{safe}); height: 44px;",
+        %(:root[data-theme="matrix"] #tale { bottom: #{safe}; }),
+        '#status { margin-left: var(--rail); }'
+      )
+    end
+
+    it 'keeps room for the phone button under each page and the drawer' do
+      rooms = css.scan(/100dvh - 2rem - var\(--top\)( - var\(--foot\))?/)
+      expect(rooms).to eq([[' - var(--foot)']] * 3)
+      expect(css).to include(
+        '100% - var(--ph) - var(--foot) - 1rem',
+        'padding-bottom: var(--foot);'
+      )
+    end
+
+    it 'has dark fronts on paper and bright ones in the shell' do
+      expect(css).to include(
+        '.front.dude { color: var(--link);', '.front.you { color: var(--ink);',
+        ':root[data-theme="matrix"] .front.dude { color: #00ff41; }'
+      )
+    end
   end
 end

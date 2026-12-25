@@ -457,9 +457,9 @@ describe Book::Build, 'as the matrix text' do
     ).call
   end
 
-  it 'has the matrix theme, with no theme switch and no theme js' do
+  it 'starts in the matrix theme, with the theme switch and its js' do
     expect(html).to include('<html lang="en" data-theme="matrix">')
-    expect(html).not_to include('<nav class="themes"', 'var theme = 1;')
+    expect(html).to include('<nav class="themes"', 'var theme = 1;')
   end
 
   it 'has only its own topics' do
@@ -473,21 +473,6 @@ describe Book::Build, 'as the matrix text' do
 
   it 'has the glossary of clear' do
     expect(html).to include('A hired hand.')
-  end
-
-  context 'with the real shell' do
-    before do
-      file = File.expand_path('../../docs/theme/shell.js', __dir__)
-      FileUtils.cp(file, File.join(root, 'docs', 'theme', 'shell.js'))
-      described_class.new(
-        root: root, version: Book::Version.new('matrix'), output: output,
-        edition: '2026-12-25'
-      ).call
-    end
-
-    it 'sends exit to clear through the text switch' do
-      expect(html).to include("bookPick('clear', 'index.html'")
-    end
   end
 
   it 'shows a link to a topic it has not got as plain text' do

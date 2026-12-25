@@ -5,21 +5,20 @@ module Book
     SCRIPT = <<~'JS'
       (() => {
         const tale = document.getElementById('tale');
+        const { text, file, topics } = tale.dataset;
         const keys = [' ', 'Enter'];
-        const hashTopic = () =>
-          location.hash.replace('#', '').replace(/_\d+$/, '');
-        const pick = (text, file, topics, topic) => {
-          const at = topics.includes(topic) ? '#' + topic : '';
-          try { localStorage.setItem('book_text', text) } catch (e) {}
-          location.href = file + location.search + at;
+        const theme = () => document.documentElement.dataset.theme;
+        const topic = () => location.hash.slice(1).replace(/_\d+$/, '');
+        const at = id => (topics.split(' ').includes(id) ? '#' + id : '');
+        const save = (key, value) => {
+          try { localStorage.setItem(key, value) } catch (e) {}
         };
-        window.bookPick = (text, file, topic = hashTopic()) => {
-          const same = text === tale.dataset.text;
-          const topics = same ? tale.dataset.topics.split(' ') : [];
-          pick(text, file, topics, topic);
+        const go = () => {
+          save('book_text', text);
+          save('book_theme', theme() || 'classic');
+          location.href = file + location.search + at(topic());
         };
         const stop = e => keys.includes(e.key) && e.stopPropagation();
-        const go = () => window.bookPick(tale.dataset.text, tale.dataset.file);
         tale.addEventListener('keydown', stop);
         tale.addEventListener('click', go);
       })();

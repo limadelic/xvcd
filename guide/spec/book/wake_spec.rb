@@ -35,4 +35,9 @@ describe 'the wake of the matrix text' do
   it 'lets a click on a theme button through' do
     expect(play("fire('click', theme)")).to eq(done('theme'))
   end
+
+  it 'lets Enter and Space on a theme button through' do
+    expect(play("press('Enter', theme)")).to eq(done('theme'))
+    expect(play("press(' ', theme)")).to eq(done('theme'))
+  end
 end

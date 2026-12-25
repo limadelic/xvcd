@@ -61,14 +61,7 @@ describe Book::TextSwitch do
     expect([poignant.guard, matrix.guard]).to eq(['', ''])
   end
 
-  it 'goes on Enter and Space, saves the pick, and never writes the theme' do
-    expect(clear.html).to include(
-      "[' ', 'Enter']", "setItem('book_text', text)", 'location.href = file'
-    )
-    expect(clear.html + clear.guard).not_to include('book_theme')
-  end
-
-  it 'exposes the pick to the shell, so exit sends matrix to clear' do
-    expect(matrix.html).to include('window.bookPick = ')
+  it 'gives the shell no way of its own to change the text' do
+    expect(matrix.html).not_to include('bookPick')
   end
 end

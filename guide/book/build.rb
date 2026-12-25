@@ -53,7 +53,7 @@ module Book
     end
 
     def theme_attr
-      @version.fixed? ? ' data-theme="matrix"' : ''
+      @version.matrix? ? ' data-theme="matrix"' : ''
     end
 
     def text_switch
@@ -95,16 +95,12 @@ module Book
 
     def tools(list, numbers)
       [
-        shell, *switch, Drawer.new(list, numbers), Search.new(list, numbers)
+        shell, Switch.new, Drawer.new(list, numbers), Search.new(list, numbers)
       ].map(&:html).join("\n")
     end
 
     def tapes
       Tapes.new(File.join(@root, 'tapes.json'), plan.topics) if @version.taped?
-    end
-
-    def switch
-      @version.fixed? ? [] : [Switch.new]
     end
 
     def units(numbers)
@@ -123,7 +119,7 @@ module Book
     def source
       @source ||= Source.new(
         plan, text, File.join(@root, 'text', @version.text), everything,
-        Pictures.new(@root), front: @version.fixed?
+        Pictures.new(@root), front: @version.matrix?
       )
     end
 

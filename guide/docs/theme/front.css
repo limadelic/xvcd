@@ -1,8 +1,16 @@
-.front.dude { color: #00ff41; font-weight: 700; }
+.front.dude { color: var(--link); font-weight: 700; }
 
-.front.you { color: #e6ffe9; font-weight: 700; }
+.front.you { color: var(--ink); font-weight: 700; }
 
-.front.session { color: #3ba55d; font-weight: 700; }
+.front.session { color: #2f5d3a; font-weight: 700; }
+
+@media screen {
+  :root[data-theme="matrix"] .front.dude { color: #00ff41; }
+
+  :root[data-theme="matrix"] .front.you { color: #e6ffe9; }
+
+  :root[data-theme="matrix"] .front.session { color: #3ba55d; }
+}
 
 pre .front { user-select: none; }
 
