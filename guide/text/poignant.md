@@ -706,7 +706,14 @@ You're going to like this. Go to the board, and put one more line under Shortcut
 - abide: send a minion on haiku for the legwork
 ```
 
-Walk him around the block, `dude off`, `dude on`, so he's read it. And then:
+Walk him around the block, so he's read it:
+
+```
+$ dude off
+$ dude on
+```
+
+And then:
 
 ```
 > which files in here say anything about a rug? abide
