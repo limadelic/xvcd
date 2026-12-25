@@ -48,13 +48,13 @@ describe Book::Cover do
     expect(front).to include('role="img"', 'aria-label="The Dude in gold"')
   end
 
-  it 'draws the frame as two rules on the front and the back' do
+  it 'draws the frame as two rules on the front only' do
     rules = [
       '<div class="rule r1" aria-hidden="true"></div>',
       '<div class="rule r2" aria-hidden="true"></div>'
     ]
     expect(front).to include(*rules)
-    expect(back).to include(*rules)
+    expect(back).not_to include('class="rule')
   end
 
   it 'draws no svg' do
@@ -62,10 +62,20 @@ describe Book::Cover do
   end
 
   it 'is the back cover page' do
-    expect(back).to include('<section class="page back" id="back">')
+    expect(back).to include(
+      '<section class="page back" id="back" ' \
+      'aria-label="Back cover: keep on rolling...">'
+    )
   end
 
-  it 'says the book is alive and grows on the back' do
-    expect(back).to include('🎳', 'The book is alive and grows.')
+  it 'has no text and no emoji on the back' do
+    expect(back).not_to include('🎳', 'The book is alive and grows.')
+    expect(back.gsub(/<[^>]*>/, '').strip).to be_empty
+  end
+
+  it 'draws the back as a still picture, with no animation' do
+    css = File.read(File.expand_path('../../docs/theme/back.css', __dir__))
+    expect(css).to include('back_face.webp')
+    expect(css).not_to include('animation', '@keyframes')
   end
 end

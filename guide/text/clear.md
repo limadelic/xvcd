@@ -125,12 +125,6 @@ dude yolo
 
 Claude asks if you trust this folder. Then it shows you a disclaimer about what you're about to do, just once, so read it that one time. Say yes to both and you're in.
 
-Anything else you type after the command goes along to Claude, so this starts on Opus:
-
-```
-dude yolo --model opus
-```
-
 You'll see a mostly empty screen with a place to type at. It doesn't look like the danger I just described. That's what bothers me about it a little, and it's why the warning came first.
 
 ## Agent view
@@ -187,7 +181,7 @@ dude new
 made: dude
 ```
 
-That's him. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, in `.claude/dudes/dude/` of your project, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
+That's him, and he's already running in the background. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, in `.claude/dudes/dude/` of your project, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
 
 See who's in the building. This one only lists, it doesn't change anything:
 
@@ -200,7 +194,9 @@ dude ls
   donny
 ```
 
-To talk to him, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
+The list shows your Claude sessions too, so Donny's on it. That doesn't make him a dude. He has no files, only the conversation.
+
+To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
 
 ```
 somebody ruined my rug and I want it replaced
@@ -226,7 +222,7 @@ dude on
 on: dude
 ```
 
-Open his row again and ask him what you lost tonight. It's the same conversation, and he knows about the rug.
+Go back in with `dude yolo`, open his row again and ask him what you lost tonight. It's the same conversation, and he knows about the rug.
 
 That's most of what you'll ever do with him. The rest of a dude's life is worth trying once, most of it on somebody else. Make Walter:
 
@@ -254,7 +250,7 @@ dude smokey mv walter
 smokey is walter now
 ```
 
-And when you're done with somebody:
+And when you're done with somebody, there's `rm`. Try it on the dude himself, and don't stop halfway, because the command after it brings him back:
 
 ```
 dude rm

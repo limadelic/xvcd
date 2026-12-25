@@ -43,21 +43,6 @@
   border-width: 0.2cqi;
 }
 
-.back .r1 {
-  top: 5cqi;
-  left: 5cqi;
-  bottom: 5cqi;
-  right: 11cqi;
-}
-
-.back .r2 {
-  top: 6.6cqi;
-  left: 6.6cqi;
-  bottom: 6.6cqi;
-  right: 12.6cqi;
-  border-width: 0.2cqi;
-}
-
 .cover::after {
   border-radius: 3px 0 0 3px;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 220, 200, 0.07) 45%, rgba(0, 0, 0, 0.35) 80%, rgba(0, 0, 0, 0.05));
@@ -67,12 +52,6 @@
 .back {
   box-shadow: inset 0 0 24px 4px rgba(0, 0, 0, 0.45), -4px 3px 0 var(--paper-edge), -6px 5px 0 #cdbb92,
     -8px 7px 0 var(--paper-edge), -10px 9px 0 #c4b088, 0 26px 40px rgba(0, 0, 0, 0.6);
-}
-
-.back::after {
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(270deg, rgba(0, 0, 0, 0.5), rgba(255, 220, 200, 0.07) 45%, rgba(0, 0, 0, 0.35) 80%, rgba(0, 0, 0, 0.05));
-  box-shadow: inset 0.5cqi 0 0 rgba(0, 0, 0, 0.6), 0 0 0 0.25cqi rgba(255, 215, 190, 0.12), 0 0 1.2cqi rgba(0, 0, 0, 0.5);
 }
 
 .cover .band {
@@ -189,19 +168,4 @@
   background: linear-gradient(112deg, #fbe7a8 0%, #d9b467 28%, #9a7230 48%, #d9b467 64%, #fbe7a8 82%, #d9b467 100%);
   -webkit-mask: url(cover.webp) center / contain no-repeat;
   mask: url(cover.webp) center / contain no-repeat;
-}
-
-.back p {
-  margin: 0;
-}
-
-.back p:nth-of-type(1) {
-  font-size: 13cqi;
-  line-height: 1;
-  margin-bottom: 7cqi;
-}
-
-.back p:nth-of-type(2) {
-  font-size: 4.6cqi;
-  font-style: italic;
 }

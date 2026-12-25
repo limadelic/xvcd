@@ -291,15 +291,6 @@ body:has(#book.bound) {
   text-align: center;
 }
 
-.back::after {
-  left: auto;
-  right: 0;
-}
-
-.back .text {
-  padding: 0 14% 0 8%;
-}
-
 #book.bound {
   --top: 0rem;
   --ph: min(calc(100dvh - 3rem - var(--top)), calc((100vw - max(var(--side), 2 * var(--rail)) - 3rem) / 1.44));
