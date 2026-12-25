@@ -1,5 +1,7 @@
 require 'tmpdir'
 
+%w[GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE].each { |name| ENV.delete(name) }
+
 RSpec.configure do |config|
   config.order = :random
   config.expect_with :rspec do |expectations|
