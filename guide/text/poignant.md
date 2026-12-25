@@ -67,11 +67,13 @@ $ dude off
 $ gem uninstall duder
 ```
 
-With today's gem, 0.2.6, that removes the command and nothing else. Everything he put in place is still there: the dudes and their files, and the bar if it's on, so run `dude bar off` first if you've turned it on. The man goes home and the bathrobe stays on the chair.
+Two tenants move out of the same apartment, and in the morning you open the door.
 
-He learns to tidy up in the next release, and I'll explain what I mean by that in a minute. Then he takes his own things and the dudes you never wrote anything for. He leaves your settings, your rules and your conversations. He doesn't delete any of it, either. What he takes goes into a temp folder, and he prints the path on his way out.
+The first one's today's gem, 0.2.6. He left his key on the counter, and the key's the `dude` command, and it's the only thing that's gone. The dudes are still on the couch, with their files. If you've turned the bar on, it's still glowing away in the empty kitchen, so run `dude bar off` first, while there's somebody around to reach the switch.
 
-You've had software leave your computer with less grace than that. You've had software that didn't leave.
+The second one's the next release, and I'll explain those words in a minute. He packs a box: his own things, and the dudes you never wrote anything for. Your settings, your rules and your conversations he leaves where they are. He deletes none of it, either. The box goes to a temp folder, and he prints the path on his way out.
+
+So there you are in a clean apartment, with an address in your hand, and I'll warn you, it's the second one you miss.
 
 ## Extreme vibe coding
 
@@ -168,21 +170,21 @@ claude agents --dangerously-skip-permissions
 
 You don't often meet an option that comes with its own review.
 
-Out of the box, Claude asks before it does things. May I run this? May I change that? It's polite, it's safe, and by the fortieth time you're hitting Enter like a man feeding a slot machine, and you haven't read a question since the sixth. With yolo he stops asking. He can run anything you can run. That's the glide, and it's a joy, and here's the floor it's on:
+Out of the box, Claude asks before it does things. May I run this? May I change that? It's polite, it's safe, and by the fortieth time you're hitting Enter like a man feeding a slot machine, and you haven't read a question since the sixth.
 
-- Git brings back your project. It doesn't bring back the other files on your machine.
-- Git has no opinion at all about what goes out over the network.
-- The people who make Claude say to use this only in an isolated container or a VM. They made the thing, so I'd let them have the last word.
+With yolo the questions stop. It goes quiet, your feet come up off the floor, and you're flying. It's night, the whole city's lit up underneath you, and you're so happy. He can run anything you can run, so there isn't a street down there he can't get to.
 
-There's a big man on the next bench, doing up his laces, who's been listening to this. His name's Walter, and he hasn't been introduced yet, but he never lets that stop him.
+Then you look down.
 
-"So if there's a customer database on that laptop," says Walter.
+One of those lights is your project, with a net under it. That's Git, and it brings the project back, up to your last commit. The other lights are the other files on your machine, and Git doesn't bring those back. The road out of town is the network, and Git can do nothing about what's gone out on it. The people who make Claude say to use this only in an isolated container or a VM, which is a city with nobody living in it.
 
-Then you don't run it on that laptop.
+And that tall building, with every window lit?
 
-"I'm just saying there are *rules*."
+"That's a customer database," says a big man on the next bench, doing up his laces. "Is that on your *laptop?*"
 
-We'll get to you, Walter. You've got a whole chapter.
+Then don't run it on that laptop.
+
+"Good," he says, and pulls the knot tight. His name's Walter. He hasn't been introduced yet, and he's not going to wait for it.
 
 One more thing. If you put extra words after it, they go along for the ride:
 
@@ -229,20 +231,24 @@ Donny's sweet. Donny's here to bowl. And you'll notice something about Donny, wh
 
 See, that's what a session is. It's a conversation, all of it, and nothing else. There's no Donny in a drawer somewhere behind the conversation. Hang on to that, because in Chapter 4 I'm going to use it to make you sad.
 
-With nothing typed on the line, press the left arrow and you're back with the rows. They sort themselves into *Needs input*, *Working* and *Completed*, which is also how I'd sort my friends. Here's the rest of the furniture:
+With nothing typed on the line, press the left arrow, and you're back with the rows. They sort themselves into *Needs input*, *Working* and *Completed*, and Donny's in one of them, keeping it warm.
+
+Ctrl+S puts the rows by folder. Think of a folder as a lane: there's one, and Donny's on it. Space, and you're leaning over the rail for a peek. Tell him you're only trying the keys. He's thrilled to be part of it. Enter, and you're on the bench next to him. The left arrow gets you up again.
+
+Don't press Esc yet. It closes the *view*, and that's all. You've gone out for some air, and the sessions carry on without you.
+
+There's a card taped to the wall:
 
 | Key | What it does |
 |---|---|
-| Enter | opens the row you're on |
-| Left arrow, on an empty line | goes back to the rows |
+| Left arrow, on an empty line | back to the rows |
+| Ctrl+S | groups rows by folder, and remembers it |
 | Space | peeks at a row, and you can answer from there |
-| Ctrl+S | groups the rows by folder, and remembers you like it that way |
-| `?` | shows the keys, so you can forget this table |
+| Enter | opens a row |
+| `?` | shows the keys |
 | Esc | closes the view |
 
-Esc is the one people worry about. It closes the *view*. The sessions carry on without you, like the lanes do when you go out for some air.
-
-And one house rule. Two sessions in the same folder can edit the same file at the same time, and neither one will know. You've seen two people go for the same ball. So have both of them.
+And under it, in ballpoint, the house rule. Two sessions in the same folder can edit the same file at the same time, and neither one knows. That's two people on one lane, both watching the pins. Donny's got his to himself tonight.
 
 There's a lot more to this screen, and it'll make a lot more sense when there's a crowd in it. Tonight you're only here to see that the lights work.
 
@@ -285,7 +291,13 @@ Go and say hello. Run `dude yolo`, open his row, and ask him the big one:
 
 He'll tell you he's the Dude. He's very relaxed about it. People have climbed mountains over that question, and it turns out you can just write it down.
 
-**Off and on.** He doesn't need to be awake all night.
+Now you tell him something:
+
+```
+> somebody ruined my rug and I want it replaced
+```
+
+He'll answer, in words of his own. Then press the left arrow, and Esc, and you're in the shell, and you're hungry. There's a dinner in the middle of this one:
 
 ```
 $ dude off
@@ -294,9 +306,17 @@ $ dude on
 on: dude
 ```
 
-It's the same dude and the same conversation. He picks up in the middle of the sentence. You could learn a lot from how little he makes of it. He lives in the folder you were standing in when you typed `dude new`, but `dude on`, `dude off` and `dude ls` work from any folder. You can send a man home without driving over there.
+No name means the Dude. He lives in the folder where you typed `dude new`, but `on`, `off` and `ls` work from any folder, so you could've done it from the restaurant. Wipe your chin, run `dude yolo`, open his row again, and ask:
 
-**Another one.** If you don't give a name, it means the Dude. If you want somebody else, say who:
+```
+> what did I lose tonight?
+```
+
+He knows. It's the same dude and the same conversation, and as far as he can tell you never got up.
+
+Go back out to the shell, because the league secretary's here with the sheet. She does it all in pencil. She's met bowlers.
+
+"Name?" she says. "Color?"
 
 ```
 $ dude new walter color blue
@@ -307,39 +327,43 @@ made: walter
 
 "I've *always* been blue," says Walter, who's four seconds old.
 
-Now that there are two, put a name in to say which one you mean. `dude off` is the Dude. `dude walter off` is Walter, in theory. `dude walter on` wakes him up, and that one's never been a problem.
+With two of them on the sheet, a name says which one you mean. `dude walter off` sends Walter home, in theory. `dude walter on` wakes him up, and that one's never been a problem.
 
-**A new name.** This keeps everything about him, the talk, the color, the grudges, and changes what's on the door:
+They've got a Walter on Mondays, she says. Would he mind?
 
 ```
 $ dude walter mv smokey
 walter is smokey now
 ```
 
-"No," says Smokey.
+It's only the name she's changed. He keeps the conversation, and he keeps the blue.
+
+"No," says Smokey. "There's *already* a Smokey, and his foot goes *over the line*. I'm not signing for that man's foot."
 
 ```
 $ dude smokey mv walter
 smokey is walter now
 ```
 
-"There's a man called Smokey who comes in here Thursdays," says Walter, "and his foot goes *over the line*." We'll get to that too.
+"Thank you," says Walter. We'll get to the foot.
 
-**The end, more or less.**
+By now the pencil's warm, and she goes back to the top of the sheet:
 
 ```
 $ dude rm
 removed: dude
 ```
 
-If you list them now, his row's still there with a line through it, like a name on a league sheet when somebody moves to Tucson. And if you feel terrible:
+There wasn't a name in that, so that was the Dude himself. `dude ls` still shows him, with a line through him. For Walter you'd have to say so, `dude rm walter` or `dude walter rm`, she'll take it either way around. Donny's looking at the line.
+
+So she turns the pencil over:
 
 ```
 $ dude -rm
 back: dude
 ```
 
-I'm fond of that one. Everywhere else in the shell, putting a dash near an `rm` means you've made up your mind and God help you. Here it means you've changed it.
+She rubs the line out, blows the crumbs off the paper, and there he is. Everywhere else in the shell, a dash near an `rm` means you're pressing harder. Here it's the end with the eraser.
 
 That's his whole life on one page: `new`, `ls`, `on`, `off`, `mv`, `rm`, and a dash for regret. You're wearing the shoes. Your own are back there in a little wooden box, with a number on it, and you've already forgotten the number.
 
@@ -816,13 +840,15 @@ It doesn't sound like much. It's plumbing, it copies some text. But look what it
 ## New
 
 - who are you?
+- somebody ruined my rug and I want it replaced
+- what did I lose tonight?
 - use a Haiku subagent for the small work
 - tldr
 - The main thing is: find the rug. Write it in your local as the riley.
 - which files in here say anything about a rug? abide
 ```
 
-Read it again, slowly. That's you. Give or take a line, that's all you did tonight. You asked somebody who he was, you told him what mattered, you told him when to stop talking, and you sent him to look for something that was lost. It's five lines, and he did everything else.
+Read it again, slowly. That's you. Give or take a line, that's all you did tonight. You asked somebody who he was, you told him what mattered, you told him when to stop talking, and you sent him to look for something that was lost. It's seven lines, and he did everything else.
 
 And you won't find the haiku in there. You asked Donny for that one, and Donny never had a pocket.
 
