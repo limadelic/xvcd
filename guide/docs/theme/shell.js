@@ -343,8 +343,9 @@
     pre.style.whiteSpace = 'pre';
     const size = parseFloat(getComputedStyle(pre).fontSize);
     const ratio = pre.clientWidth / pre.scrollWidth;
-    if (ratio < 1) pre.style.fontSize = Math.max(9, Math.floor(size * ratio * 10) / 10) + 'px';
-    if (pre.scrollWidth > pre.clientWidth) pre.style.whiteSpace = '';
+    const fit = Math.floor(size * ratio * 10) / 10;
+    if (ratio < 1 && fit >= 9) pre.style.fontSize = fit + 'px';
+    pre.style.whiteSpace = '';
   }
 
   const ghost = document.getElementById('ghost');
