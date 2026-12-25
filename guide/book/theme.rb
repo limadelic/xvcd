@@ -7,7 +7,7 @@ module Book
     end
 
     def css
-      book_css + cover_css + face_css + back_css + read('drawer.css') +
+      book_css + cover_css + face_css + read('drawer.css') +
         read('matrix.css') + read('edition.css')
     end
 
@@ -42,11 +42,6 @@ module Book
     def face_css
       face = image('cover_face.webp')
       face ? read('face.css').gsub('cover_face.webp', face) : ''
-    end
-
-    def back_css
-      back = image('back_face.webp')
-      back ? read('back.css').gsub('back_face.webp', back) : ''
     end
 
     def path(name)

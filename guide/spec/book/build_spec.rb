@@ -14,8 +14,7 @@ describe Book::Build do
     File.read(File.expand_path('../../docs/theme/matrix.css', __dir__))
   end
   let(:sections) do
-    pattern = %r{<section class="([^"]+)" id="([^"]+)"[^>]*>(.*?)</section>}m
-    html.scan(pattern)
+    html.scan(%r{<section class="([^"]+)" id="([^"]+)">(.*?)</section>}m)
   end
   let(:ids) { sections.map { |_, id| id } }
   let(:classes) { sections.to_h { |klass, id, _| [id, klass] } }
@@ -208,34 +207,6 @@ describe Book::Build do
 
   it 'leaves the full picture rules out when its file is absent' do
     expect(html).not_to include('.face {')
-  end
-
-  it 'shows the back picture only outside the matrix theme' do
-    back = File.expand_path('../../docs/theme/back.css', __dir__)
-    expect(File.read(back)).to include(
-      ':root:not([data-theme="matrix"]) .back {', 'url(back_face.webp)'
-    )
-  end
-
-  it 'makes the back picture from its file in the leather look' do
-    BookDocs.write_file(File.join(docs, 'theme', 'back_face.webp'), 'back')
-    BookDocs.write_file(
-      File.join(docs, 'theme', 'back.css'),
-      ".back { background: url(back_face.webp) }\n"
-    )
-    build
-    expect(File.read(output)).to include(
-      ".back { background: url(data:image/webp;base64,#{['back'].pack('m0')}) }"
-    )
-  end
-
-  it 'keeps the back cloth and no empty url when its picture is absent' do
-    BookDocs.write_file(
-      File.join(docs, 'theme', 'back.css'),
-      ".back { background: url(back_face.webp) }\n"
-    )
-    build
-    expect(File.read(output)).not_to include('.back {', 'url()')
   end
 
   it 'inlines the author picture on the cover when its file is there' do

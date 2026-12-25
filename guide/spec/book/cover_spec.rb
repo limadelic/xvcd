@@ -62,9 +62,7 @@ describe Book::Cover do
   end
 
   it 'is the back cover page' do
-    expect(back).to include(
-      '<section class="page back" id="back" aria-label="Back cover.">'
-    )
+    expect(back).to include('<section class="page back" id="back">')
   end
 
   it 'says the book is alive and grows on the back' do

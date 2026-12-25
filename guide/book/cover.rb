@@ -25,7 +25,7 @@ module Book
 
     def back
       <<~HTML
-        <section class="page back" id="back" aria-label="Back cover."><div class="rule r1" aria-hidden="true"></div><div class="rule r2" aria-hidden="true"></div><div class="text">
+        <section class="page back" id="back"><div class="rule r1" aria-hidden="true"></div><div class="rule r2" aria-hidden="true"></div><div class="text">
         <p>🎳</p>
         <p>The book is alive and grows.</p>
         </div></section>
