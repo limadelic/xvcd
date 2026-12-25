@@ -9,5 +9,5 @@ The book, in two texts, and the Ruby that builds its pages.
 - `app/`: the icons for the home screen
 - `book/`, `spec/`: the builder and its specs
 
-`bundle exec rake book` writes the two pages to `site/guide/`.
+`bundle exec rake book` writes the two pages to `site/`, and two small pages to `site/guide/` that lead there.
 `bundle exec rake` runs the specs and the cops first.
