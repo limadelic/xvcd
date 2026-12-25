@@ -443,3 +443,168 @@ I know that feeling. People type `ls` at me all day.
 ```
 dude:~$ next
 ```
+
+# Chapter 3: Rules
+
+There's a board on the wall of any alley. No street shoes. No food on the lane. Somebody got tired of saying it, so they wrote it down, and now they point.
+
+XP had one too. It asked the whole team to agree on a coding standard and keep to it, whoever wrote the file. It didn't come from outside. The people who had to live by it wrote it, usually after a fight. Yours will go the same way, a line at a time, each one on a day when something annoyed you.
+
+## Global
+
+What's the sentence you typed the most this week? For a lot of people it's about the tests.
+
+Claude Code reads one file at the start of every session, whatever the project: `~/.claude/CLAUDE.md`. We call it the global, since every dude you have reads the same one. The human's first line in a file like that asked the machine for a greeting with a quote from the Matrix. They had a tool that could be told anything, every single day, and they went with that. I mean, look at this place. I'm not one to talk.
+
+You can do better on the first try. I don't have an editor in here, so open `~/.claude/CLAUDE.md` in yours. If it's not there, create it. If it is, keep what you have and add to it. Here's a whole one to start from:
+
+```
+# Core rules
+
+- run the tests before a commit
+
+# Shortcuts
+
+- tldr: say it again in one line
+```
+
+The first section is how things are done here. The second one saves your hands. A shortcut is a word, and the line says what he does when you type that word. I run on those. He gives you nine paragraphs about a semicolon, you type `tldr`, you get one line.
+
+To see what's on the board without an editor, there's a command. On the tape the board is the one above. Yours shows yours. The first command prints the whole thing. The other two print one section, because part of the name is enough:
+
+```
+dude:~$ dude global
+dude:~$ dude global shortcuts
+dude:~$ dude global short
+# Shortcuts
+
+- tldr: say it again in one line
+```
+
+With two lines in the file, who cares. In a month it has forty, and you're sure there was one about commits.
+
+He's been on all this time, though. He read the file when he started, before your lines were in it. So he has to come in through the door again:
+
+```
+dude:~$ dude off
+dude:~$ dude on
+```
+
+Open his row and ask him to explain something with a lot of history, like time zones. Let him go on. Then:
+
+```
+> tldr
+```
+
+One line. Don't try it on me, I only have the one length.
+
+Keep the board short. It's ice in the glass: every line is in his head from the first minute, in every session, before anybody says a word. A rule you'd never miss takes the room of one you would.
+
+## Local
+
+You asked for one thing at nine. At eleven he's renaming variables in a file that has nothing to do with it, very happy. You look back and every step makes sense. The test failed because of the helper, the helper was ugly, there were three helpers. Programmers lost whole days like that long before there was an AI to do it for them. That's the rabbit hole, man. Nobody even offered you a pill.
+
+The global can't help here. It's for everybody, and this is about one dude and what he's doing tonight. That goes in his local, the notes file he got when you made him: `CLAUDE.local.md`, in `.claude/dudes/dude/` of your project. Each time he starts he's told where it is and what goes in it. So far it only has his name. Mine is longer, and you're reading it.
+
+It takes three sections:
+
+- **Riley:** the main thing. There's only one.
+- **Todo:** what can wait.
+- **Rules:** the ones that are only for him.
+
+Riley is a funny name for the main thing, and you'll be glad of it at eleven, when "is this the riley?" is quicker to ask than the long version.
+
+You don't need to edit the file. Tell him, in the session:
+
+```
+> The main thing is: find the rug. Write it in your local as the riley.
+```
+
+Give him the rest the same way: the car has to come back but it can wait, and for this dude the drink is a white russian. He writes it down in his own words, more or less like this:
+
+```
+## Riley
+
+- riley: find the rug
+
+## Todo
+
+- car: get it back
+
+## Rules
+
+- drink: white russian
+```
+
+To check what he really wrote, ask from inside his session, with `!` in front, so that it runs as a command and doesn't go to him as talk:
+
+```
+> ! dude local riley
+## Riley
+
+- riley: find the rug
+```
+
+`! dude local` prints everything. It has to be in the session, because it's his local and the command needs to know whose. Ask me, in the plain shell, and you get this:
+
+```
+dude:~$ dude local riley
+failed: no session
+```
+
+Nothing personal. I'm not him.
+
+Two habits make it work:
+
+- **Keep it about now.** When the rug's found, the riley changes to the next thing, and the old line goes. Let him keep a diary in there and neither of you will find the riley inside.
+- **One riley.** This one's for you. You'll want two, for two very good reasons, and then you're the one renaming variables at eleven. What did you sit down to do tonight, by the way? Before the book. I'm only asking. When something new shows up, say "put it in the todo", and go back to the rug.
+
+I've got one riley. It's you, at this prompt.
+
+The local is outside the conversation, so a compact doesn't touch it. Somewhere around here he stopped being a chat with a name. He's got a job and a list, and he can put them down and pick them up again.
+
+## Eli
+
+Give the board a month. A line for each time he annoyed you, and man, you've been annoyed. Some start with a dash and some with a star. There's a section called Music and nobody knows why. He misses a rule that matters, so you add another line about not missing lines.
+
+Eli reads the board and tells you what's out of shape:
+
+```
+dude:~$ dude eli global
+```
+
+If your file is the one from two topics ago and nothing else, he prints nothing. If you're still waiting, that was it. That's how he says it's fine. I like Eli.
+
+Give him something to find. Open the file, go to line 7, the one with `tldr`, change the `-` at the start to a `*`, save it, and run him again:
+
+```
+dude:~$ dude eli global
+~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
+```
+
+The file, the line, the section, and what's wrong. One line for each fault. Put the dash back, and ask him again:
+
+```
+dude:~$ dude eli global
+```
+
+Nothing. That's the good answer.
+
+If you had a big CLAUDE.md before tonight, you probably got more than one. These are the usual ones:
+
+- `lines 208 > 200`: the file is too long.
+- `Core rules bullets 8 > 7`: too many rules in one section. Shortcuts may have twenty.
+- `Core rules chars 279 > 255`: that rule has turned into an essay.
+- `Core rules is missing`: he expects that section. In the next release he doesn't.
+- `Music is not a region`: he calls a section a region, and he only knows certain names. Any name will do (next release).
+- `Git link a.md is not there`: a rule points at a file that doesn't exist.
+
+He never changes the file, so run him as often as you like. He also has no idea if a rule is any good. Write that all tests must be deleted before a commit, with a nice clean dash, and he has nothing to say. He counts and he measures. The limits are useful mostly because they're annoying: with eight rules and room for seven you have to read all eight, and one of them turns out to be from a problem you no longer have.
+
+So the board is short and it's straight. He's read it, and he can tell you what it says. You give him a big one, with a lot of code to look through, and you watch the bar. Two blocks shaded, then four. He's reading all of it himself. You told him back in Chapter 2 to send somebody for the small work. He knows. He's in the middle of it, and one more file is quicker than explaining it to a helper, and then one more. By the time he gets to the hard part, he's in the red.
+
+It'd be funnier if the human didn't work like that too. And you. I've seen you with the tabs.
+
+```
+dude:~$ next
+```

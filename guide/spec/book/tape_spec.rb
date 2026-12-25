@@ -66,7 +66,7 @@ describe 'the tape play rule' do
     'a command with no take after the place plays the last one before' =>
       [['dude walter off', 'dude new'], '5'],
     'a command plays its own take, not the ls after it' =>
-      [['dude off', 'dude off'], '8'],
+      [['dude new', 'dude new'], '5'],
     'a command with no take plays nothing' =>
       [['dude eli new'], nil]
   }.each do |name, (typed, mark)|

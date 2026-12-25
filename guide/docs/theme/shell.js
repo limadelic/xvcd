@@ -188,7 +188,7 @@
     none: "I haven't got that one on tape. Type it in your own terminal, man.",
   };
   const say = text => node('p', { className: 'say' }, text);
-  const theRest = () => line("The rest isn't in here yet, man. ", node('a', { href: 'index.html#global' }, 'Chapter 3'), ' is in the plain book.');
+  const theRest = () => line("The rest isn't in here yet, man. ", node('a', { href: 'index.html#minion' }, 'Chapter 4'), ' is in the plain book.');
   const leave = () => window.bookPick('clear', 'index.html', here ? here.id : '');
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
 

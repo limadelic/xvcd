@@ -14,7 +14,7 @@ describe Book::Tapes do
   end
 
   it 'keeps no mark when the text has none of the topics' do
-    expect(marks(['Global'])).to eq([])
+    expect(marks(['Yolo'])).to eq([])
   end
 
   it 'is a json script for the page' do
