@@ -49,7 +49,7 @@ gem uninstall duder
 
 With today's version, 0.2.6, the second line removes only the command. Whatever he put in place stays: the dudes and their files, and the bar from Chapter 2 if it's on, so run `dude bar off` first if you turned it on.
 
-The tidy way out is still coming (next release). With that one he takes his own things with him, along with any dude you made and never wrote anything for. Your settings, your rules and your sessions stay. Nothing gets deleted, either: it all moves to a temp folder, and he prints the path in case you regret it.
+The tidy way out comes in the next release. It's written and it works, but it isn't in 0.2.6, and I mark things like that (next release). With that one he takes his own things with him, along with any dude you made and never wrote anything for. Your settings, your rules and your sessions stay. Nothing gets deleted, either: it all moves to a temp folder, and he prints the path in case you regret it.
 
 ## Extreme vibe coding
 
@@ -82,7 +82,7 @@ dude on
 
 The first turns him off, the second brings him back. There's no name in them, so they're about the dude called dude, and they never touch anybody else. If you mean somebody else, you say who. He doesn't exist yet, so don't type them now. You'll make him in Chapter 1 with `dude new`, and they'll work from then on.
 
-A few things are written and working but not in duder 0.2.6, the version this book was written with. They're marked (next release). Read them, and try them when they arrive. `gem list duder` shows which version you have, and a later one may have them already.
+The things marked (next release) aren't in duder 0.2.6, the version this book was written with. Read them, and try them when they arrive. `gem list duder` shows which version you have, and a later one may have them already.
 
 The dude is looking at your feet. You're in socks.
 
@@ -185,7 +185,7 @@ dude new
 made: dude
 ```
 
-That's him. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
+That's him. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, in `.claude/dudes/dude/` of your project, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
 
 See who's in the building. This one only lists, it doesn't change anything:
 
@@ -226,13 +226,13 @@ on: dude
 
 Open his row again and ask him what you lost tonight. It's the same conversation, and he knows about the rug.
 
-That's most of what you'll ever do with him. The rest of a dude's life is worth trying once, on somebody else. Make Walter:
+That's most of what you'll ever do with him. The rest of a dude's life is worth trying once, most of it on somebody else. Make Walter:
 
 ```
 dude new walter color blue
 ```
 
-Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. If you got the name wrong, change it:
+Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. `dude off walter` works too, if that's how it comes out. If you got the name wrong, change it:
 
 ```
 dude walter mv smokey
@@ -310,7 +310,7 @@ Think of the glass. The solid blocks are the ice, already in there when they han
 
 He starts green. Past a third he goes yellow, and past two thirds he goes red. The one above has five of nine blocks taken, so he's yellow.
 
-When the glass is full, Claude does what's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can also ask for it yourself, by typing `/compact` in his session, and it's nicer to do it between two jobs than to have it happen in the middle of one. Either way, think of what you'd remember of tonight if somebody asked you next week. You'd have the story, and you'd have lost the exact words.
+When the glass is full, Claude does the squeeze from Chapter 1, the one that sent your favorite session back polite and new. It's called a compact. The whole talk becomes a summary, and he goes on from the summary. You can also ask for it yourself, by typing `/compact` in his session, and it's nicer to do it between two jobs than to have it happen in the middle of one. Either way, think of what you'd remember of tonight if somebody asked you next week. You'd have the story, and you'd have lost the exact words.
 
 It's easy to take the forgetting personally. Now you can look down, see that he's in the red, and stop explaining the same thing to him louder.
 
@@ -482,7 +482,7 @@ Keep the board short. Remember the ice in the glass: every line here is in his h
 
 You asked for one thing at nine. At eleven he's renaming variables in a file that has nothing to do with it, very happy, and when you look back you can see each step that took him there. The test failed because of the helper, the helper was ugly, there were three helpers. It all made sense at the time. Programmers were losing whole days like that long before there was an AI to do it for them.
 
-The global can't help here. It's for everybody, and this is about one dude and what he's doing tonight. That goes in his local, the notes file he got when you made him. It's `CLAUDE.local.md`, in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is and that his riley, his todos and his rules go in it. So far it only has his name.
+The global can't help here. It's for everybody, and this is about one dude and what he's doing tonight. That goes in his local, the notes file he got when you made him. It's `CLAUDE.local.md`, in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is and what goes in it. So far it only has his name.
 
 It takes three sections. Riley is the main thing, and there's only one. Todo is for what can wait. Rules is for the ones that are only for him. Riley is a funny name for the main thing, and you'll be glad of it. "Is this the riley?" is a quicker question to ask at eleven than the long version.
 
@@ -567,7 +567,7 @@ If you already had a big CLAUDE.md before tonight, you probably got more than on
 
 He never changes the file, so you can run him as often as you like. He also has no idea if a rule is any good. You could write that all tests must be deleted before a commit, with a nice clean dash, and he'd have nothing to say. He counts and measures, and the limits are useful mostly because they're annoying. When you've got eight rules and room for seven, you have to read all eight, and one of them turns out to be from a problem you no longer have.
 
-So the board is short and it's straight. He's read it, and he can tell you what it says. You give him a big one, with a lot of code to look through, and you watch the bar. Two blocks shaded, then four. He's reading all of it himself. You told him on the first night to send somebody for the small work. He knows. He's just in the middle of it, and one more file is quicker than explaining it to a helper, and then one more. By the time he gets to the hard part, he's in the red.
+So the board is short and it's straight. He's read it, and he can tell you what it says. You give him a big one, with a lot of code to look through, and you watch the bar. Two blocks shaded, then four. He's reading all of it himself. You told him back in Chapter 2 to send somebody for the small work. He knows. He's just in the middle of it, and one more file is quicker than explaining it to a helper, and then one more. By the time he gets to the hard part, he's in the red.
 
 It'd be funnier if we didn't all work like that.
 
@@ -653,9 +653,9 @@ hooks are on
 
 They live in `~/.claude/settings.json`, and it's worth opening it once to see that there's no magic. There's a moment, and there's a command:
 
-- Before he uses a tool, `dude minion dude`.
+- Before he runs a command or changes a file, `dude minion dude`.
 - Before the compact, `dude recap`.
-- After the compact, `dude recap` again.
+- After the compact, `dude recap` again, and this time it tells him to merge New.
 
 The first one is the shortcut from before, with teeth. When he tries to run a command or change a file himself, he's stopped, and he's told:
 
@@ -669,7 +669,7 @@ Don't take it for a safety belt. The minion runs the commands now, and nobody's 
 
 He doesn't need a restart this time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it.
 
-That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` really squeezes the talk, and there's no New section to show for it. Once they're on, tell him, in his session:
+That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` still squeezes the talk, but nothing saves your words first. Once they're on, tell him, in his session:
 
 ```
 wash the car
