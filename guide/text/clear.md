@@ -71,7 +71,7 @@ Those are the four chapters of Part 1: Bootstrap, Bar, Rules and Abide. You'll m
 
 There are two places to type, and mixing them up is the easiest mistake to make in here. One is the shell, the plain terminal. If I don't say otherwise, that's where a command goes. The other is his session, where you're talking to him, and I'll say "tell him" or "in the session" when I mean that one. A line in the session that starts with `!` is a shell command run from inside the conversation, and you'll need it in Chapter 3.
 
-When a command has no name in it, it's about the dude called dude. `dude off` turns him off. `dude walter off` turns Walter off.
+When a command has no name in it, it's about the dude called dude. `dude new` makes him, `dude off` turns him off, and `dude on` brings him back. If you ever mean somebody else, you say who.
 
 A few things are written and working but not in the version you just installed. They're marked (next release). Read them, and try them when they arrive.
 
