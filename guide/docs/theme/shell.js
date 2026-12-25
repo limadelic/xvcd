@@ -339,6 +339,7 @@
   }
 
   function narrow(pre) {
+    pre.style.fontSize = '';
     pre.style.whiteSpace = 'pre';
     const size = parseFloat(getComputedStyle(pre).fontSize);
     const ratio = pre.clientWidth / pre.scrollWidth;
@@ -346,6 +347,8 @@
     if (ratio < 1 && fit >= 9) pre.style.fontSize = fit + 'px';
     pre.style.whiteSpace = '';
   }
+
+  addEventListener('resize', () => log.querySelectorAll('article pre').forEach(narrow));
 
   const ghost = document.getElementById('ghost');
 
