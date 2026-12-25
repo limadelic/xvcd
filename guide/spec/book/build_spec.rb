@@ -302,6 +302,10 @@ describe Book::Build do
     end
   end
 
+  it 'has no bare dude rule that would also set the prompt of the examples' do
+    expect(matrix_css).not_to match(/#shell \.dude \{/)
+  end
+
   it 'scrolls a wide tape in its own pane' do
     expect(matrix_css[/^#shell \.tape \{.*\}$/]).to include('overflow-x: auto')
   end
