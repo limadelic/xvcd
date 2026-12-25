@@ -4,9 +4,11 @@
 
 `(Claude can differ)` is above each place where he finds his own words, or his own way. If a step goes wrong, ask for the smaller step again.
 
+The game isn't in the book. Each `dude` command works with duder 0.2.6.
+
 # Before you record
 
-You're where the topic Hooks of video 1 ended, before the way out. The gem is still in.
+You're at the end of the topic Hooks of video 1, before the way out. The gem is still in. The part of the hooks needs a gem later than 0.2.6, and with 0.2.6 you skipped it.
 
 1. If you're still with Donny, press Left arrow, then Esc. You're in the shell, in the folder `rug`.
 
@@ -40,7 +42,7 @@ You're where the topic Hooks of video 1 ended, before the way out. The gem is st
 
    Press Enter on the row `dude`. The bar is along the bottom.
 
-6. The riley is the rug, and New is empty. If New isn't empty, tell him to merge it.
+6. The riley is the rug. If there's a New with lines in it, tell him to merge it. With 0.2.6 there's no New, and the car has no wash.
 
    (Claude can differ)
 
@@ -61,7 +63,7 @@ You're where the topic Hooks of video 1 ended, before the way out. The gem is st
    - drink: white russian
    ```
 
-7. The hooks are on (next release). Without them the video still works, he just may do the work himself.
+7. The hooks are on, if your gem is later than 0.2.6. Without them the video still works, he just may do the work himself.
 
 # The game
 
@@ -82,7 +84,17 @@ Say: Test first, watch it fail, then the smallest code that fixes it. Tell him o
    (Claude can differ)
 
    ```
-   > ! dude local rules
+   > ! dude local
+   # dude
+
+   ## Riley
+
+   - riley: find the rug
+
+   ## Todo
+
+   - car: get it back, and wash it
+
    ## Rules
 
    - drink: white russian
@@ -222,11 +234,24 @@ Say: We're in an alley, so it should keep score, right? That's a briefcase.
    (Claude can differ)
 
    ```
-   > ! dude local todo
+   > ! dude local
+   # dude
+
+   ## Riley
+
+   - riley: find the rug
+
    ## Todo
 
    - car: get it back, and wash it
    - score: the game keeps a bowling score
+
+   ## Rules
+
+   - drink: white russian
+   - test: first, in rug_test.rb with minitest, one for each line, run ruby rug.rb and compare, then stop
+   - code: only on the word, the smallest that passes, in rug.rb
+   - commit: one for each green step, only rug.rb and rug_test.rb
    ```
 
 3. And the main thing hasn't moved.

@@ -2,7 +2,9 @@
 
 `$` is the shell, `>` is Claude. Type neither. Use one terminal, from start to end.
 
-Before you record: Claude Code is installed and logged in, Ruby is 3.3 or newer, git knows your name, and there's no `~/.claude/CLAUDE.md` yet.
+Each step works with duder 0.2.6. Where it needs a later gem, the step says so, and with 0.2.6 you skip it.
+
+Before you record: Claude Code is installed, logged in and up to date (`claude update`), Ruby is 3.3 or newer, git knows your name, and there's no `~/.claude/CLAUDE.md` yet.
 
 # Intro
 
@@ -24,6 +26,17 @@ Say: The gem is duder, the command is dude. You do the paperwork once.
    Successfully installed duder-0.2.6
    ```
 
+## The guide
+
+Say: `dude off` ends each night and `dude on` starts the next one. No name means the Dude. He doesn't exist yet, so don't type them now.
+
+1. Which gem you have. It says which steps you can do.
+
+   ```
+   $ gem list duder
+   duder (0.2.6)
+   ```
+
 # Chapter 1: Bootstrap
 
 ## Yolo
@@ -40,7 +53,7 @@ Say: He stops asking, so put a commit under your feet first. And not on a laptop
 
 2. (not in the book)
 
-   Six files for the abide question. They come with the Mac.
+   The book asks for a project with something in it to search. These six files do for the abide question, and they come with the Mac.
 
    ```
    $ cp -r /usr/share/dict . && git add .
@@ -148,9 +161,7 @@ Say: Donny is a conversation. The Dude is a conversation and two small files tha
 
    He says he's the Dude.
 
-6. (not in the book)
-
-   Press Left arrow, then Esc. You're in the shell.
+6. Press Left arrow, then Esc. You're in the shell.
 
 7. Off and on.
 
@@ -215,7 +226,7 @@ Say: He doesn't remember anything. He rereads. The brain shows how much of the c
    bar is on
    ```
 
-2. (not in the book)
+2. Go back in.
 
    ```
    $ dude yolo
@@ -233,7 +244,7 @@ Say: He doesn't remember anything. He rereads. The brain shows how much of the c
 
 5. The same line, in the shell.
 
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    $ dude bar
@@ -241,7 +252,7 @@ Say: He doesn't remember anything. He rereads. The brain shows how much of the c
 
 6. Only the brain.
 
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    $ dude bar brain
@@ -249,18 +260,16 @@ Say: He doesn't remember anything. He rereads. The brain shows how much of the c
 
 7. Take the brain off.
 
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    $ dude bar brain off
    brain is off
    ```
 
-8. (not in the book)
+8. Put it back.
 
-   Put it back.
-
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    $ dude bar brain on
@@ -338,9 +347,7 @@ Say: The number is the share of the answers, out of ten. Don't have the great ac
    bar is off
    ```
 
-5. (not in the book)
-
-   Fill it again. Chapter 4 needs it.
+5. Fill it again. Chapter 4 needs it.
 
    ```
    $ dude bar on
@@ -541,13 +548,15 @@ Nothing to type. A hook runs `dude recap`, and that's next.
 
 Say: A rule is a request. A hook is under the floor, and it does it every time.
 
+With 0.2.6, skip steps 1 to 6. There are no hooks in it, so `/compact` squeezes the talk and nothing goes in his pocket.
+
 1. (not in the book)
 
    Press Left arrow, then Esc. You're in the shell.
 
 2. Turn them on.
 
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    $ dude hooks on
@@ -566,11 +575,15 @@ Say: A rule is a request. A hook is under the floor, and it does it every time.
 
 4. Tell him something small. Let him answer.
 
+   (needs a gem later than 0.2.6)
+
    ```
    > wash the car
    ```
 
 5. Call the barman.
+
+   (needs a gem later than 0.2.6)
 
    ```
    > /compact
@@ -578,9 +591,9 @@ Say: A rule is a request. A hook is under the floor, and it does it every time.
 
    The conversation becomes a summary.
 
-6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If you're slow, New is empty and the car is in his Todo.
+6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If New is still full later, say something to him, then look again: New is empty and the car is in his Todo.
 
-   (next release)
+   (needs a gem later than 0.2.6)
 
    ```
    > ! dude local new
@@ -612,6 +625,8 @@ Say: A rule is a request. A hook is under the floor, and it does it every time.
 
 Say: I don't trust a place until I've seen the exit.
 
+The book shows this one at the start, in The dude. Here it comes last, because you need him until now.
+
 1. (not in the book)
 
    Press Left arrow, then Esc. You're in the shell.
@@ -623,26 +638,29 @@ Say: I don't trust a place until I've seen the exit.
    off: dude
    ```
 
-3. (not in the book)
-
-   Walter is still awake.
+3. Walter is still awake.
 
    ```
    $ dude walter off
    off: walter
    ```
 
-4. Take it all out.
+4. Take the bar off. A later gem does it for you.
 
-   (next release)
+   ```
+   $ dude bar off
+   bar is off
+   ```
+
+5. Take him out. The number is the one of your gem.
 
    ```
    $ gem uninstall duder
    Successfully uninstalled duder-0.2.6
    ```
 
-   The path of the temp folder is in there. Your settings, your rules and your conversations stay.
+   With 0.2.6 only the command goes: the dudes and their files stay. A later gem takes his own things out too, and prints the path of the temp folder. Your settings, your rules and your conversations stay with both.
 
-5. (not in the book)
+6. (not in the book)
 
    If it asks to remove the executable `dude`, answer `y`.
