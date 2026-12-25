@@ -33,9 +33,16 @@ describe Book::Plan, 'of the matrix text' do
     described_class.new(File.expand_path('../../index_matrix.yml', __dir__))
   end
 
-  it 'has only the intro and chapters 1 and 2' do
+  it 'has only the intro and chapters 1 to 4' do
     expect(sut.parts.keys).to eq(['Intro', 'Part 1: Solo Dude'])
-    expect(sut.chapters.keys).to eq(['Chapter 1: Bootstrap', 'Chapter 2: Bar'])
+    expect(sut.chapters.keys).to eq(
+      [
+        'Chapter 1: Bootstrap',
+        'Chapter 2: Bar',
+        'Chapter 3: Rules',
+        'Chapter 4: Abide'
+      ]
+    )
   end
 
   it 'has the same topic slugs as clear for its topics' do

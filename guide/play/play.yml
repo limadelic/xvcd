@@ -55,6 +55,11 @@ own:
     dude new: {}
     'dude ls #2':
       run: claude --name donny
+    dude eli global: {}
+    'dude eli global #2':
+      swap: ['- tldr', '* tldr']
+    'dude eli global #3':
+      swap: ['* tldr', '- tldr']
 
 part: [matrix.md]
 
