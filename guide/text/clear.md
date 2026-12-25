@@ -71,7 +71,14 @@ Those are the four chapters of Part 1: Bootstrap, Bar, Rules and Abide. You'll m
 
 There are two places to type, and mixing them up is the easiest mistake to make in here. One is the shell, the plain terminal. If I don't say otherwise, that's where a command goes. The other is his session, where you're talking to him, and I'll say "tell him" or "in the session" when I mean that one. A line in the session that starts with `!` is a shell command run from inside the conversation, and you'll need it in Chapter 3.
 
-When a command has no name in it, it's about the dude called dude. `dude new` makes him, `dude off` turns him off, and `dude on` brings him back. If you ever mean somebody else, you say who.
+The first two commands to learn are how each night ends and how the next one starts:
+
+```
+dude off
+dude on
+```
+
+The first turns him off, the second brings him back. There's no name in them, so they're about the dude called dude, and they never touch anybody else. If you mean somebody else, you say who. He doesn't exist yet, so don't type them now. You'll make him in Chapter 1 with `dude new`, and they'll work from then on.
 
 A few things are written and working but not in the version you just installed. They're marked (next release). Read them, and try them when they arrive.
 
@@ -178,7 +185,7 @@ made: dude
 
 That's him. He also has two small files now, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is. It's not much tonight. Chapter 3 is about filling it.
 
-See who's in the building:
+See who's in the building. This one only lists, it doesn't change anything:
 
 ```
 dude ls
@@ -223,7 +230,7 @@ That's most of what you'll ever do with him. The rest of a dude's life is worth 
 dude new walter color blue
 ```
 
-Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name, like `dude walter off`. If you got the name wrong, change it:
+Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. If you got the name wrong, change it:
 
 ```
 dude walter mv smokey
