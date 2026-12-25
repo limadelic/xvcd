@@ -49,7 +49,7 @@ dude_switch:
 
 ## Destination: Pages
 - From the front cover, press ArrowRight again and again until the back cover shows. Count the spreads.
-- Check on each spread: its text and pictures show, and no picture is broken. A page with an id that ends in `_blank` is empty by design.
+- Check on each spread: its text and pictures show, and no picture is broken. A page with an id that ends in `_blank` is empty by design, and so is an endpaper: the left page beside the title and the right page after the index.
 - Check on each spread: no text or picture is cut off or goes out of its page or the screen, and the document does not scroll sideways. A `pre` that scrolls inside itself is not a bug: list it apart.
 - Take a picture of one spread in a chapter.
 
