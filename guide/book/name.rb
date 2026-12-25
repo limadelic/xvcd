@@ -14,6 +14,10 @@ module Book
       CGI.escapeHTML(@lines[1].to_s)
     end
 
+    def plain
+      "#{@lines.first.delete_prefix('# ')} #{@lines[1]}"
+    end
+
     def full
       "#{title} #{subtitle}"
     end

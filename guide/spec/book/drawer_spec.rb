@@ -48,20 +48,10 @@ describe Book::Drawer do
     )
   end
 
-  it 'has two icons: the menu and the search' do
-    expect(html.scan(%(<svg)).size).to eq(2)
-  end
-
-  it 'draws the icon at 22px in currentColor, thin line' do
-    expect(html).to include(
-      '<svg width="22" height="22"', 'stroke="currentColor"'
-    )
-  end
-
-  it 'draws the button as a line icon' do
-    button = html[%r{<button.*?</button>}m]
-    expect(button).to include('<svg width="22"', 'M4 7h16')
-    expect(button).not_to include('<span>')
+  it 'has two signs, the menu and the search, and no svg' do
+    signs = html.scan(%r{<span class="sign" aria-hidden="true">(.)</span>})
+    expect(signs.flatten).to eq(%w[☰ 🔍])
+    expect(html).not_to include('<svg')
   end
 
   it 'has a heading link to each part, with no contents heading' do

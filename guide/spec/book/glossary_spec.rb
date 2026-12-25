@@ -56,25 +56,25 @@ describe Book::Glossary do
   end
 
   it 'gives a term 2 rows and one row for each 50 characters of its text' do
-    text = Array.new(8) { |i| "### t#{i}\n#{'x' * 50}\n" }.join
-    BookDocs.write_file(file, text + "### t8\n#{'x' * 51}\n")
-    expect(sut.unit.pages.map { |page| page.scan('<dt ').size }).to eq([8, 1])
+    text = Array.new(9) { |i| "### t#{i}\n#{'x' * 50}\n" }.join
+    BookDocs.write_file(file, text + "### t9\n#{'x' * 51}\n")
+    expect(sut.unit.pages.map { |page| page.scan('<dt ').size }).to eq([9, 1])
   end
 
-  it 'fits exactly 24 rows on a page' do
-    text = Array.new(2) { |i| "### t#{i}\n#{'x' * 500}\n" }.join
+  it 'fits exactly 28 rows on a page' do
+    text = Array.new(2) { |i| "### t#{i}\n#{'x' * 600}\n" }.join
     BookDocs.write_file(file, text)
     expect(sut.unit.pages.size).to eq(1)
   end
 
-  it 'starts a new page one row past 24' do
-    text = "### t0\n#{'x' * 501}\n### t1\n#{'x' * 500}\n"
+  it 'starts a new page one row past 28' do
+    text = "### t0\n#{'x' * 601}\n### t1\n#{'x' * 600}\n"
     BookDocs.write_file(file, text)
     expect(sut.unit.pages.size).to eq(2)
   end
 
   context 'with more terms than one page holds' do
-    let(:text) { Array.new(3) { |i| "### t#{i}\n#{'x' * 500}\n" }.join }
+    let(:text) { Array.new(3) { |i| "### t#{i}\n#{'x' * 600}\n" }.join }
 
     it 'gives each page its own list, the heading on the first page only' do
       pages = sut.unit.pages

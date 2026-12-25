@@ -19,7 +19,7 @@ module Book
     private
 
     def blocks
-      @patterns.map { |unit| [1, Line.of(unit, @numbers).to_s] }
+      @patterns.map { |unit| [unit.rows, Line.of(unit, @numbers).to_s] }
     end
   end
 end

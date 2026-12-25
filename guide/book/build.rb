@@ -6,24 +6,31 @@ require_relative 'cover'
 require_relative 'drawer'
 require_relative 'glossary'
 require_relative 'index'
-require_relative 'links'
 require_relative 'layout'
+require_relative 'manifest'
 require_relative 'name'
+require_relative 'plan'
 require_relative 'search'
-require_relative 'source'
 require_relative 'shell'
+require_relative 'source'
 require_relative 'switch'
+require_relative 'text'
+require_relative 'text_switch'
+require_relative 'theme'
 require_relative 'title'
 
 module Book
   class Build
-    def initialize(docs:, output:, edition:)
-      @docs = docs
+    def initialize(root:, version:, output:, edition:)
+      @root = root
+      @version = version
       @output = output
       @edition = edition
+      @theme = Theme.new(File.join(root, 'docs', 'theme'))
     end
 
     def call
+      source.tall.each { |line| warn line }
       FileUtils.mkdir_p(File.dirname(@output))
       File.write(@output, page)
       @output
@@ -33,68 +40,24 @@ module Book
 
     def page
       locals = {
-        title: name.full, icon: icon, css: css, js: js, main: main
+        title: name.full, icon: @theme.image('icon.png', 'png'),
+        css: @theme.css, js: @theme.js, main: main, version: @version,
+        short: Manifest::SHORT, guard: text_switch.guard,
+        text_switch: text_switch.html
       }
-      ERB.new(theme('template.html.erb')).result_with_hash(locals)
+      ERB.new(@theme.template).result_with_hash(locals)
     end
 
-    def icon
-      image('icon.png', 'png')
-    end
-
-    def css
-      book_css + cover_css + face_css +
-        theme('drawer.css') + theme('matrix.css')
-    end
-
-    def js
-      theme('book.js') + theme('search.js') + theme('drawer.js') +
-        theme('rain.js') + theme('shell.js') + theme('theme.js')
-    end
-
-    def book_css
-      theme('book.css').gsub('switch.webp', portrait('switch.webp').to_s)
-    end
-
-    def cover_css
-      data = "data:image/webp;base64,#{picture}"
-      theme('cover.css').gsub('cover.webp', data)
-    end
-
-    def face_css
-      face = portrait('cover_face.webp')
-      face ? theme('face.css').gsub('cover_face.webp', face) : ''
-    end
-
-    def picture
-      [File.binread(File.join(@docs, 'theme', 'cover.webp'))].pack('m0')
-    end
-
-    def portrait(file)
-      image(file, 'webp')
-    end
-
-    def image(file, type)
-      path = File.join(@docs, 'theme', file)
-      return unless File.exist?(path)
-
-      "data:image/#{type};base64,#{[File.binread(path)].pack('m0')}"
+    def text_switch
+      TextSwitch.new(@version, @theme.image(@version.face))
     end
 
     def shell
       Shell.new(
-        name, @edition, banner,
-        dude: portrait('cover_matrix.webp'),
-        avatar: portrait('author_matrix.webp')
+        name, @edition, Banner.new(@theme.letters).of(name.title),
+        dude: @theme.image('cover_matrix.webp'),
+        avatar: @theme.image('author_matrix.webp')
       )
-    end
-
-    def banner
-      Banner.new(File.join(@docs, 'theme', 'letters.json')).of(name.title)
-    end
-
-    def name
-      Name.new(File.read(File.join(@docs, 'title.md'), encoding: 'UTF-8'))
     end
 
     def main
@@ -102,7 +65,7 @@ module Book
       list = units(numbers)
       <<~HTML
         <main id="book">
-        #{Cover.new(name, portrait('author_classic.webp')).front}
+        #{Cover.new(name, @theme.image('author_classic.webp')).front}
         #{Layout.new(list).html}
         #{Cover.new(name).back}
         </main>
@@ -117,7 +80,7 @@ module Book
     end
 
     def units(numbers)
-      parts = Source.new(@docs, numbers).units
+      parts = source.units(numbers)
       [
         Title.new(name, @edition).unit, Contents.new(parts, numbers).unit,
         *parts, glossary.unit,
@@ -125,14 +88,26 @@ module Book
       ]
     end
 
+    def name
+      @name ||= Name.new(read('docs', 'title.md'))
+    end
+
+    def source
+      @source ||= begin
+        plan = Plan.new(File.join(@root, 'index.yml'))
+        text = Text.new(read('text', @version.text), plan, name)
+        Source.new(plan, text, File.join(@root, 'text', @version.text))
+      end
+    end
+
     def glossary
       @glossary ||= Glossary.new(
-        File.join(@docs, 'glossary.md'), Links.new(Source.new(@docs).names)
+        File.join(@root, 'text', @version.glossary), source.links
       )
     end
 
-    def theme(name)
-      File.read(File.join(@docs, 'theme', name), encoding: 'UTF-8')
+    def read(*path)
+      File.read(File.join(@root, *path), encoding: 'UTF-8')
     end
   end
 end

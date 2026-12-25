@@ -5,7 +5,7 @@
 }
 
 :root:not([data-theme="matrix"]) .cover::after,
-:root:not([data-theme="matrix"]) .cover :is(.rule, .band, .orn) {
+:root:not([data-theme="matrix"]) .cover :is(.rule, .band) {
   display: none;
 }
 

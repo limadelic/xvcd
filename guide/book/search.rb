@@ -44,7 +44,7 @@ module Book
 
     def lines(body)
       text = body.sub(%r{<h1>.*?</h1>}m, '')
-      text = text.gsub(%r{<pre>.*?</pre>}m) { |pre| pre.gsub("\n", BREAK) }
+      text = text.gsub(%r{<pre[^>]*>.*?</pre>}m) { |pre| pre.gsub("\n", BREAK) }
       text = text.gsub(BLOCK, BREAK).gsub(/<[^>]+>/, '')
       parts = CGI.unescapeHTML(text).split(BREAK)
       parts.map { |line| line.split.join(' ') }.grep(/[[:alnum:]]/)

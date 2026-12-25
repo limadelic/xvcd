@@ -23,6 +23,11 @@ describe Book::Name do
     expect(sut.full).to eq('The Dude’s Guide to Extreme Vibe Coding')
   end
 
+  it 'has a plain full name with no escapes' do
+    name = described_class.new("# Tom & Jerry\n\nfor Tests\n")
+    expect(name.plain).to eq('Tom & Jerry for Tests')
+  end
+
   it 'escapes the title and the subtitle for html' do
     name = described_class.new("# Tom & <Jerry>\n\nfor \"Tests\"\n")
     expect([name.title, name.subtitle]).to eq(

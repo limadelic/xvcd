@@ -1,43 +1,62 @@
 require 'fileutils'
+require 'yaml'
 
 module BookDocs
   FILES = {
-    'title.md' => "# The Dude’s Guide\n\nto Extreme Vibe Coding\n",
-    'theme/template.html.erb' => <<~HTML,
+    'docs/title.md' => "# The Dude’s Guide\n\nto Extreme Vibe Coding\n",
+    'docs/theme/template.html.erb' => <<~HTML,
       <title><%= title %></title>
+      <%= guard %>
       <style><%= css %></style>
+      <%= text_switch %>
       <%= main %>
       <script><%= js %></script>
     HTML
-    'theme/book.css' => "p { color: red }\n",
-    'theme/cover.css' => ".cover { color: red; background: url(cover.webp) }\n",
-    'theme/cover.webp' => 'webp bytes',
-    'theme/face.css' => ".face { background: url(cover_face.webp) }\n",
-    'theme/book.js' => "var book = 1;\n",
-    'theme/drawer.css' => "#drawer[hidden] { display: none }\n",
-    'theme/drawer.js' => "var drawer = 1;\n",
-    'theme/matrix.css' => "p { color: green }\n",
-    'theme/letters.json' => %({"T": ["TT", "T "]}),
-    'theme/rain.js' => "var rain = 1;\n",
-    'theme/search.js' => "var search = 1;\n",
-    'theme/shell.js' => "var shell = 1;\n",
-    'theme/theme.js' => "var theme = 1;\n",
-    'glossary.md' => <<~MD,
+    'docs/theme/book.css' => "p { color: red }\n",
+    'docs/theme/cover.css' =>
+      ".cover { color: red; background: url(cover.webp) }\n",
+    'docs/theme/cover.webp' => 'webp bytes',
+    'docs/theme/face.css' => ".face { background: url(cover_face.webp) }\n",
+    'docs/theme/book.js' => "var book = 1;\n",
+    'docs/theme/drawer.css' => "#drawer[hidden] { display: none }\n",
+    'docs/theme/drawer.js' => "var drawer = 1;\n",
+    'docs/theme/matrix.css' => "p { color: green }\n",
+    'docs/theme/edition.css' => "p { color: blue }\n",
+    'docs/theme/letters.json' => %({"T": ["TT", "T "]}),
+    'docs/theme/rain.js' => "var rain = 1;\n",
+    'docs/theme/search.js' => "var search = 1;\n",
+    'docs/theme/shell.js' => "var shell = 1;\n",
+    'docs/theme/theme.js' => "var theme = 1;\n",
+    'index.yml' => <<~YML,
+      - Orders:
+          - "Chapter 1: Look":
+              - Observer
+              - Visitor
+      - Flow:
+          - Mediator
+      - End
+    YML
+    'text/clear_glossary.md' => <<~MD,
       ### route
       The way through.
 
       ### Agent
       A hired hand.
     MD
-    'parts/01_orders/part.md' => "# Orders\n\nHow work is ordered.\n",
-    'parts/01_orders/01_observer.md' => <<~MD,
-      # Observer
+    'text/clear.md' => <<~MD
+      # Orders
+
+      # Chapter 1: Look
+
+      Open your eyes.
+
+      ## Observer
 
       One object tells many.
 
-      ~~~
+      ```
       A --> B
-      ~~~
+      ```
 
       ---
 
@@ -45,31 +64,30 @@ module BookDocs
 
       See [[Mediator]].
 
-      ## When to use it
+      # Flow
 
-      Always.
-
-      ## Example
-
-      None.
-    MD
-    'parts/01_orders/02_visitor.md' => "# Visitor\n",
-    'parts/02_flow/part.md' => "# Flow\n\nHow work moves.\n",
-    'parts/02_flow/02_mediator.md' => <<~MD,
-      # Mediator
+      ## Mediator
 
       One object routes the talk.
-
-      ~~~
-      A -> M
-      ~~~
     MD
-    'parts/03_end/part.md' => "# End\n"
   }
 
-  def self.write(docs)
-    FILES.each { |path, text| write_file(File.join(docs, path), text) }
-    docs
+  def self.write(root)
+    FILES.each { |path, text| write_file(File.join(root, path), text) }
+    root
+  end
+
+  def self.add(root, part, topics)
+    index = File.join(root, 'index.yml')
+    tree = YAML.load_file(index)
+    tree.find { |item| item.is_a?(Hash) && item[part] }[part].concat(topics)
+    File.write(index, tree.to_yaml)
+    add_text(root, topics)
+  end
+
+  def self.add_text(root, topics)
+    text = topics.map { |name| "\n## #{name}\n\nOne more.\n" }.join
+    File.write(File.join(root, 'text', 'clear.md'), text, mode: 'a')
   end
 
   def self.write_file(file, text)

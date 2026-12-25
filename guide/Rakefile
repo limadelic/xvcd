@@ -7,12 +7,11 @@ task :cop do
   sh 'bundle exec rubocop'
 end
 
-desc 'Build the book into site/guide/index.html'
+desc 'Build the two texts of the book into site/guide'
 task :book do
-  require_relative 'book/build'
-  puts Book::Build.new(
-    docs: File.join(__dir__, 'docs'),
-    output: File.join(__dir__, 'site', 'guide', 'index.html'),
+  require_relative 'book/site'
+  puts Book::Site.new(
+    root: __dir__, output: File.join(__dir__, 'site', 'guide'),
     edition: `git -C #{__dir__} log -1 --format=%cs -- .`.strip
   ).call
 end

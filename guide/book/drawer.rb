@@ -3,8 +3,8 @@ require_relative 'line'
 
 module Book
   class Drawer
-    MENU = '<path d="M4 7h16M4 12h16M4 17h16"/>'.freeze
-    FIND = '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'.freeze
+    MENU = '☰'.freeze
+    FIND = '🔍'.freeze
 
     def initialize(units, numbers)
       @units = units
@@ -32,10 +32,8 @@ module Book
 
     private
 
-    def icon(paths)
-      %(<svg width="22" height="22" viewBox="0 0 24 24" fill="none") +
-        %( stroke="currentColor" stroke-width="1.5" stroke-linecap="round") +
-        %( stroke-linejoin="round" aria-hidden="true">#{paths}</svg>)
+    def icon(sign)
+      %(<span class="sign" aria-hidden="true">#{sign}</span>)
     end
 
     def end_id

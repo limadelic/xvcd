@@ -42,6 +42,13 @@ describe Book::Contents do
     )
   end
 
+  it 'gives two rows to a topic that starts a chapter' do
+    units = Array.new(20) { |i| unit('pattern', "p#{i}", "Topic #{i}") }
+    units.first.chapter = 'Chapter 1: Start'
+    pages = described_class.new(units, numbers).unit.pages
+    expect(pages.map { |page| page.scan('<li ').size }).to eq([19, 1])
+  end
+
   it 'does not list the title' do
     expect(html).not_to include('href="#title"')
   end

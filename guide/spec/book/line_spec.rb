@@ -47,6 +47,16 @@ describe Book::Line do
     )
   end
 
+  it 'puts the chapter before the first topic of the chapter' do
+    line = described_class.new(
+      kind: 'pattern', id: 'yolo', name: 'Yolo', number: 8,
+      chapter: 'Chapter 1: Start'
+    )
+    expect(line.to_s).to start_with(
+      '<li class="pattern"><span class="chapter">Chapter 1: Start</span><a'
+    )
+  end
+
   it 'escapes a name once, so its html is right' do
     line = described_class.new(
       kind: 'pattern', id: 'maps', name: "Map's & <Fire>", number: 1

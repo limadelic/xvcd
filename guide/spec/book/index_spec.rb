@@ -65,6 +65,17 @@ describe Book::Index do
     expect(index.unit.pages.first).not_to include('Visitor')
   end
 
+  it 'leaves out a term that has the name of a chapter' do
+    twin = Book::Term.new('Observer', 'It looks.')
+    index = described_class.new(units, [twin], numbers)
+    expect(index.unit.pages.first).not_to include('term_observer')
+  end
+
+  it 'shows no chapter mark' do
+    units.each { |unit| unit.chapter = 'Chapter 1: Look' }
+    expect(html).not_to include('Chapter 1')
+  end
+
   def letters(prefix, count)
     Array.new(count) do |i|
       unit('pattern', "#{prefix}#{i}", "#{prefix.upcase}#{i}")
@@ -76,25 +87,25 @@ describe Book::Index do
   end
 
   it 'keeps a letter whole on a page, the next letter on the next page' do
-    units = letters('a', 20) + letters('b', 20)
+    units = letters('a', 17) + letters('b', 17)
     pages = described_class.new(units, [], {}).unit.pages
     expect(heads(pages)).to eq([%w[A], %w[B]])
   end
 
-  it 'fits 40 rows on a page: a heading and its entries' do
-    units = letters('a', 19) + letters('b', 19)
+  it 'fits 34 rows on a page: a heading and its entries' do
+    units = letters('a', 16) + letters('b', 16)
     pages = described_class.new(units, [], {}).unit.pages
     expect(heads(pages)).to eq([%w[A B]])
   end
 
-  it 'starts a new page one row past 40' do
-    units = letters('a', 20) + letters('b', 19)
+  it 'starts a new page one row past 34' do
+    units = letters('a', 17) + letters('b', 16)
     pages = described_class.new(units, [], {}).unit.pages
     expect(heads(pages)).to eq([%w[A], %w[B]])
   end
 
   it 'puts the heading on the first page only' do
-    units = letters('a', 20) + letters('b', 20)
+    units = letters('a', 17) + letters('b', 17)
     pages = described_class.new(units, [], {}).unit.pages
     expect(pages.map { |page| page.start_with?('<h1>Index</h1>') }).to eq(
       [true, false]

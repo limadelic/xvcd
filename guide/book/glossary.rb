@@ -7,7 +7,7 @@ require_relative 'unit'
 
 module Book
   class Glossary
-    ROWS = 24
+    ROWS = 28
 
     def initialize(file, links)
       @file = file

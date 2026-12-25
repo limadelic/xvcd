@@ -1,13 +1,12 @@
 require_relative '../spec_helper'
 require_relative '../helpers/book_docs'
 require_relative '../../book/build'
+require_relative '../../book/version'
 require 'tmpdir'
 
 describe Book::Build do
-  let(:sut) do
-    described_class.new(docs: docs, output: output, edition: edition)
-  end
-  let(:docs) { BookDocs.write(Dir.mktmpdir('docs')) }
+  let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
+  let(:docs) { File.join(root, 'docs') }
   let(:output) { File.join(Dir.mktmpdir('site'), 'site', 'index.html') }
   let(:edition) { '2026-12-22' }
   let(:html) { File.read(output) }
@@ -35,7 +34,14 @@ describe Book::Build do
     }
   end
 
-  before { sut.call }
+  before { build }
+
+  def build
+    described_class.new(
+      root: root, version: Book::Version.new('clear'), output: output,
+      edition: edition
+    ).call
+  end
 
   def number_of(body)
     body[%r{<footer>(\d+)</footer>}, 1]&.to_i
@@ -80,7 +86,7 @@ describe Book::Build do
       BookDocs.write_file(
         File.join(docs, 'title.md'), "# Tom & <Jerry>\n\nfor Tests\n"
       )
-      sut.call
+      build
     end
 
     it 'shows the escaped title on the html title, cover and title page' do
@@ -150,7 +156,7 @@ describe Book::Build do
     file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
     BookDocs.write_file(File.join(docs, 'theme', 'icon.png'), 'dude')
     FileUtils.cp(file, File.join(docs, 'theme', 'template.html.erb'))
-    sut.call
+    build
     expect(html).to include('href="data:image/png;base64,ZHVkZQ=="')
   end
 
@@ -163,7 +169,7 @@ describe Book::Build do
   it 'puts the matrix pictures in the shell and not on the cover' do
     BookDocs.write_file(File.join(docs, 'theme', 'cover_matrix.webp'), 'dude')
     BookDocs.write_file(File.join(docs, 'theme', 'author_matrix.webp'), 'face')
-    sut.call
+    build
     page = File.read(output)
     pictures = %w[dude face].map { |bytes| [bytes].pack('m0') }
     expect(page[%r{<section id="shell".*?</section>}m]).to include(*pictures)
@@ -175,7 +181,7 @@ describe Book::Build do
     BookDocs.write_file(
       File.join(docs, 'theme', 'book.css'), 'a { background: url(switch.webp) }'
     )
-    sut.call
+    build
     expect(File.read(output).scan(['moves'].pack('m0')).size).to eq(1)
   end
 
@@ -191,7 +197,7 @@ describe Book::Build do
 
   it 'makes one full picture the cover when its file is there' do
     BookDocs.write_file(File.join(docs, 'theme', 'cover_face.webp'), 'face')
-    sut.call
+    build
     expect(File.read(output)).to include(
       ".face { background: url(data:image/webp;base64,#{['face'].pack('m0')}) }"
     )
@@ -203,7 +209,7 @@ describe Book::Build do
 
   it 'inlines the author picture on the cover when its file is there' do
     BookDocs.write_file(File.join(docs, 'theme', 'author_classic.webp'), 'webp')
-    sut.call
+    build
     expect(File.read(output)).to include(
       '<img src="data:image/webp;base64,', 'alt="the human"'
     )
@@ -217,14 +223,8 @@ describe Book::Build do
 
   context 'when the contents have more than one page' do
     before do
-      20.times do |i|
-        file = format('%02d_extra%d.md', i + 10, i)
-        BookDocs.write_file(
-          File.join(docs, 'parts', '02_flow', file),
-          "# Extra #{i}\n\nOne more.\n"
-        )
-      end
-      sut.call
+      BookDocs.add(root, 'Flow', Array.new(20) { |i| "Extra#{i}" })
+      build
     end
 
     it 'has a second contents page' do
@@ -260,8 +260,8 @@ describe Book::Build do
 
     before do
       terms = Array.new(12) { |i| "### term#{i}\n#{'x' * 300}\n" }.join
-      BookDocs.write_file(File.join(docs, 'glossary.md'), terms)
-      sut.call
+      BookDocs.write_file(File.join(root, 'text', 'clear_glossary.md'), terms)
+      build
     end
 
     it 'has a second glossary page' do
@@ -282,17 +282,14 @@ describe Book::Build do
     end
   end
 
-  context 'when a pattern file is added' do
+  context 'when a topic is added' do
     before do
-      BookDocs.write_file(
-        File.join(docs, 'parts', '02_flow', '03_relay.md'),
-        "# Relay\n\nPasses it on.\n\n---\n\nMore.\n"
-      )
-      sut.call
+      BookDocs.add(root, 'Flow', ['Relay'])
+      build
     end
 
-    it 'adds its pages' do
-      expect(ids).to include('relay', 'relay_2')
+    it 'adds its page' do
+      expect(ids).to include('relay')
     end
 
     it 'adds its line to the contents with its page number' do
@@ -302,13 +299,42 @@ describe Book::Build do
       )
     end
   end
+
+  it 'puts the edition css after the matrix css' do
+    matrix = html.index('p { color: green }')
+    expect(matrix).to be < html.index('p { color: blue }')
+  end
+
+  it 'puts the guard and the switch of the texts in the page' do
+    expect(html).to include("location.replace('poignant.html'", 'id="tale"')
+  end
+
+  context 'with the real template' do
+    before do
+      file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
+      FileUtils.cp(file, File.join(docs, 'theme', 'template.html.erb'))
+      build
+    end
+
+    it 'has the icon, the name and the manifest for the home screen' do
+      expect(html).to include(
+        '<link rel="apple-touch-icon" sizes="180x180" ' \
+        'href="icon_clear_180.png">',
+        '<meta name="apple-mobile-web-app-title" content="The Dude">',
+        '<link rel="manifest" href="clear.webmanifest">'
+      )
+    end
+  end
 end
 
 describe Book::Build, 'when it builds' do
-  let(:docs) { BookDocs.write(Dir.mktmpdir('docs')) }
+  let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
   let(:output) { File.join(Dir.mktmpdir('site'), 'index.html') }
   let(:sut) do
-    described_class.new(docs: docs, output: output, edition: '2026-12-22')
+    described_class.new(
+      root: root, version: Book::Version.new('clear'), output: output,
+      edition: '2026-12-22'
+    )
   end
 
   it 'reads the glossary once' do
@@ -322,29 +348,34 @@ describe Book::Build, 'when it builds' do
   end
 end
 
-describe Book::Build, 'with a link to no pattern' do
-  let(:docs) { BookDocs.write(Dir.mktmpdir('docs')) }
-  let(:output) { File.join(Dir.mktmpdir('site'), 'index.html') }
-
-  it 'stops the build with the name and the file' do
-    BookDocs.write_file(File.join(docs, 'title.md'), "See [[Nope]].\n")
-    sut = described_class.new(
-      docs: docs, output: output, edition: '2026-12-22'
-    )
-    expect { sut.call }.to raise_error(
-      "unknown pattern [[Nope]] in #{File.join(docs, 'title.md')}"
+describe Book::Build, 'with a wrong text' do
+  let(:root) { BookDocs.write(Dir.mktmpdir('guide')) }
+  let(:sut) do
+    described_class.new(
+      root: root, version: Book::Version.new('clear'),
+      output: File.join(Dir.mktmpdir('site'), 'index.html'),
+      edition: '2026-12-22'
     )
   end
 
-  it 'stops the build with the name and the glossary file' do
-    BookDocs.write_file(
-      File.join(docs, 'glossary.md'), "### Agent\nSee [[Nope]].\n"
-    )
-    sut = described_class.new(
-      docs: docs, output: output, edition: '2026-12-22'
-    )
+  def add(file, text)
+    File.write(File.join(root, 'text', file), text, mode: 'a')
+  end
+
+  it 'stops on a link to no topic, with the name and the file' do
+    add('clear.md', "\nSee [[Nope]].\n")
     expect { sut.call }.to raise_error(
-      "unknown pattern [[Nope]] in #{File.join(docs, 'glossary.md')}"
+      "unknown pattern [[Nope]] in #{File.join(root, 'text', 'clear.md')}"
     )
+  end
+
+  it 'stops on a link to no topic in the glossary' do
+    add('clear_glossary.md', "\n### Nope\nSee [[Nope]].\n")
+    expect { sut.call }.to raise_error(/unknown pattern.*clear_glossary.md/)
+  end
+
+  it 'names a page that is too tall' do
+    add('clear.md', "\n#{'x ' * 1000}\n")
+    expect { sut.call }.to output(/too tall in Mediator: x x/).to_stderr
   end
 end

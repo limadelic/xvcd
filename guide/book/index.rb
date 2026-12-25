@@ -6,7 +6,7 @@ require_relative 'unit'
 module Book
   class Index
     NAME = 'Index'.freeze
-    ROWS = 40
+    ROWS = 34
 
     def initialize(units, terms, numbers)
       @units = units
@@ -45,8 +45,13 @@ module Book
 
     def entries
       found = chapters.map { |unit| pattern_entry(unit) }
-      found += @terms.map { |term| term_entry(term) }
+      found += extra_terms.map { |term| term_entry(term) }
       found.sort_by { |entry| entry[:name].downcase }
+    end
+
+    def extra_terms
+      names = chapters.map(&:name)
+      @terms.reject { |term| names.include?(term.name) }
     end
 
     def chapters

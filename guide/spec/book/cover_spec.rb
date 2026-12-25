@@ -57,10 +57,8 @@ describe Book::Cover do
     expect(back).to include(*rules)
   end
 
-  it 'defines the gold once and strokes the corner ornaments with it' do
-    expect(front.scan('id="gold"').size).to eq(1)
-    expect(front).to include('stroke="url(#gold)"', 'fill="url(#gold)"')
-    expect(front).not_to include('currentColor')
+  it 'draws no svg' do
+    expect(front + back).not_to include('<svg')
   end
 
   it 'is the back cover page' do

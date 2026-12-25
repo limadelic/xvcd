@@ -14,7 +14,9 @@ describe Book::Search do
     ]
   end
   let(:first) { "<h1>Observer</h1>\n<p>One object\ntells <em>many</em>.</p>" }
-  let(:second) { "<pre>A --&gt; B\n────\nC</pre><p>Don’t ask.</p>" }
+  let(:second) do
+    "<pre class=\"score\">A --&gt; B\n────\nC</pre><p>Don’t ask.</p>"
+  end
   let(:third) { '<h1>Teller</h1><p>Hi, observer.</p>' }
   let(:numbers) { { 'observer' => 8, 'observer_2' => 9, 'teller' => 10 } }
   let(:sut) { described_class.new(units, numbers) }
