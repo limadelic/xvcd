@@ -20,7 +20,7 @@ describe Book::Manifest do
   it 'has the icons of its text' do
     expect(json['icons'].map { |icon| icon.values_at('src', 'sizes') }).to eq(
       [
-        %w[icon_poignant_192.png 192x192], %w[icon_poignant_512.png 512x512]
+        %w[dude_poignant_192.png 192x192], %w[dude_poignant_512.png 512x512]
       ]
     )
   end

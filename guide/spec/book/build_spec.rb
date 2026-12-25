@@ -321,7 +321,7 @@ describe Book::Build do
     it 'has the icon, the name and the manifest for the home screen' do
       expect(html).to include(
         '<link rel="apple-touch-icon" sizes="180x180" ' \
-        'href="icon_clear_180.png">',
+        'href="dude_clear_180.png">',
         '<meta name="apple-mobile-web-app-capable" content="yes">',
         '<meta name="apple-mobile-web-app-title" content="The Dude">',
         '<link rel="manifest" href="clear.webmanifest">'

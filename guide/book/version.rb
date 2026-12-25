@@ -41,7 +41,7 @@ module Book
     end
 
     def icon(size)
-      "icon_#{@name}_#{size}.png"
+      "dude_#{@name}_#{size}.png"
     end
 
     def tab(size)

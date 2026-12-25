@@ -12,14 +12,14 @@ describe Book::Site do
       clear = File.join(root, 'text', "clear#{tail}")
       FileUtils.cp(clear, File.join(root, 'text', "poignant#{tail}"))
     end
-    BookDocs.write_file(File.join(root, 'app', 'icon_clear_180.png'), 'png')
+    BookDocs.write_file(File.join(root, 'app', 'dude_clear_180.png'), 'png')
     BookDocs.write_file(File.join(root, 'app', 'favicon.ico'), 'ico')
     described_class.new(root: root, output: output, edition: 'today').call
   end
 
   it 'writes the two pages, the icons and the two manifests' do
     expect(names).to contain_exactly(
-      'index.html', 'poignant.html', 'icon_clear_180.png', 'favicon.ico',
+      'index.html', 'poignant.html', 'dude_clear_180.png', 'favicon.ico',
       'clear.webmanifest', 'poignant.webmanifest', 'guide',
       'apple-touch-icon.png', 'apple-touch-icon-precomposed.png'
     )

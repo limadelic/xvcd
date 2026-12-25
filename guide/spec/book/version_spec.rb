@@ -22,7 +22,7 @@ describe Book::Version do
       %w[clear.md clear_glossary.md face_clear.webp]
     )
     expect([clear.icon(180), clear.manifest]).to eq(
-      %w[icon_clear_180.png clear.webmanifest]
+      %w[dude_clear_180.png clear.webmanifest]
     )
   end
 end
