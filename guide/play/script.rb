@@ -21,6 +21,14 @@ module Play
       @steps ||= [*@fences, nil].each_cons(2).flat_map { of(_1, _2) }
     end
 
+    def marks
+      topic = nil
+      @text.lines(chomp: true).each.with_index(1).filter_map do |line, at|
+        topic = line.sub(/\A#+ /, '') if line.match?(/\A## /)
+        [topic, at] if line.match?(/next release/i)
+      end
+    end
+
     def file(first)
       found = @fences.find { _1.lines.first == first }
       raise "no block starts with #{first}" unless found

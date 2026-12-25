@@ -1,9 +1,21 @@
+duder: 0.2.6
+elint: 0.0.1
+
+install:
+  book: >-
+    gem install --minimal-deps elint:%<elint>s duder:%<duder>s
+  next: >-
+    curl -fsSL https://github.com/limadelic/dude/archive/refs/heads/wip.tar.gz |
+    tar xz -C "$TMPDIR" && cd "$TMPDIR/dude-wip/code" &&
+    gem build duder.gemspec -o duder.gem &&
+    gem install ./duder.gem
+
 said:
   - tldr
   - 'abide: '
 
 skip:
-  The dude: [dude off, gem uninstall duder]
+  The dude: [gem install duder, dude off, gem uninstall duder]
   The guide: [dude off, dude on]
 
 next:
@@ -43,7 +55,7 @@ prose:
     run: dude yolo
   - shows: 'failed: no session'
     run: dude local riley
-  - shows: 0.2.6
+  - shows: '%<duder>s'
     run: gem list duder
   - shows: no bar yet for dude
     run: dude bar

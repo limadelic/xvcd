@@ -14,6 +14,8 @@ module Play
       @size = size
     end
 
+    attr_reader :status
+
     def tape
       @pieces = []
       @last = now
@@ -28,7 +30,7 @@ module Play
       reader.winsize = @size
       drain(reader)
       [reader, writer].each(&:close)
-      Process.wait(pid)
+      @status = Process.wait2(pid)[1].exitstatus
     end
 
     def spawn

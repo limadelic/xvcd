@@ -8,22 +8,41 @@ module Play
   class Check
     PLAN = YAML.load_file(File.join(__dir__, 'play.yml')).freeze
 
-    def self.faults(file)
-      Sandbox.open { |sandbox| new(file, sandbox).faults }
+    VERSIONS = PLAN.slice('duder', 'elint').transform_keys(&:to_sym).freeze
+
+    def self.faults(file, release = 'book')
+      Sandbox.open { |sandbox| new(file, sandbox, release).faults }
     end
 
-    def initialize(file, sandbox)
+    def initialize(file, sandbox, release)
       @name = File.basename(file)
       @script = Script.read(file, PLAN['said'])
       @sandbox = sandbox
+      @release = release
       @world = World.new(sandbox, @script, PLAN['before'])
     end
 
     def faults
-      (book + prose + eli + [last]).compact
+      install
+      (book + prose + eli + [last] + marks).compact
     end
 
     private
+
+    def install
+      out, code = @sandbox.run(format(PLAN['install'][@release], VERSIONS))
+      raise "no gem to play on:\n#{out}" unless code.zero?
+    end
+
+    def next? = @release == 'next'
+
+    def marks
+      return [] unless next?
+
+      @script.marks.map do |topic, line|
+        "#{@name}:#{line} #{topic}: says next release"
+      end
+    end
 
     def book
       steps = @script.steps.reject { skip?(_1) }
@@ -44,11 +63,13 @@ module Play
     end
 
     def judge(step, out, code)
-      return early(step, out) if PLAN['next'].include?(step.command)
+      return early(step, out) if early?(step)
       return differ(step.shown, out) if step.shown
 
       "exits #{code}\n#{indent(out)}" unless code.zero?
     end
+
+    def early?(step) = !next? && PLAN['next'].include?(step.command)
 
     def early(step, out)
       'is out, take its (next release) away' if step.shown&.rstrip == out
@@ -65,7 +86,10 @@ module Play
     def prose
       PLAN['prose'].map do |item|
         @world.settings(item['settings']) if item['settings']
-        shows(item['shows'], item['run'], early: item['next'])
+        shows(
+          format(item['shows'], VERSIONS), item['run'],
+          early: !next? && item['next']
+        )
       end
     end
 

@@ -33,15 +33,19 @@ module Play
 
       out, status = Open3.capture2e(
         env(session), 'sh', '-c', command,
-        chdir: @dir, stdin_data: "y\n", unsetenv_others: true
+        chdir: @dir, stdin_data: answer(command), unsetenv_others: true
       )
       [tidy(out).gsub(COLOUR, '').rstrip, status.exitstatus]
     end
 
     def tape(command, session: nil, size: [24, 80])
-      Terminal.tape(command, env: env(session), dir: @dir, size: size)
-        .map { |delay, text| [delay, tidy(text)] }
+      term = Terminal.new(command, env: env(session), dir: @dir, size: size)
+      pieces = term.tape
+      @status = term.status
+      pieces.map { |delay, text| [delay, tidy(text)] }
     end
+
+    attr_reader :status
 
     def write(path, text)
       file = File.join(home, path)
@@ -69,6 +73,8 @@ module Play
       @dir = File.expand_path(command.delete_prefix('cd '), @dir)
       ['', Dir.exist?(@dir) ? 0 : 1]
     end
+
+    def answer(command) = command.include?('uninstall') ? "y\n" : ''
 
     def tidy(out) = out.force_encoding('UTF-8').gsub(home, '~')
 

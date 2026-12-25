@@ -16,13 +16,22 @@ task :book do
   ).call
 end
 
-desc 'Play the commands of the two texts on the published gem'
-task :play do
+def faults(release)
   require_relative 'play/check'
-  faults = %w[clear poignant].flat_map do |name|
-    Play::Check.faults(File.join(__dir__, 'text', "#{name}.md"))
+  %w[clear poignant].flat_map do |name|
+    Play::Check.faults(File.join(__dir__, 'text', "#{name}.md"), release)
   end
-  abort faults.join("\n") if faults.any?
+end
+
+desc 'Play the commands of the two texts on the gem of the book'
+task :play do
+  found = faults('book')
+  abort found.join("\n") if found.any?
+end
+
+desc 'List what the next gem will make wrong in the two texts'
+task :next do
+  puts faults('next')
 end
 
 task default: [:spec, :cop, :book]
