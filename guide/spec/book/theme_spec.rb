@@ -30,4 +30,14 @@ describe Book::Theme do
     real = File.expand_path('../../docs/theme/*.css', __dir__)
     expect(Dir[real].map { |file| File.read(file) }.join).not_to include('svg')
   end
+
+  it 'puts the phone wake under the face padding, after the matrix wake' do
+    real = described_class.new(File.expand_path('../../docs/theme', __dir__))
+    css = real.css(Book::Version.new('matrix'))
+    pad = 'top: calc(var(--edge) + var(--mark) * 0.49 + 28px); }'
+    rule = %(:root:has(#tale[data-tip="matrix"]) #shell .wake { #{pad})
+    narrow = "#shell .wake {\n    top: 1.5rem;"
+    expect(css).to include(rule)
+    expect(css.index(rule)).to be > css.index(narrow)
+  end
 end
