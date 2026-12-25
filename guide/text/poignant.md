@@ -546,13 +546,21 @@ Your team's a bit odd. It's you, and a fellow who reads the whole counter every 
 
 ## Global
 
-There's one file that Claude reads at the start of every session, every time:
+The board over the lanes is the old kind, with plastic letters you push in by hand. Everybody who comes in reads it at the door, before hello. That's every dude, every session, and the board is this file:
 
 ```
 ~/.claude/CLAUDE.md
 ```
 
-This is the board over the lanes. Every dude you ever make will walk in and read it before he says hello. If you've got one already, keep it and add these lines to it. A fellow called Eli is going to quote you a line number later, and yours won't be the 7 in this book. If you don't, open it in your editor and start small:
+So you're up the ladder with the box of letters, and Walter's holding the ladder. If there are letters up there already, leave them and add yours underneath. A fellow called Eli is going to quote you a line number later, and it won't match the 7 in this book. That's fine. If there's no board, open that file in your editor and start small.
+
+"I've got nine," says Walter, and starts dictating.
+
+You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
+
+Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
+
+Here's what you type into the file, star and all:
 
 ```
 # Core rules
@@ -564,9 +572,7 @@ This is the board over the lanes. Every dude you ever make will walk in and read
 * tldr: say it again in one line
 ```
 
-(If you've already seen something wrong in there, shh.)
-
-You can check the board any time, without going to look for the file. Part of a section's name is enough for him:
+You can read the board from the shell, too, without opening the file:
 
 ```
 $ dude global
@@ -574,9 +580,9 @@ $ dude global shortcuts
 $ dude global short
 ```
 
-The first one prints it all, and the other two print the shortcuts.
+The first one prints it all. The other two print the shortcuts, because part of a section's name is enough.
 
-A shortcut is a word that means a sentence. You type the word, he does what the line says. But he only reads the board on his way in, and he's been sitting at the bar since Chapter 1, so walk him around the block:
+There's one person who hasn't read it. The Dude read the board on his way in, before you got the ladder out, and he's been at the bar since Chapter 1 with his back to it. Send him out and back in:
 
 ```
 $ dude off
@@ -593,9 +599,11 @@ And the next time he gives you eleven paragraphs and a table about a missing com
 
 There's one line. "It was the comma." Beautiful.
 
-You'll want to know what to put in there, and you'd like me to hand you mine. I could, and it wouldn't do much for you, because every line in it is a scar, and they're in the places where *I* got hit. A rule's a thing you got tired of saying. The first time he does something that makes your eye twitch, tell him. The second time, tell him again, and then go and write it on the board, because now you know there'll be a third.
+"That leaves eight," says Walter, who hasn't let go of the ladder.
 
-Go easy, though. Remember the solid part of the brain? This is in it. Every rule you write gets read by every dude, at the start of every session, forever, and a board with two hundred rules on it is wallpaper. Write few, write them short, and when one stops earning its spot, take it down.
+No, Walter. Every letter up here goes in the solid part of the brain, for every dude, from the first minute of every session. Two hundred lines is wallpaper, and one more than that and you'll hear it from Eli. So write few, and write them short, and when a rule stops earning its spot, climb up and take it down.
+
+Now come down, and mind the last step. One rule and one shortcut is plenty for a first night.
 
 And don't feel silly about your first one. My first one asked for Matrix quotes.
 
@@ -679,7 +687,7 @@ $ dude eli global
 ~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
 ```
 
-There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. I did tell you to shush. Go and change the star to a dash, and ask him again:
+There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. You were out of dashes, I know. Eli doesn't care. Go and change the star to a dash, and ask him again:
 
 ```
 $ dude eli global
