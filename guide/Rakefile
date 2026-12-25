@@ -1,4 +1,7 @@
 require 'rspec/core/rake_task'
+require_relative 'book/make'
+require_relative 'play/tapes'
+require_relative 'play/texts'
 
 RSpec::Core::RakeTask.new(:spec)
 
@@ -9,42 +12,22 @@ end
 
 desc 'Build the two texts of the book into site'
 task :book do
-  require_relative 'book/site'
-  puts Book::Site.new(
-    root: __dir__, output: File.join(__dir__, 'site'),
-    edition: `git -C #{__dir__} log -1 --format=%cs -- .`.strip
-  ).call
-end
-
-def faults(release)
-  require_relative 'play/check'
-  %w[clear poignant].flat_map do |name|
-    Play::Check.faults(File.join(__dir__, 'text', "#{name}.md"), release)
-  end
+  Book::Make.new(__dir__).call
 end
 
 desc 'Play the commands of the two texts on the gem of the book'
 task :play do
-  found = faults('book')
-  abort found.join("\n") if found.any?
+  Play::Texts.new(__dir__).play
 end
 
 desc 'Record the tapes of the book marks into a JSON file'
 task :tapes, [:file] do |_, args|
-  require 'json'
-  require_relative 'play/recorder'
-  Play::Sandbox.open do |sandbox|
-    tapes = Play::Recorder.new(sandbox).call
-    File.write(
-      args.fetch(:file, File.join(__dir__, 'tapes.json')),
-      JSON.pretty_generate(tapes) + "\n"
-    )
-  end
+  Play::Tapes.new(args[:file]).call
 end
 
 desc 'List what the next gem will make wrong in the two texts'
 task :next do
-  puts faults('next')
+  Play::Texts.new(__dir__).next_release
 end
 
 task default: [:spec, :cop, :book]
