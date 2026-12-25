@@ -16,7 +16,7 @@ Then it got hands. It could open files and run things, and I gave it the first g
 
 That was a good month. Then the honeymoon ended, and if you've worked with one of these things you know how it ends. You ask for a door. It paints one on the wall. It's a beautiful door, there's a little shadow under the handle, and it tells you the door is production ready. You walk into the wall. You're absolutely right, it says, and paints a window.
 
-So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, because who can get mad at the Dude, man?
+So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
 
 ```
 days without cursing: 7
@@ -46,7 +46,7 @@ The longer one is that he's two things in one bathrobe. Some of what a programme
 
 So the mush goes to the Dude, and everything that can be code is code. The code comes in a Ruby gem, and the gem goes in like this.
 
-You need Claude Code, installed and logged in. You need Ruby 3.3 or newer:
+You need Claude Code, installed, logged in and up to date. Run `claude update` even if you're sure, because the agent view, where we'll be spending the evening, needs a recent one. You need Ruby 3.3 or newer:
 
 ```
 $ ruby -v
@@ -67,7 +67,9 @@ $ dude off
 $ gem uninstall duder
 ```
 
-This one's for the next release, and I'll explain what I mean by that in a minute. He takes his own things and the dudes you never wrote anything for. He leaves your settings, your rules and your conversations. He doesn't delete any of it, either. What he takes goes into a temp folder, and he prints the path on his way out.
+With today's gem, 0.2.6, that removes the command and nothing else. Everything he put in place is still there: the dudes and their files, and the bar if it's on, so run `dude bar off` first if you've turned it on. The man goes home and the bathrobe stays on the chair.
+
+He learns to tidy up in the next release, and I'll explain what I mean by that in a minute. Then he takes his own things and the dudes you never wrote anything for. He leaves your settings, your rules and your conversations. He doesn't delete any of it, either. What he takes goes into a temp folder, and he prints the path on his way out.
 
 You've had software leave your computer with less grace than that. You've had software that didn't leave.
 
@@ -117,7 +119,7 @@ $ dude on
 
 Off, he goes home. On, he's back. There's no name in there, so it's the Dude you mean, and nobody else in the place looks up. Don't type them yet, though. He doesn't exist. You'll make him in Chapter 1, with `dude new`, and until then you're turning off the lights on nobody.
 
-**Next release.** You'll see those words by some of the commands. They're built and tested, but they aren't in the gem you've just installed. You know how your ball goes in the hole at the far end, and there's a rumble under the floor, and you stand there with your hand out? It's in the rumble.
+**Next release.** You'll see those words by some of the commands. They're built and tested, but they aren't in duder 0.2.6, which is what I had when I wrote this. You know how your ball goes in the hole at the far end, and there's a rumble under the floor, and you stand there with your hand out? It's in the rumble. `gem list duder` shows which one you've got, and if yours is later, the ball may be up already.
 
 **What's true.** I made up the alley and everybody who drinks in it. I didn't make up the commands. When the book says he prints a thing, he prints that thing. What he *says* is another matter, since he's a machine that talks, so your Dude will find his own words. If yours turns out funnier than mine, keep it to yourself.
 
@@ -150,7 +152,7 @@ $ git init
 $ git commit --allow-empty -m "before the dude"
 ```
 
-If you've got a project already, use that one, with everything committed. What matters is that you're in a project folder, not in your home, and there's a commit under your feet. When it all goes sideways, and it's going to one day, that commit is the place you go back to and pretend.
+That folder's new and empty, and it'll do, but put some code in it before Chapter 4, or you'll be sending people to search a bare floor. If you've got a project already, with real code in it and everything committed, that's better, use that one. What matters is that you're in a project folder, not in your home, and there's a commit under your feet. When it all goes sideways, and it's going to one day, that commit is the place you go back to and pretend.
 
 And the sliding shoe:
 
@@ -292,7 +294,7 @@ $ dude on
 on: dude
 ```
 
-It's the same dude and the same conversation. He picks up in the middle of the sentence. You could learn a lot from how little he makes of it.
+It's the same dude and the same conversation. He picks up in the middle of the sentence. You could learn a lot from how little he makes of it. He lives in the folder you were standing in when you typed `dude new`, but `dude on`, `dude off` and `dude ls` work from any folder. You can send a man home without driving over there.
 
 **Another one.** If you don't give a name, it means the Dude. If you want somebody else, say who:
 
@@ -362,7 +364,7 @@ $ dude bar on
 bar is on
 ```
 
-If you've already got a status line in there, he'll say `another status line is there` and leave it alone. He doesn't move another man's drink.
+If you've already got a status line in there, he'll say `another status line is there` and leave it alone. He doesn't move another man's drink. If you want his, you'll have to move yours first: it's `statusLine` in `~/.claude/settings.json`. It's your glass, so it's your call.
 
 Open his row and look along the bottom of the session:
 
@@ -490,7 +492,7 @@ $ dude bar off
 bar is off
 ```
 
-The second one takes the whole bar down and leaves the rest of your settings the way they were. But give it a week first. Nobody ever got better at anything by looking at a number once.
+The second one takes the whole bar down and leaves the rest of your settings the way they were. Now put them both back, with `dude bar on` and `dude bar models on`. I was only showing you the switch, and Chapter 4 needs the lights. Give it a week before you decide. Nobody ever got better at anything by looking at a number once.
 
 The Dude's finished his drink. As far as I could tell he did nothing at all for three topics, and he knows exactly how full he is, how fast he's going and who's doing the work. When did you last know all three?
 
@@ -520,7 +522,7 @@ There's one file that Claude reads at the start of every session, every time:
 ~/.claude/CLAUDE.md
 ```
 
-This is the board over the lanes. Every dude you ever make will walk in and read it before he says hello. If you've got one already, you know the thing. If you don't, open it in your editor and start small:
+This is the board over the lanes. Every dude you ever make will walk in and read it before he says hello. If you've got one already, keep it and add these lines to it. A fellow called Eli is going to quote you a line number later, and yours won't be the 7 in this book. If you don't, open it in your editor and start small:
 
 ```
 # Core rules
@@ -583,7 +585,7 @@ The board's for everybody. This one's just for him.
 
 In the pocket of the bathrobe there's a matchbook. It's where he writes the things that he, this one particular dude, can't afford to lose. The barman never touches it. He can sweep the whole counter, and the matchbook's in the pocket.
 
-It's called the local. It's that second small file from Chapter 1, the one for his notes, and so far it's got his name in it. Let's give him something to live for. Tell him, in his session:
+It's called the local. It's that second small file from Chapter 1, the one for his notes, and so far it's got his name in it. The label says `CLAUDE.local.md`, it's in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is, and that his riley, his todos and his rules go in it. The riley is the main thing, so let's give him something to live for. Tell him, in his session:
 
 ```
 > The main thing is: find the rug. Write it in your local as the riley.
@@ -861,7 +863,7 @@ They're for the Dude, by name. Walter doesn't get stopped. Walter does everythin
 
 So that's the last piece. Look at what's sitting on that stool, you built that. He's got a name that he can't lose. He's got a meter, and rules, and somebody who checks the rules. He's got one thing that matters, in his pocket. He's got help, and a floor under him that remembers. A few hours ago he was three words in a file.
 
-There's only one way to know if it works, and it's to do the thing we've been afraid of all night. With the hooks on, tell him something small, something you'd hate to have to say twice:
+There's only one way to know if it works, and it's to do the thing we've been afraid of all night. This ball's still in the rumble, though, so read it now and throw it when the hooks come up. If you throw it today, the barman sweeps for real, and there's no New in anybody's pocket. Once they're on, tell him something small, something you'd hate to have to say twice:
 
 ```
 > wash the car
@@ -884,7 +886,7 @@ The cloth comes down. All of it goes: the glasses, the napkins, the whole evenin
 - wash the car
 ```
 
-If you're quick, that's what you'll see. If you're slow he's already been there, and New is empty, and the car's in his Todo, where it belongs.
+If you're quick, that's what you'll see. He may be waiting for you to speak before he tidies up, so say something to him, then look again. New is empty, and the car's in his Todo, where it belongs.
 
 But I'm not going to tell you it worked. You'll have to throw that one yourself.
 
