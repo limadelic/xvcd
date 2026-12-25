@@ -314,7 +314,7 @@ No name means the Dude. He lives in the folder where you typed `dude new`, but `
 
 He knows. It's the same dude and the same conversation, and as far as he can tell you never got up.
 
-Go back out to the shell, because the league secretary's here with the sheet. She does it all in pencil. She's met bowlers.
+Go back out to the shell, because the league secretary's here with the sheet. She does it all in pencil. She's met bowlers. The big man from the next bench is first in line.
 
 "Name?" she says. "Color?"
 
@@ -325,7 +325,7 @@ made: walter
 
 "I was blue," says Donny.
 
-"I've *always* been blue," says Walter, who's four seconds old.
+"I've *always* been blue," says Walter, who's been on the sheet for four seconds.
 
 With two of them on the sheet, a name says which one you mean. `dude walter off` sends Walter home, in theory. `dude walter on` wakes him up, and that one's never been a problem.
 
@@ -582,7 +582,7 @@ $ dude global short
 
 The first one prints it all. The other two print the shortcuts, because part of a section's name is enough.
 
-There's one person who hasn't read it. The Dude read the board on his way in, before you got the ladder out, and he's been at the bar since Chapter 1 with his back to it. Send him out and back in:
+There's one person who hasn't read it. The Dude read the board on his way in, before you got the ladder out, and he's been at the bar ever since, with his back to it. Send him out and back in:
 
 ```
 $ dude off
@@ -603,7 +603,7 @@ There's one line. "It was the comma." Beautiful.
 
 No, Walter. Every letter up here goes in the solid part of the brain, for every dude, from the first minute of every session. Two hundred lines is wallpaper, and one more than that and you'll hear it from Eli. So write few, and write them short, and when a rule stops earning its spot, climb up and take it down.
 
-Now come down, and mind the last step. One rule and one shortcut is plenty for a first night.
+Now come down, and mind the last step. One rule and one shortcut is plenty for now.
 
 And don't feel silly about your first one. My first one asked for Matrix quotes.
 
@@ -687,7 +687,7 @@ $ dude eli global
 ~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
 ```
 
-There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. You were out of dashes, I know. Eli doesn't care. Go and change the star to a dash, and ask him again:
+There it is! It's on line 7, in Shortcuts, where there's a `*` and there should be a `-`. You were out of dashes, I know. Eli doesn't care. Go and change the star to a dash. Walter's got a pocketful. He's had them since the ladder. Then ask Eli again:
 
 ```
 $ dude eli global
@@ -774,7 +774,7 @@ Watch what he does. He doesn't get up. There's a pad of order slips on the bar, 
 
 The frog's a minion. It's the Haiku helper from Chapter 2, sent on an errand: a second Claude, a small one, with a counter of its own that's completely bare. Back there it reads your forty files, and it gets peanut shells everywhere. Then the slip comes back with "these three" written on the back, and the frog's gone, and so is its counter, and all forty files with it. What landed in front of the Dude is one slip.
 
-I've got one of my own here. While we've been talking, I had a frog read the fine print on the shoe rental. It's posted by the counter, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
+I've got one of my own here. While we've been talking, I had a frog read the fine print on the shoe rental. It's posted by the shoes, behind the plant. I'm told it runs to sixty pages. Here's what I got back:
 
 > *Return the shoes. They're not liable for anything.*
 
@@ -796,7 +796,7 @@ So this gets taped up over the pad:
 
 Could you give it to a stranger with a bus ticket? Anything on the left, you could. Anything on the right needs somebody who's been here all evening. If you can't say in one line what should come back, it's not a slip yet. So take baby steps, and if a slip comes back wrong, don't write a longer slip. Tear it in half.
 
-And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad in his pocket, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
+And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad right there on the bar, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
 
 In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command or change a file himself, it stops him halfway off the stool, with three words:
 
