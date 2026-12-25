@@ -208,7 +208,7 @@ Type this and press Enter:
 > write a haiku about bowling
 ```
 
-A row appears. Somebody's here! That row is a session, one conversation with one Claude, and it's already working. Press Enter on it and you're inside, and there's your haiku. Mine went:
+A row appears. Somebody's here! That row is a session, one conversation with one Claude, and it's already working. Move down to it, press Enter, and you're inside, and there's your haiku. Mine went:
 
 > *Ten pins wait in white.*\
 > *The ball thinks about it, long.*\
@@ -778,7 +778,7 @@ I've got one of my own here. While we've been talking, I had a frog read the fin
 
 > *Return the shoes. They're not liable for anything.*
 
-I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The brain hasn't moved since Eli, because the reading happened on somebody else's counter. The frog's number goes up, and now you know what it was carrying. In Chapter 2 the bar was only pretty. Now it's how you can tell.
+I'll never know what else was in there, and I feel wonderful. Now look at the bottom of this topic when you get to it. The book's brain hasn't moved since Eli, because the reading happened on somebody else's counter. It's the same on the Dude's bar, and over there the frog's number goes up too, and now you know what it was carrying. In Chapter 2 the bar was only pretty. Now it's how you can tell.
 
 "Give me that," says Walter, and takes the pad. He writes *look into the rug*, and underlines it, twice.
 
@@ -888,7 +888,7 @@ It's late. They've turned the lights off over the far lanes. You've got one ball
 
 Listen to the floor for a second. There's that rumble. You threw a ball down there, and it's coming back, and in your whole life you've never once had to ask for it. There's no sign on the wall that says *please remember to return the balls.* Nobody's relying on anybody's good intentions. There's a machine under the floor, and it does it every time.
 
-That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he uses a tool, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
+That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he changes a file, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
 
 *Next release:*
 
@@ -901,7 +901,7 @@ That puts three of them in Claude Code's settings, and by now you know what each
 
 | When | What runs | So that |
 |---|---|---|
-| before a tool | `dude minion dude` | somebody else throws |
+| before a command or a change | `dude minion dude` | somebody else throws |
 | before the compact | `dude recap` | your words go in the matchbook |
 | after the compact | `dude recap` | he knows to read them |
 
