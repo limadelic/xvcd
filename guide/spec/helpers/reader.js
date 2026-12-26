@@ -42,8 +42,10 @@ globalThis.window = globalThis;
 globalThis.innerWidth = 1000;
 globalThis.addEventListener = listen;
 globalThis.getSelection = () => ({ isCollapsed: true });
+globalThis.getComputedStyle = () => ({ getPropertyValue: () => (PHONE ? '44px' : '56px') });
 const target = { closest: () => null };
-const click = x => fire('click', { target: pages[0], clientX: x });
+const away = { closest: () => null };
+const click = (x, at = pages[0]) => fire('click', { target: at, clientX: x });
 const key = name => fire('keydown', { key: name, target });
 const swipe = dx => {
   const at = x => ({ target, changedTouches: [{ clientX: x, clientY: 0 }] });
