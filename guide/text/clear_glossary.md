@@ -8,10 +8,10 @@ The Claude Code screen that lists your sessions, one in each row, and shows whic
 The line at the bottom of the dude's session. It shows the context, your usage and the models. [[Brain]]
 
 ### Brain
-The part of the bar that shows how full the context of the dude is. [[Brain]]
+The context of the dude: all that Claude has in front of it in this conversation. The first piece of the bar shows how full it is. [[Brain]]
 
 ### CLAUDE.md
-The name of a rules file that Claude Code reads at the start. The one in `~/.claude` is your global. [[Global]]
+The name of a rules file that Claude Code reads at the start. The one in `~/.claude` is your global. A dude has its own too, and it says who the dude is. [[Global]]
 
 ### Compact
 When the context is full, or when you type `/compact`, a summary takes the place of the conversation. Exact words get lost. [[Brain]]
@@ -27,6 +27,9 @@ The check of your global: `dude eli global` prints one line for each fault. It n
 
 ### Extreme vibe coding
 The practices of Extreme Programming, used when Claude Code writes the code. [[Extreme vibe coding]]
+
+### Fork
+A subagent that starts with the whole conversation of the dude. A minion gets only its job. [[Hooks]]
 
 ### Gem
 A Ruby package. The gem `duder` installs the `dude` command. [[The dude]]
@@ -50,7 +53,7 @@ A subagent that does one small job for the dude with its own context, and return
 The mark on what is written and works, but is not in the version that you install today. [[The guide]]
 
 ### Recap
-The command that a hook runs before a compact. It saves what you typed in the local, word for word (next release). [[Recap]]
+It runs before a compact and saves what you typed in the local, word for word. After the compact it runs again and tells the dude to merge your words (next release). [[Recap]]
 
 ### Riley
 The main thing that the dude works on. There is only one, and it is a line in the local. [[Local]]
@@ -77,4 +80,4 @@ The section of the local for the other work, after the riley. [[Local]]
 Extreme Programming, a way to write software with tests, small steps and frequent feedback. [[Extreme vibe coding]]
 
 ### Yolo
-`dude yolo` starts Claude with no permission questions. Use it in a container, or make a commit first. [[Yolo]]
+`dude yolo` starts Claude with no permission questions. Anthropic says to use it only in a container or a virtual machine. Commit and push your work first. [[Yolo]]
