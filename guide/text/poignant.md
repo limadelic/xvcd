@@ -860,13 +860,13 @@ time is up: report what is done and what is left, then stop
 
 And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad right there on the bar, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
 
-In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command or change a file himself, it stops him halfway off the stool, with three words:
+In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command, change a file or search through them himself, it stops him halfway off the stool, with three words:
 
 ```
 send the minion
 ```
 
-He can still read with his own eyes, and write in his own matchbook. But somebody else throws.
+He can still get at his own matchbook. But somebody else throws.
 
 ```
 🧠 ██▓▓▓▓▓▓░   🎳 X X X X X X X X X X   240
@@ -965,9 +965,31 @@ That puts three of them in Claude Code's settings, and by now you know what each
 
 | When | What runs | So that |
 |---|---|---|
-| before a command or a change | `dude minion` | somebody else throws |
+| before he reaches for anything | `dude minion` | somebody else throws |
 | before the compact | `dude recap` | your words go in the matchbook |
 | after the compact | `dude recap` | he knows to read them |
+
+That first one means anything. A command, a change to a file, sure, but mostly he'll tell you he's only going to look something up, it's right there, it'll take a second, and he's got one slipper on the floor already. It says no to that too, in your files or out on the web. He's the brain, and the minion's the legs, and a brain that goes for a walk comes back covered in peanut shells.
+
+And when it's one of your files he's after, it says a little more:
+
+```
+send the minion, and ask for only what you need
+```
+
+So he sighs, and reaches for the pad. Some nights he'll send a frog and then stand at the kitchen door until it's done, and nobody can get a word out of him. The hook's got a line for that:
+
+```
+send the minion in the background
+```
+
+Other nights he sends somebody grand, with cufflinks, to fetch one peanut. It's got a line for that too:
+
+```
+send the minion with model haiku
+```
+
+He can still get at his own matchbook, and he's still got the pad. And the egg timer in the kitchen? Same hook.
 
 The hooks are for every dude you've got, and the frogs they send. So Walter gets stopped too, and he'd like to speak to whoever's in charge of the floor. A plain Claude, in off the street, gets left alone. If the Dude's awake when you turn them on, he's got them in a moment, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
