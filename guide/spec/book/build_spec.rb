@@ -210,6 +210,11 @@ describe Book::Build do
     expect(shell).to be < html.index('<nav class="themes"')
   end
 
+  it 'has no look button in the shell bar' do
+    bar = html[%r{<nav id="status".*?</nav>}m]
+    expect(bar).not_to include('data-run="classic"', 'data-pick')
+  end
+
   it 'inlines the shell js before the theme js' do
     expect(html.index('var shell = 1;')).to be < html.index('var theme = 1;')
   end

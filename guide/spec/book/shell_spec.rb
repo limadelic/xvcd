@@ -53,6 +53,10 @@ describe Book::Shell do
 
   it 'has a key for each command that a phone needs' do
     keys = html.scan(/data-run="(\w+)"/).flatten
-    expect(keys).to eq(%w[home split ls prev next grep classic])
+    expect(keys).to eq(%w[home split ls prev next grep])
+  end
+
+  it 'has no exit key, since the typed exit goes to the light look' do
+    expect(html).not_to include('data-run="classic"', '>exit</button>')
   end
 end
