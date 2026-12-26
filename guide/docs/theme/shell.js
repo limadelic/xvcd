@@ -247,7 +247,8 @@
 
   function answer(text) {
     const [name, ...rest] = text.split(/\s+/);
-    const word = rest.join(' ');
+    const flagless = ['ls', 'cat', 'cd'].includes(name);
+    const word = rest.filter(it => !flagless || !it.startsWith('-')).join(' ');
     const unit = find(word || name);
     if (Object.hasOwn(EGGS, name)) return [EGGS[name](word)];
     if (reel && ['dude', 'claude'].includes(name)) return play(text);
