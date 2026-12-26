@@ -43,6 +43,15 @@ describe Play::Sandbox do
     end
   end
 
+  it 'starts with the gems of the folder it is given' do
+    described_class.open do |first|
+      first.write('dude.rb', 'x', first.gems)
+      described_class.open(first.gems) do |box|
+        expect(box.run("cat #{box.gems}/dude.rb")).to eq ['x', 0]
+      end
+    end
+  end
+
   it 'writes to the home when no base is given' do
     described_class.open do |box|
       box.run('mkdir other')
