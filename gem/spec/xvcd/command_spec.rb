@@ -173,7 +173,7 @@ RSpec.describe 'the container switch of xvcd' do
     expect { run(['--container']).call }
       .to output(/The guide is open at http:\/\/127.0.0.1:9\//).to_stdout
     expect(Xvcd::Server).to have_received(:new)
-      .with(anything, anything, address: '0.0.0.0', port: 1999)
+      .with(anything, anything, address: '0.0.0.0', port: 1999, here: anything)
     expect(opener).not_to have_received(:call)
   end
 
