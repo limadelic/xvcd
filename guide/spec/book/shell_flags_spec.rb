@@ -57,4 +57,12 @@ describe 'the flags of the shell commands' do
   it 'takes a flag of cat as no word' do
     expect(answer('cat -n')).to eq('usage: cat file')
   end
+
+  it 'takes a lone dash of cd as a word' do
+    expect(answer('cd -')).to eq('cd: no such directory: -')
+  end
+
+  it 'keeps a lone dash of cat as a word' do
+    expect(answer('cat -')).to eq('cat: -: No such file or directory')
+  end
 end
