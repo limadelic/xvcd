@@ -2,7 +2,7 @@ module Book
   class Shell
     KEYS = {
       home: '~', split: 'split', ls: 'ls', prev: 'prev', next: 'next',
-      grep: 'grep', classic: 'exit'
+      grep: 'grep'
     }.freeze
 
     def initialize(name, edition, banner, dude: nil, avatar: nil, tapes: nil)
