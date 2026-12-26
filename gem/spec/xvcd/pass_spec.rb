@@ -28,6 +28,24 @@ RSpec.describe Xvcd::Pass do
     expect(pass.keyed?(nil)).to be false
   end
 
+  it 'voids an older unused token after a renewal' do
+    old = pass.token
+    pass.renew
+    expect(pass.swap(old)).to be_nil
+  end
+
+  it 'lets the renewed token work one time' do
+    fresh = pass.renew
+    expect(pass.swap(fresh)).to start_with 'xvcd_guide_4321='
+    expect(pass.swap(fresh)).to be_nil
+  end
+
+  it 'keeps a cookie that was swapped before the renewal' do
+    cookie = pass.swap(pass.token)[/\A[^;]+/]
+    pass.renew
+    expect(pass.holds?(cookie)).to be true
+  end
+
   it 'holds only the cookie that was swapped' do
     cookie = pass.swap(pass.token)[/\A[^;]+/]
     expect(pass.holds?(cookie)).to be true
