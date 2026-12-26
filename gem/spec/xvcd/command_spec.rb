@@ -1,5 +1,6 @@
 require 'socket'
 require 'timeout'
+require 'xvcd/command'
 require 'tmpdir'
 require_relative '../support/guide_client'
 require_relative '../support/made_up_book'
@@ -149,5 +150,49 @@ RSpec.describe 'the xvcd command' do
   it 'refuses to start with no stand-in first in PATH' do
     expect { StandIns.guard!('/usr/bin:/bin') }
       .to raise_error(RuntimeError, /no stand-in/)
+  end
+end
+
+RSpec.describe 'the container switch of xvcd' do
+  include MadeUpPages
+
+  let(:source) { double(call: { line: nil }) }
+  let(:pages) { Xvcd::Pages.new(made_up_pages) }
+  let(:opener) { double(call: nil) }
+  let(:box) do
+    double(url: 'http://127.0.0.1:9/?token=t#key=k', call: nil, stop: nil)
+  end
+
+  before { allow(Xvcd::Server).to receive(:new).and_return(box) }
+
+  def run(argv)
+    Xvcd::Command.new(argv, source: source, opener: opener, pages: pages)
+  end
+
+  it 'listens on all addresses at port 1999 and opens no browser' do
+    expect { run(['--container']).call }
+      .to output(/The guide is open at http:\/\/127.0.0.1:9\//).to_stdout
+    expect(Xvcd::Server).to have_received(:new)
+      .with(anything, anything, address: '0.0.0.0', port: 1999)
+    expect(opener).not_to have_received(:call)
+  end
+
+  it 'listens on its own port and opens the browser once without the switch' do
+    expect { run([]).call }.to output(/The guide is open/).to_stdout
+    expect(Xvcd::Server).to have_received(:new).with(anything, anything)
+    expect(opener).to have_received(:call)
+      .with('http://127.0.0.1:9/?token=t#key=k').once
+  end
+
+  it 'says the port is in use in one line and exits 1' do
+    allow(Xvcd::Server).to receive(:new).and_raise(Errno::EADDRINUSE)
+    expect { expect(run(['--container']).call).to eq 1 }
+      .to output("#{Xvcd::Command::BUSY}\n").to_stderr
+  end
+
+  it 'refuses the switch with a word after it with the usage and exit 1' do
+    expect { expect(run(['--container', 'x']).call).to eq 1 }
+      .to output("usage: xvcd [--version]\n").to_stderr
+    expect(Xvcd::Server).not_to have_received(:new)
   end
 end
