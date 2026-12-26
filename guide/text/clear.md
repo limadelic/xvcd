@@ -368,28 +368,28 @@ usage is off
 
 ## Models
 
-The last piece of the bar shows who's been doing the work:
+Claude comes in several models. A small one is quick and uses less of your limit, and a large one is better at hard work. The last piece of the bar shows which models did the work in this session. Look at it when the sun or the moon is red, to see if a large model does work that a small one can do.
 
 ```
 🐸⁸🎭²
 ```
 
-There are four of them:
+Each model has its own sign:
 
-- 🐸 Haiku, the small quick one.
+- 🐸 Haiku
 - 🎸 Sonnet
 - 🎭 Opus
 - 🦄 Fable
 
-The little number is the share of the answers in this session, out of ten. Here Haiku gave eight and Opus gave two. The one running at this moment has a color behind it. On an enterprise plan you only see the one that's running.
+The small number is the share of the answers in this session, out of ten. Here Haiku gave eight and Opus gave two. The model that is running now has a color behind it. On an enterprise plan you see only the model that is running, with no number.
 
-You can switch with `/model`, that's one way. But he can also send a helper, a second Claude with its own model, to do an errand and report back. The helpers count in these numbers. You just ask him:
+There are two ways to change who does the work. To change the model of the session, type `/model` in it. To keep the model and give only the small work to another one, ask for a subagent. A subagent is a second Claude with its own model and its own context: it does one job and reports back. Its answers count in the numbers too. Type this in the session:
 
 ```says
 use a Haiku subagent for the small work
 ```
 
-You can turn this one off too:
+To take the models out of the bar, type this in the shell:
 
 ```
 dude bar models off
@@ -399,7 +399,7 @@ dude bar models off
 models is off
 ```
 
-And if you're done with the whole line:
+`dude bar models on` puts them back. To turn the whole bar off:
 
 ```
 dude bar off
@@ -409,7 +409,7 @@ dude bar off
 bar is off
 ```
 
-The rest of your settings stay as they were. But turn it on again for now, and the models too, because we'll be looking at it in Chapter 4.
+Your other Claude settings stay as they were. Turn it on again with `dude bar on` and `dude bar models on`: Chapter 4 uses both.
 
 # Chapter 3: Rules
 
