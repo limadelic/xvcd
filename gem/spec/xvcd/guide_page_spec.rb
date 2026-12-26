@@ -2,12 +2,19 @@ require 'json'
 require 'open3'
 
 RSpec.describe 'the page script of the guide' do
-  def play(*steps)
+  def play(*steps, live: true)
     page = File.read(File.expand_path('../../lib/xvcd/page/guide.js', __dir__))
     inside = page.sub(/\}\);\s*\z/) { "{\n#{steps.join("\n")}\n}\n});" }
     dom = File.read(File.expand_path('../support/guide_dom.js', __dir__))
-    stdin = [dom, inside].join("\n")
+    stdin = [dom, (live ? '' : no_live), inside].join("\n")
     JSON.parse(Open3.capture2('node', '-', stdin_data: stdin).first)
+  end
+
+  def no_live
+    <<~JS
+      const realQuery = document.querySelector.bind(document);
+      document.querySelector = sel => (sel.includes('dude-live') ? null : realQuery(sel));
+    JS
   end
 
   def live_box
@@ -133,5 +140,80 @@ RSpec.describe 'the page script of the guide' do
     expect(play(*steps, report('return posted;'))).to eq(
       [{ 'rows' => 24, 'cols' => 80 }, { 'rows' => 24, 'cols' => 100 }]
     )
+  end
+
+  it 'puts a line by click and runs nothing' do
+    setup = <<~JS
+      const before = document.getElementById('log').children.length;
+      const put = { dataset: { put: 'dude ls' }, closest: () => null };
+      const target = { closest: sel => (sel === '[data-put]' ? put : null) };
+      document.getElementById('shell').fire('click',
+        { target, stopPropagation() {} });
+    JS
+    body = <<~JS
+      return { same: document.getElementById('log').children.length === before,
+        value: document.getElementById('command').value };
+    JS
+    expect(play(setup, report(body), live: false))
+      .to eq('same' => true, 'value' => 'dude ls')
+  end
+
+  it 'sends a live line on Enter to the guest, not to the page' do
+    steps = [
+      "document.getElementById('command').value = 'dude ls';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = <<~JS
+      return { value: document.getElementById('command').value,
+        echo: #{count('dude ls')}, answered: #{count('command not found')} };
+    JS
+    expect(play(*steps, report(body))).to eq(
+      'value' => '', 'echo' => 1, 'answered' => 0
+    )
+  end
+
+  it 'runs a line that is not live the page way on Enter' do
+    steps = [
+      "document.getElementById('command').value = 'nope';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = "return { answered: #{count('command not found: nope')} };"
+    expect(play(*steps, report(body))).to eq('answered' => 1)
+  end
+
+  def frame
+    File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
+  end
+
+  it 'has no picture of the author in the gem' do
+    files = Dir.glob(File.expand_path('../../lib/**/*', __dir__))
+    found = files.select do |f|
+      File.file?(f) && File.binread(f).include?('author_matrix')
+    end
+    expect(found).to eq([])
+  end
+
+  it 'keeps the place of the author photo, with no picture in it' do
+    author = frame[%r{<div class="author">.*?</div>}m].to_s
+    expect(author).to include('<span class="avatar" aria-hidden="true"></span>')
+    expect(author).not_to include('<img')
+  end
+
+  it 'has no exit in the foot bar' do
+    expect(frame[%r{<nav id="status".*?</nav>}m].to_s).not_to include('>exit<')
+  end
+
+  it 'takes the typed exit to the light look' do
+    setup = <<~JS
+      const clicked = [];
+      const realQuery = document.querySelector.bind(document);
+      document.querySelector = sel => (sel === '[data-pick="classic"]' ? { click: () => clicked.push(sel) } : realQuery(sel));
+    JS
+    steps = [
+      setup, "document.getElementById('command').value = 'exit';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = report('return { clicked: clicked.length };')
+    expect(play(*steps, body, live: false)).to eq('clicked' => 1)
   end
 end

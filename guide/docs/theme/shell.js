@@ -195,7 +195,7 @@
     screen: 'This command opens a full screen, so it has no recorded output here. Type it in your own terminal.',
     none: 'This command has no recorded output here. Type it in your own terminal.',
   };
-  const SAID = new Set([...document.querySelectorAll('#book .front')]
+  const SAID = new Set(!reel ? [] : [...document.querySelectorAll('#book .front')]
     .map(front => (front.textContent + (front.nextSibling?.textContent ?? '')).split('\n')[0].replace(/^(dude:~\$|you\$|>)/, '').trim())
     .filter(Boolean));
   const say = text => node('p', { className: 'say' }, text);
@@ -360,7 +360,7 @@
     ghost.hidden = hidden;
     if (hidden) return;
     if (!ghost.firstChild) {
-      const copy = node('img', { src: picture.src, alt: '' });
+      const copy = node('img', { crossOrigin: picture.crossOrigin, src: picture.src, alt: '' });
       ghost.append(copy);
       rain(ghost, copy);
     }
@@ -395,6 +395,7 @@
       if (id && address && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
     log.append(entry);
+    guest?.ran(command);
     while (log.children.length > 30) log.firstChild.remove();
     draw();
     entry.querySelectorAll('article pre').forEach(narrow);
@@ -481,16 +482,18 @@
   }
 
   function start() {
-    if (!on()) return;
+    if (!on() || guest?.resume()) return;
     log.replaceChildren();
     here = null;
     const first = runFor(location.hash.slice(1));
+    guest?.begin(first);
     if (first === 'home' && !calm.matches && !woken) wake(() => run(first, false));
     else run(first, false);
     woken = true;
   }
 
   function complete() {
+    if (guest?.live(input.value)) return;
     const words = input.value.split(' ');
     const word = words.pop().toLowerCase();
     const pool = words.length ? units.map(path) : names.concat(units.map(path));
@@ -510,6 +513,7 @@
     if (text.trim()) past.push(text);
     back = past.length;
     input.value = '';
+    if (guest?.live(text)) return guest.send(text.trim());
     run(text);
   });
 
@@ -530,6 +534,7 @@
 
   document.getElementById('shell').addEventListener('click', e => {
     e.stopPropagation();
+    if (guest?.click(e)) return;
     const target = e.target.closest('[data-run]');
     if (target) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -545,12 +550,14 @@
   });
 
   document.addEventListener('keydown', e => {
-    if (!on() || e.target === input || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!on() || e.target === input || guest?.busy(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.length === 1 && e.key !== ' ') input.focus({ preventScroll: true });
   });
+  document.addEventListener('keydown', e => guest?.key(e));
   input.addEventListener('input', look);
   addEventListener('popstate', () => on() && run(runFor(location.hash.slice(1)), false));
   document.addEventListener('themed', start);
+  const guest = typeof liveGuest === 'function' ? liveGuest({ on, node, line, ps, log, screen, form, input, follow, look, clear, run, runFor, rewind: () => (back = past.length) }) : null;
   plant();
   let saved = null;
   try {

@@ -350,13 +350,13 @@ body:has(#book.bound) {
   aspect-ratio: auto;
 }
 
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference), (min-width: 701px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
   #book.bound.turning {
     transition: --shift 0.7s ease-in-out;
   }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 1025px), (min-width: 701px) and (orientation: landscape) {
   #book.bound {
     --shift: 0;
   }
@@ -532,7 +532,7 @@ body:has(#book.bound) {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   :root {
     --rail: 44px;
     --mark: min(2.25rem, calc(min(100dvh - 4.5rem, (100vw - 2rem) / 0.72) * 0.0646));
@@ -584,6 +584,17 @@ body:has(#book.bound) {
   }
 }
 
+@media (min-width: 701px) and (max-width: 1024px) and (orientation: portrait) {
+  #book.bound .page.left > .text,
+  #book.bound .page.right > .text {
+    font-size: 22px;
+  }
+
+  #book.bound .text pre {
+    font-size: 15px;
+  }
+}
+
 .endpaper {
   display: none;
 }
@@ -625,8 +636,9 @@ body:has(#book.bound) {
 }
 
 .themes button:focus-visible {
-  outline: 1px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--table);
 }
 
 @media print {
@@ -858,7 +870,7 @@ body:has(#book.bound) {
   mix-blend-mode: normal;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   :root:not([data-theme="matrix"]) #book.bound .cover {
     --ph: min(calc(100dvh - 2rem - var(--top) - var(--foot)), calc((100vw - 2rem) / 0.72));
     --pw: calc(var(--ph) * 0.72);
@@ -874,7 +886,7 @@ body:has(#book.bound) {
   --pw: calc(var(--ph) * 5 / 7);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   #book.bound .back {
     --ph: min(calc(100dvh - 2rem - var(--top) - var(--foot)), calc((100vw - 2rem) * 7 / 5));
     --pw: calc(var(--ph) * 5 / 7);
@@ -1114,7 +1126,7 @@ body:has(#book.bound) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait) {
   #drawer_panel {
     padding-bottom: var(--foot);
   }
@@ -1128,7 +1140,7 @@ body:has(#book.bound) {
   }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 1025px), (min-width: 701px) and (orientation: landscape) {
   body:has(#drawer.open) {
     --side: min(20rem, 30vw);
   }
@@ -1160,7 +1172,7 @@ body:has(#book.bound) {
   }
 }
 
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference), (min-width: 701px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
   body {
     transition: --side 0.7s ease-in-out;
   }
@@ -1689,7 +1701,7 @@ body:has(#book.bound) {
   }
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1180px) {
   #shell .entry:not(:has(.motd)) {
     max-width: 82ch;
   }
@@ -1717,7 +1729,7 @@ body:has(#book.bound) {
   }
 }
 
-@media screen and (min-width: 701px) and (max-width: 1199px) {
+@media screen and (min-width: 1025px) and (max-width: 1199px), screen and (min-width: 701px) and (orientation: landscape) and (max-width: 1199px) {
   #screen {
     padding-right: 5rem;
   }
@@ -1810,6 +1822,9 @@ body:has(#book.bound) {
     padding: 0.3rem 0;
   }
 
+}
+
+@media screen and (max-width: 700px), screen and (max-width: 1024px) and (orientation: portrait) {
   #shell .entry {
     margin-bottom: 1.2em;
   }
@@ -1829,45 +1844,75 @@ body:has(#book.bound) {
   }
 }
 
-#shell .tape { margin: 0 0 1em; color: var(--text); white-space: pre; overflow-x: auto; }
-#shell .say { color: var(--lit); font-style: italic; }
-.live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; padding: 0.5rem 0.75rem; overflow: hidden; background: #030604; }
-@media (max-width: 700px) { .live_shell { margin-inline: 0; } }
-.front.dude { color: var(--link); font-weight: 700; }
+@media (min-width: 701px) and (max-width: 1024px) and (orientation: portrait) {
+  :root[data-theme="matrix"] {
+    --rail: 56px;
+    --edge: 20px;
+    --mark: calc(min(100dvh - 3rem, (100vw - 2 * var(--rail) - 3rem) / 1.44) * 0.0646);
+  }
 
-.front.you { color: var(--ink); font-weight: 700; }
+  :root[data-theme="matrix"] #shell {
+    font-size: 15px;
+  }
+
+  #screen {
+    padding-right: 5rem;
+  }
+
+  #shell article {
+    max-width: 64ch;
+  }
+
+  #shell article.topic {
+    font-size: 18px;
+  }
+
+  #shell article pre:not(.says) {
+    font-size: 15px;
+  }
+
+  #shell .motd {
+    font-size: 15px;
+  }
+}
+
+#shell .tape { margin: 0 0 1em; color: var(--text); white-space: pre; overflow-x: auto; }
+#shell .tape .gone { text-decoration: line-through; }
+#shell .say { color: var(--lit); font-style: italic; }
+:root[data-theme="matrix"] .contents li.part.dim { display: none; }
+.front.dude { color: var(--link); font-weight: 700; }
 
 .front.session { color: #2f5d3a; font-weight: 700; }
 
 @media screen {
+  :root[data-theme="matrix"] {
+    --session: #3ba55d;
+  }
+
   :root[data-theme="matrix"] .front.dude { color: #00ff41; }
 
-  :root[data-theme="matrix"] .front.you { color: #e6ffe9; }
+  :root[data-theme="matrix"] .front.session { color: var(--session); }
 
-  :root[data-theme="matrix"] .front.session { color: #3ba55d; }
+  :root[data-theme="matrix"] pre.says code::before {
+    content: "> ";
+    color: var(--session);
+    font-weight: 700;
+  }
 }
 
-pre .front { user-select: none; }
+pre .front { user-select: none; display: none; }
 
-#shell .echo > span:first-child,
-#prompt label {
+:root[data-theme="matrix"] pre .front { display: inline; }
+
+:root[data-theme="matrix"] #shell .echo > span:first-child,
+:root[data-theme="matrix"] #prompt label {
   color: #00ff41;
   font-weight: 700;
 }
 
-#shell .put {
-  color: #e6ffe9;
-  text-decoration: underline dotted #3ba55d;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
+pre.look { display: none; }
 
-#shell .put:is(:hover, :focus-visible) {
-  color: #00ff41;
-  text-decoration-color: #00ff41;
-}
-
-#shell .put:focus-visible { outline: 1px solid #00ff41; }
+:root[data-theme="matrix"] pre.look { display: block; }
 :is(.text, article) table { width: 100%; margin: 0 0 0.9em; border-collapse: collapse; line-height: 1.3; hyphens: none; }
 :is(.text, article) :is(th, td) { padding: 0.28em 0.8em 0.28em 0; border-bottom: 1px dotted currentColor; text-align: left; vertical-align: top; }
 :is(.text, article) td:first-child { white-space: nowrap; }
@@ -1880,6 +1925,38 @@ pre .front { user-select: none; }
 :is(#book.bound, #book, #shell) :is(.text, article) pre.score:not(:last-child) { margin-bottom: 1.6em; }
 #drawer .sign { font-size: 20px; line-height: 1; filter: grayscale(1); }
 .chapter.opening { margin: 0 0 1em; font-size: 1.9em; line-height: 1.2; }
+@media (min-width: 701px) {
+  #shell { padding-left: var(--rail); }
+}
+@media screen and (max-width: 700px) {
+  #status { margin-left: var(--rail); }
+}
+:is(.text, article) figure { margin: 0 auto 0.9em; text-align: center; }
+:is(.text, article) figure img { display: block; width: 100%; max-width: 48rem; height: auto; margin: 0 auto; }
+:is(.text, article) figcaption { margin-top: 0.35em; font-size: 0.85em; font-style: italic; line-height: 1.4; color: var(--muted); }
+:root[data-theme="matrix"] #shell figcaption { color: var(--text); }
+.live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; padding: 0.5rem 0.75rem; overflow: hidden; background: #030604; }
+@media (max-width: 700px) { .live_shell { margin-inline: 0; } }
+.front.you { color: var(--ink); font-weight: 700; }
+@media screen {
+  :root[data-theme="matrix"] .front.you { color: #e6ffe9; }
+}
+#shell .echo > span:first-child,
+#prompt label {
+  color: #00ff41;
+  font-weight: 700;
+}
+#shell .put {
+  color: #e6ffe9;
+  text-decoration: underline dotted #3ba55d;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+#shell .put:is(:hover, :focus-visible) {
+  color: #00ff41;
+  text-decoration-color: #00ff41;
+}
+#shell .put:focus-visible { outline: 1px solid #00ff41; }
 #tale { position: fixed; z-index: 11; left: 0; bottom: calc(var(--edge) - 8px); width: var(--rail); min-height: 56px; box-sizing: border-box; padding: 0 0 10px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
 #tale img { display: block; width: 38px; height: 38px; margin: 0 auto; }
 #tale:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
@@ -1894,18 +1971,10 @@ pre .front { user-select: none; }
 #tale::after { content: attr(data-tip); position: absolute; left: calc(100% + 4px); top: 19px; transform: translateY(-50%); padding: 3px 9px; border-radius: 4px; background: #2a211c; color: #f5ecd5; font: 14px/20px var(--serif); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; }
 #tale:focus-visible::after { opacity: 1; visibility: visible; }
 @media (hover: hover) { #tale:hover::after { opacity: 1; visibility: visible; } }
-@media (min-width: 701px) {
-  #shell { padding-left: var(--rail); }
-}
-@media screen and (max-width: 700px) {
+@media (max-width: 700px) {
   :root[data-theme="matrix"] #tale { bottom: env(safe-area-inset-bottom); }
-  #status { margin-left: var(--rail); }
 }
 @media print { #tale { display: none; } }
-:is(.text, article) figure { margin: 0 auto 0.9em; text-align: center; }
-:is(.text, article) figure img { display: block; width: 100%; max-width: 48rem; height: auto; margin: 0 auto; }
-:is(.text, article) figcaption { margin-top: 0.35em; font-size: 0.85em; font-style: italic; line-height: 1.4; color: var(--muted); }
-:root[data-theme="matrix"] #shell figcaption { color: var(--text); }
 .byline span.coin {
   position: relative;
   isolation: isolate;
@@ -1932,4 +2001,8 @@ pre .front { user-select: none; }
 :root:not([data-theme="matrix"]) .byline span.coin::before {
   filter: none;
   mix-blend-mode: normal;
+}
+#shell .avatar[aria-hidden="true"] {
+  border-color: transparent;
+  background: none;
 }

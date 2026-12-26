@@ -63,7 +63,7 @@ try {
 (() => {
   const book = document.getElementById('book');
   const pages = [...book.querySelectorAll(':scope > .page')];
-  const phone = matchMedia('(max-width: 700px)');
+  const phone = matchMedia('(max-width: 700px), (max-width: 1024px) and (orientation: portrait)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let starts = [];
   let current = 0;
@@ -73,8 +73,13 @@ try {
   let down = null;
   let touch = null;
 
-  const rootStyle = () => getComputedStyle(document.documentElement);
-  const rail = () => parseFloat(rootStyle().getPropertyValue('--rail'));
+  const controls = 'a, button, input, select, textarea, label, #drawer, .themes, #status';
+  const inside = (box, x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+  const onPaper = (x, y) => pages.some(p => p.classList.contains('open') && inside(p.getBoundingClientRect(), x, y));
+  const spine = () => {
+    const boxes = pages.filter(p => p.classList.contains('open')).map(p => p.getBoundingClientRect());
+    return (Math.min(...boxes.map(b => b.left)) + Math.max(...boxes.map(b => b.right))) / 2;
+  };
   const isLeft = i => pages[i].classList.contains('left');
   const isRight = i => pages[i].classList.contains('right');
 
@@ -162,7 +167,8 @@ try {
     text.style.fontSize = '';
     text.querySelectorAll('pre').forEach(narrow);
     if (!phone.matches) return;
-    for (let size = 16.5; size >= 13 && over(text); size -= 0.5) text.style.fontSize = `${size}px`;
+    const css = parseFloat(getComputedStyle(text).fontSize);
+    for (let size = css - 0.5; size >= css * 13 / 17 && over(text); size -= 0.5) text.style.fontSize = `${size}px`;
   }
 
   const ends = (a, b) => a === 0 && b === starts.at(-1);
@@ -252,13 +258,13 @@ try {
       }
       return;
     }
-    if (!inBook || e.clientX < rail()) return;
-    turn(e.clientX < innerWidth / 2 ? -1 : 1);
+    if (!inBook || e.target.closest(controls) || !onPaper(e.clientX, e.clientY)) return;
+    turn(e.clientX < spine() ? -1 : 1);
   });
 
   book.addEventListener('touchstart', e => {
     const t = e.changedTouches[0];
-    touch = { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') };
+    touch = onPaper(t.clientX, t.clientY) && !e.target.closest(controls) ? { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') } : null;
   }, { passive: true });
 
   book.addEventListener('touchend', e => {
@@ -274,7 +280,7 @@ try {
   }, { passive: false });
 
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || matrix() || (e.key === ' ' && e.target.closest('.themes'))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || matrix() || e.target.closest('.themes')) return;
     if (e.key in step) turn(step[e.key]);
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(starts.length - 1);
@@ -318,8 +324,7 @@ const finder = (() => {
   const none = query => `No page has “${query.trim()}”.`;
 
   function find(query) {
-    const index = document.getElementById('search_index');
-    const list = hits(index ? JSON.parse(index.textContent) : [], query);
+    const list = hits(JSON.parse(document.getElementById('search_index').textContent), query);
     const count = list.length === 1 ? '1 result' : `${list.length} results`;
     document.getElementById('found').textContent = tidy(query) ? (list.length ? count : none(query)) : '';
     return list;
@@ -467,7 +472,6 @@ const rain = (() => {
       small.width = cols * 4;
       small.height = rows * 4;
       const ink = small.getContext('2d', { willReadFrequently: true });
-      weight = new Float32Array(cols * rows);
       let data;
       try {
         ink.drawImage(picture, (at.left - box.left) / W * 4, (at.top - box.top) / H * 4, at.width / W * 4, at.height / H * 4);
@@ -475,6 +479,7 @@ const rain = (() => {
       } catch {
         return;
       }
+      weight = new Float32Array(cols * rows);
       for (let y = 0; y < small.height; y++) {
         for (let x = 0; x < small.width; x++) {
           const i = (y * small.width + x) * 4;
@@ -590,6 +595,25 @@ const rain = (() => {
     else picture.addEventListener('load', begin, { once: true });
   };
 })();
+const tapeWords = text => text.trim().split(/\s+/).join(' ');
+
+function tapeRun(tapes) {
+  return Object.keys(tapes).sort((a, b) => a - b).flatMap(mark => tapes[mark].map(take => ({ ...take, mark })));
+}
+
+function tapeStart(run) {
+  return Math.max(0, run.findIndex(take => take.mark === '6'));
+}
+
+function tapeStep(run, place, typed) {
+  const want = tapeWords(typed);
+  const ls = want === 'dude ls';
+  const hits = run.flatMap((take, i) => (tapeWords(take.command) === want ? [i] : []));
+  const i = hits.find(n => (ls ? n >= place : n > place)) ?? hits.findLast(n => n <= place);
+  if (i === undefined) return null;
+  return { take: run[i], place: ls ? place : i };
+}
+
 const TAPE_PAGE = [3, 6, 4];
 const TAPE_TEXT = [169, 216, 181];
 const TAPE_NAMED = [
@@ -601,26 +625,85 @@ const TAPE_NAMED = [
 
 const tapeHex = hex => [hex >> 16, (hex >> 8) & 255, hex & 255];
 
-const LIVE_END = /\x1b\]777;exit=(\d+)\x07$/;
-const LIVE_HOLD = /^\x1b\]777;exit=\d*\x07?$/;
-
-const isLive = text => /^(dude|claude)(\s|$)/.test(text.trim());
-
-const isStop = e => e.key === 'c' && e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-
-function liveCut(raw) {
-  const at = raw.lastIndexOf('\x1b');
-  const tail = raw.slice(at);
-  const held = at >= 0 && ('\x1b]777;exit='.startsWith(tail) || LIVE_HOLD.test(tail));
-  return held ? { text: raw.slice(0, at), rest: tail } : { text: raw, rest: '' };
+function tapeCube(n) {
+  const steps = [Math.floor(n / 36), Math.floor(n / 6) % 6, n % 6];
+  return steps.map(step => (step ? step * 40 + 55 : 0));
 }
 
-function liveEnd(raw) {
-  const end = raw.match(LIVE_END);
-  return end ? { text: raw.slice(0, end.index), exit: Number(end[1]) } : { text: raw, exit: null };
+function tapeIndexed(n) {
+  if (!(n <= 255)) return null;
+  if (n < 16) return tapeHex(TAPE_NAMED[n]);
+  return n < 232 ? tapeCube(n - 16) : Array(3).fill(n * 10 - 2312);
 }
 
-const putFill = (put, collapsed) => (collapsed && put ? put.trim() : '');
+function tapeTrue(rgb) {
+  return rgb.length === 3 && rgb.every(part => part <= 255) ? rgb : null;
+}
+
+function tapeLong(codes) {
+  const [kind, ...rest] = codes.splice(0, codes[0] === 5 ? 2 : 4);
+  if (kind === 5) return tapeIndexed(rest[0]);
+  return kind === 2 ? tapeTrue(rest) : null;
+}
+
+function tapeShort(code) {
+  const base = [30, 40, 90, 100].find(at => code >= at && code < at + 8);
+  if (!base) return {};
+  const color = tapeHex(TAPE_NAMED[code - base + (base < 90 ? 0 : 8)]);
+  return base % 60 === 30 ? { fg: color } : { bg: color };
+}
+
+const TAPE_CODES = {
+  9: () => ({ gone: true }),
+  29: () => ({ gone: false }),
+  38: codes => ({ fg: tapeLong(codes) }),
+  39: () => ({ fg: null }),
+  48: codes => ({ bg: tapeLong(codes) }),
+  49: () => ({ bg: null })
+};
+
+function tapeCode(mode, codes) {
+  const code = codes.shift();
+  if (code === 0) return {};
+  return { ...mode, ...(TAPE_CODES[code]?.(codes) ?? tapeShort(code)) };
+}
+
+function tapeSgr(mode, params) {
+  const codes = params.split(';').map(Number);
+  let next = mode;
+  while (codes.length) next = tapeCode(next, codes);
+  return next;
+}
+
+function tapeLinear(part) {
+  const v = part / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+}
+
+function tapeLight(rgb) {
+  const [r, g, b] = rgb.map(tapeLinear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function tapeContrast(one, two) {
+  const [low, high] = [one, two].map(tapeLight).sort((a, b) => a - b);
+  return (high + 0.05) / (low + 0.05);
+}
+
+function tapeRead(text, back) {
+  if (tapeContrast(text, back) >= 4.5) return text;
+  const [black, white] = [[0, 0, 0], [255, 255, 255]];
+  const dark = tapeContrast(black, back) > tapeContrast(white, back);
+  return dark ? black : white;
+}
+
+const tapeRgb = rgb => `rgb(${rgb.join(', ')})`;
+
+function tapeStyle({ fg, bg }) {
+  if (!fg && !bg) return {};
+  const color = tapeRgb(tapeRead(fg ?? TAPE_TEXT, bg ?? TAPE_PAGE));
+  return bg ? { color, backgroundColor: tapeRgb(bg) } : { color };
+}
 const TERM_NAMES = [
   'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
   'brightBlack', 'brightRed', 'brightGreen', 'brightYellow',
@@ -771,6 +854,27 @@ function termWire(post, { term, size }, lost) {
   return { keys, fit, close };
 }
 
+const LIVE_END = /\x1b\]777;exit=(\d+)\x07$/;
+const LIVE_HOLD = /^\x1b\]777;exit=\d*\x07?$/;
+
+const isLive = text => /^(dude|claude)(\s|$)/.test(text.trim());
+
+const isStop = e => e.key === 'c' && e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
+function liveCut(raw) {
+  const at = raw.lastIndexOf('\x1b');
+  const tail = raw.slice(at);
+  const held = at >= 0 && ('\x1b]777;exit='.startsWith(tail) || LIVE_HOLD.test(tail));
+  return held ? { text: raw.slice(0, at), rest: tail } : { text: raw, rest: '' };
+}
+
+function liveEnd(raw) {
+  const end = raw.match(LIVE_END);
+  return end ? { text: raw.slice(0, end.index), exit: Number(end[1]) } : { text: raw, exit: null };
+}
+
+const putFill = (put, collapsed) => (collapsed && put ? put.trim() : '');
+
 const shellSpot = put => put.closest('pre, p, li, dd, table, blockquote') ?? put;
 
 const shellPast = (term, box, cut) => {
@@ -803,6 +907,7 @@ const BUSY_LINE = {
   program: 'A program has the shell now. Leave it first, then click again.'
 };
 const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
+const LOST = 'I lost the line to your machine. Start me again with xvcd.';
 
 function liveShell(send, log, lost) {
   let now = null;
@@ -930,9 +1035,92 @@ function liveShell(send, log, lost) {
   };
   return { at };
 }
+
+function liveGuest(page) {
+  const live = document.querySelector('meta[name="dude-live"]') !== null;
+  const said = document.querySelector('meta[name="dude-line"]')?.content ?? '';
+  const { log, input, form, screen } = page;
+  const post = (path, body) => fetch(path, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Guide-Key': guideKey } });
+  const tty = liveShell(post, log, LOST);
+  const inTty = e => e.target.closest('.live_shell') !== null;
+  const picked = () => !getSelection().isCollapsed || input.selectionStart !== input.selectionEnd;
+  const echoed = command => {
+    const entry = page.node('div', { className: 'entry' }, page.node('p', { className: 'echo' }, page.node('span', {}, page.ps()), ' ' + command));
+    log.append(entry);
+    return entry;
+  };
+  const typed = command => {
+    input.value = command;
+    page.look();
+    input.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'nearest' });
+    input.setSelectionRange(command.length, command.length);
+  };
+  const drop = () => {
+    const entry = echoed(input.value + '^C');
+    page.rewind();
+    page.clear();
+    page.follow(entry);
+  };
+  const stop = e => {
+    if (!live || inTty(e) || !page.on() || !isStop(e) || picked()) return;
+    e.preventDefault();
+    drop();
+  };
+  const putKey = put => {
+    if (live) return tty.at(shellSpot(put), putFill(put.dataset.put, true));
+    typed(putFill(put.dataset.put, true));
+  };
+  let lineSaid = false;
+  const tell = () => {
+    if (lineSaid || !said) return;
+    lineSaid = true;
+    log.append(page.line(said));
+  };
+  let shown = null;
+  let place = 0;
+  screen.addEventListener('scroll', () => {
+    if (page.on()) place = screen.scrollTop;
+  });
+  return {
+    live: text => live && isLive(text),
+    send: text => tty.at(echoed(text), text, true),
+    busy: inTty,
+    click: e => {
+      if (inTty(e)) return true;
+      const put = e.target.closest('[data-put]');
+      const fill = put && putFill(put.dataset.put, getSelection().isCollapsed);
+      if (!fill) return false;
+      if (live) tty.at(shellSpot(put), fill);
+      else typed(fill);
+      return true;
+    },
+    key: e => {
+      const put = e.target.closest('#shell [data-put]');
+      if (put && ['Enter', ' '].includes(e.key)) {
+        e.preventDefault();
+        return putKey(put);
+      }
+      stop(e);
+    },
+    ran: command => {
+      shown = location.hash;
+      if (command === 'home') tell();
+    },
+    begin: first => {
+      if (first !== 'home') tell();
+    },
+    resume: () => {
+      if (!log.querySelector('.live_shell')) return false;
+      const first = page.runFor(location.hash.slice(1));
+      if (location.hash !== shown && first !== 'home') page.run(first, false);
+      else screen.scrollTop = place;
+      return true;
+    }
+  };
+}
 try {
 (() => {
-  const safe = (read, or) => { try { return read(); } catch (e) { return or; } };
   const root = document.documentElement;
   const screen = document.getElementById('screen');
   const log = document.getElementById('log');
@@ -947,27 +1135,26 @@ try {
   const slug = id => id.replace(/_\d+$/, '');
 
   const texts = new Map();
-  safe(() => [...document.querySelectorAll('#book > .page[id] > .text')], []).forEach(text => {
+  document.querySelectorAll('#book > .page[id] > .text').forEach(text => {
     const id = slug(text.parentElement.id);
     texts.set(id, [...(texts.get(id) ?? []), text]);
   });
 
   let dir = '';
-  const rows = safe(() => [...document.querySelectorAll('#book .contents li')], []);
-  const unit = li => {
+  const hidden = li => li.classList.contains('part') && li.classList.contains('dim');
+  const units = [...document.querySelectorAll('#book .contents li')].filter(li => !hidden(li)).map(li => {
     const id = li.dataset.id ?? li.querySelector('a').hash.slice(1);
     const kind = li.classList.contains('part') ? 'part' : 'pattern';
     if (kind === 'part') dir = id;
     return { id, kind, dir: kind === 'part' ? '' : dir, texts: texts.get(id) ?? [] };
-  };
-  const units = rows.filter(li => li.dataset.id || li.querySelector('a')).flatMap(li => safe(() => [unit(li)], [])).concat(['glossary', 'index'].map(id => ({ id, kind: id, dir: '', texts: texts.get(id) ?? [] })));
+  }).concat(['glossary', 'index'].map(id => ({ id, kind: id, dir: '', texts: texts.get(id) })));
 
   const parts = units.filter(u => u.kind === 'part');
   const inside = folder => units.filter(u => u.dir === folder && u.kind === 'pattern');
   const files = units.filter(u => u.kind !== 'part' && u.texts.length);
   const path = u => (u.dir ? u.dir + '/' : '') + u.id + (u.kind === 'part' ? '/' : '.md');
   const names = ['help', 'ls', 'cat', 'cd', 'next', 'prev', 'grep', 'man', 'home', 'split', 'clear', 'exit'];
-  const terms = new Map(safe(() => [...document.querySelectorAll('#book dt[id]')], []).map(dt => [dt.id, dt]));
+  const terms = new Map([...document.querySelectorAll('#book dt[id]')].map(dt => [dt.id, dt]));
 
   let cwd = '';
   let here = null;
@@ -1000,6 +1187,12 @@ try {
     return slug(id) === 'contents' ? 'ls' : 'home';
   }
 
+  function spoken(el) {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('.front').forEach(x => x.remove());
+    return copy.textContent;
+  }
+
   function clean(el) {
     const copy = el.cloneNode(true);
     copy.removeAttribute('id');
@@ -1023,9 +1216,9 @@ try {
       return kids;
     });
     if (body[0]?.tagName !== 'H1') body.unshift(node('h1', {}, unit.id[0].toUpperCase() + unit.id.slice(1).replace(/_/g, ' ')));
-    const out = node('article', {}, ...body);
+    const out = node('article', { className: 'topic' }, ...body);
     const i = files.indexOf(unit);
-    const next = files[i + 1];
+    const next = reach(i + 1);
     if (next) out.append(node('p', { className: 'more' }, '-- EOF -- ', link('next', `next: ${path(next)}`)));
     return out;
   }
@@ -1087,7 +1280,7 @@ try {
     const low = word.toLowerCase();
     const hits = files.filter(u => u.kind !== 'index').flatMap(u => u.texts
       .flatMap(t => [...t.querySelectorAll('p, li, dt, pre')])
-      .flatMap(el => el.textContent.split('\n'))
+      .flatMap(el => spoken(el).split('\n'))
       .filter(text => text.toLowerCase().includes(low))
       .map(text => [u, text.trim()]));
     if (!hits.length) return line(`grep: ${word}: no match`);
@@ -1103,35 +1296,85 @@ try {
     return node('article', {}, node('h1', {}, dt.textContent), ...[...dt.nextElementSibling.children].map(clean));
   }
 
+  const reach = i => (reel && ['glossary', 'index'].includes(files[i]?.kind) ? undefined : files[i]);
 
   function step(d) {
     const i = files.indexOf(here);
-    return files[i < 0 ? (d > 0 ? 0 : -1) : i + d];
+    return reach(i < 0 ? (d > 0 ? 0 : -1) : i + d);
   }
 
   const help = () => node('dl', { className: 'help' }, ...[
-    ['ls', 'list the files'], ['ls part_1', 'list one folder'], ...(files[0] ? [[`cat ${files[0].id}`, 'read a file']] : []),
+    ['ls', 'list the files'], ['ls part_1', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
     ['next', 'read the next file'], ['prev', 'read the file before'], ['grep dude', 'find a word'], ['/dude', 'search in the file pane'],
-    ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
+    ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'go back to the light look'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
-  const meta = document.querySelector('meta[name="dude-live"]');
-  const live = meta !== null;
-  const said = document.querySelector('meta[name="dude-line"]')?.content ?? '';
-  let lineSaid = false;
-  function tell() {
-    if (lineSaid || !said) return;
-    lineSaid = true;
-    log.append(line(said));
+  const tape = document.getElementById('tapes');
+  const reel = tape ? tapeRun(JSON.parse(tape.textContent)) : null;
+  let spot = reel ? tapeStart(reel) : 0;
+  const SCREEN = /^(dude yolo|claude( agents)?)( |$)/;
+  const SAY = {
+    screen: 'This command opens a full screen, so it has no recorded output here. Type it in your own terminal.',
+    none: 'This command has no recorded output here. Type it in your own terminal.',
+  };
+  const SAID = new Set(!reel ? [] : [...document.querySelectorAll('#book .front')]
+    .map(front => (front.textContent + (front.nextSibling?.textContent ?? '')).split('\n')[0].replace(/^(dude:~\$|you\$|>)/, '').trim())
+    .filter(Boolean));
+  const say = text => node('p', { className: 'say' }, text);
+  const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
+
+  function tinted(mode, text) {
+    const el = node('span', { className: mode.gone ? 'gone' : '' }, text);
+    Object.assign(el.style, tapeStyle(mode));
+    return el;
+  }
+
+  function paint(raw) {
+    const parts = raw.replace(/\r/g, '').split(/\x1b\[([\d;?]*)[ -\/]*([@-~])/);
+    const out = [];
+    let mode = {};
+    for (let i = 0; i < parts.length; i += 3) {
+      const text = parts[i].replace(/\x1b/g, '');
+      if (text) out.push(tinted(mode, text));
+      if (parts[i + 2] === 'm') mode = tapeSgr(mode, parts[i + 1]);
+    }
+    return out;
   }
 
   const follow = out => log.lastElementChild?.contains(out) && form.scrollIntoView({ block: 'nearest' });
 
+  function show(pieces) {
+    const out = node('pre', { className: 'tape' });
+    let raw = '';
+    (async () => {
+      for (const [ms, text] of pieces) {
+        await pause(ms);
+        raw += text;
+        out.replaceChildren(...paint(raw));
+        narrow(out);
+        follow(out);
+      }
+    })();
+    return out;
+  }
+
+  function play(text) {
+    const typed = tapeWords(text);
+    if (SCREEN.test(typed)) return [say(SAY.screen)];
+    const step = tapeStep(reel, spot, typed);
+    if (!step) return [say(SAY.none)];
+    spot = step.place;
+    return step.take.pieces.length ? [show(step.take.pieces)] : [''];
+  }
+
   function answer(text) {
     const [name, ...rest] = text.split(/\s+/);
-    const word = rest.join(' ');
+    const flagless = ['ls', 'cat', 'cd'].includes(name);
+    const word = rest.filter(it => !flagless || !(it.startsWith('-') && it.length > 1)).join(' ');
     const unit = find(word || name);
     if (Object.hasOwn(EGGS, name)) return [EGGS[name](word)];
+    if (reel && ['dude', 'claude'].includes(name)) return play(text);
+    if (SAID.has(text) && !['next', 'prev'].includes(name)) return [say(SAY.none)];
     if (name === 'home') { here = null; cwd = ''; return [motd(), 'cover']; }
     if (name === 'help') return [help()];
     if (name === 'cd') {
@@ -1152,7 +1395,7 @@ try {
       return page ? [page, 'term_' + word.toLowerCase().replace(/[ -]/g, '_')] : [line(`No manual entry for ${word || 'nothing'}`)];
     }
     const target = name === 'next' ? step(1) : name === 'prev' ? step(-1) : unit;
-    if (['next', 'prev'].includes(name) && !target) return [line(`${name}: no more files`)];
+    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? line('This is the end of Part 1. Type home to go to the start.') : line(`${name}: no more files`)];
     if (name === 'cat' && !word) return [line('usage: cat file')];
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];
@@ -1177,7 +1420,7 @@ try {
 
   function split(open) {
     tree.hidden = !open;
-    document.querySelector('[data-run="split"]')?.setAttribute('aria-pressed', String(open));
+    document.querySelector('[data-run="split"]').setAttribute('aria-pressed', String(open));
     try {
       localStorage.setItem('book_split', open ? 'on' : 'off');
     } catch (e) {}
@@ -1255,40 +1498,9 @@ try {
     lines.forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.min(i * 22, 700), fill: 'backwards' }));
   }
 
-  const LOST = 'I lost the line to your machine. Start me again with xvcd.';
-  const send = (path, body) => fetch(path, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Guide-Key': guideKey } });
-  const tty = liveShell(send, log, LOST);
-  const inTty = e => e.target.closest('.live_shell') !== null;
-  const echo = (front, words) => node('p', { className: 'echo' }, node('span', {}, front), ' ' + words);
-
-  function echoed(command) {
-    const entry = node('div', { className: 'entry' }, echo(ps(), command));
-    log.append(entry);
-    return entry;
-  }
-
-  function sent(command) {
-    return tty.at(echoed(command), command, true);
-  }
-
-  const picked = () => !getSelection().isCollapsed || input.selectionStart !== input.selectionEnd;
-
-  function drop() {
-    const entry = echoed(input.value + '^C');
-    back = past.length;
-    clear();
-    follow(entry);
-  }
-
-  function stop(e) {
-    if (!live || inTty(e) || !on() || !isStop(e) || picked()) return;
-    e.preventDefault();
-    drop();
-  }
-
   function run(text, address = true) {
     const command = text.trim();
-    if (command.startsWith('/')) {
+    if (command.startsWith('/') && !SAID.has(command)) {
       input.value = command;
       look();
       return input.focus({ preventScroll: true });
@@ -1297,15 +1509,15 @@ try {
     if (command === 'split') return split(tree.hidden);
     if (command === 'clear') { log.replaceChildren(); return draw(); }
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
-    const entry = node('div', { className: 'entry' }, echo(ps(), command));
+    const echo = node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + command);
+    const entry = node('div', { className: 'entry' }, echo);
     if (command) {
       const [out, id] = answer(command);
       entry.append(out);
       if (id && address && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
     log.append(entry);
-    shown = location.hash;
-    if (command === 'home') tell();
+    guest?.ran(command);
     while (log.children.length > 30) log.firstChild.remove();
     draw();
     entry.querySelectorAll('article pre').forEach(narrow);
@@ -1316,7 +1528,7 @@ try {
     haunt(Boolean(hero));
     screen.scrollTop += entry.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
     if (touch.matches) document.activeElement?.closest('[data-run]')?.blur();
-    else input.focus({ preventScroll: true });
+    else if (!document.activeElement?.closest('.themes')) input.focus({ preventScroll: true });
   }
 
   let seeking = false;
@@ -1360,17 +1572,6 @@ try {
   }
 
   let woken = false;
-  let shown = null;
-  let place = 0;
-  screen.addEventListener('scroll', () => {
-    if (on()) place = screen.scrollTop;
-  });
-
-  function resume() {
-    const first = runFor(location.hash.slice(1));
-    if (location.hash !== shown && first !== 'home') return run(first, false);
-    screen.scrollTop = place;
-  }
 
   function wake(then) {
     const lines = ['Wake up, dude...', 'The shell has you.', 'Follow the white russian.'];
@@ -1379,7 +1580,7 @@ try {
     const script = lines.flatMap((text, i) => [...[...text].map((_, n) => [text.slice(0, n + 1), 38]), [text, i === 2 ? 650 : 420]]);
     let timer = null;
     const stop = e => {
-      const button = e?.target.closest?.('.themes, #tale');
+      const button = e?.target.closest?.('.themes');
       if (button && e.type === 'keydown') return;
       clearTimeout(timer);
       if (e?.type === 'click' && !button) e.stopPropagation();
@@ -1403,29 +1604,29 @@ try {
   }
 
   function start() {
-    if (!on()) return;
-    if (log.querySelector('.live_shell')) return resume();
+    if (!on() || guest?.resume()) return;
     log.replaceChildren();
     here = null;
     const first = runFor(location.hash.slice(1));
-    if (first !== 'home') tell();
-    if (first === 'home' && !calm.matches && !woken) wake(() => (here ? null : run(first, false)));
+    guest?.begin(first);
+    if (first === 'home' && !calm.matches && !woken) wake(() => run(first, false));
     else run(first, false);
     woken = true;
   }
 
   function complete() {
-    if (live && isLive(input.value)) return;
+    if (guest?.live(input.value)) return;
     const words = input.value.split(' ');
     const word = words.pop().toLowerCase();
     const pool = words.length ? units.map(path) : names.concat(units.map(path));
     const found = pool.filter(n => n.startsWith(word) || n.split('/').pop().startsWith(word)).filter(n => n);
     if (found.length === 1) input.value = [...words, found[0]].join(' ');
-    else if (found.length) log.append(node('div', { className: 'entry' }, echo(ps(), input.value), line(found.join('  '))));
+    else if (found.length) log.append(node('div', { className: 'entry' }, node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + input.value), line(found.join('  '))));
     form.scrollIntoView({ block: 'nearest' });
   }
 
-  function enter() {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
     const text = input.value;
     if (seeking) {
       const first = tree.querySelector('.hit');
@@ -1434,13 +1635,8 @@ try {
     if (text.trim()) past.push(text);
     back = past.length;
     input.value = '';
-    if (live && isLive(text)) return sent(text.trim());
+    if (guest?.live(text)) return guest.send(text.trim());
     run(text);
-  }
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    enter();
   });
 
   input.addEventListener('keydown', e => {
@@ -1458,21 +1654,9 @@ try {
     e.preventDefault();
   });
 
-  function typed(command) {
-    input.value = command;
-    look();
-    input.focus({ preventScroll: true });
-    form.scrollIntoView({ block: 'nearest' });
-    input.setSelectionRange(command.length, command.length);
-  }
-
   document.getElementById('shell').addEventListener('click', e => {
     e.stopPropagation();
-    if (inTty(e)) return;
-    const put = e.target.closest('[data-put]');
-    const fill = put && putFill(put.dataset.put, getSelection().isCollapsed);
-    if (fill && live) return tty.at(shellSpot(put), fill);
-    if (fill) return typed(fill);
+    if (guest?.click(e)) return;
     const target = e.target.closest('[data-run]');
     if (target) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -1487,22 +1671,15 @@ try {
     if (!e.target.closest('a') && !touch.matches && getSelection().isCollapsed) input.focus({ preventScroll: true });
   });
 
-  document.getElementById('shell').addEventListener('keydown', e => {
-    const put = e.target.closest('[data-put]');
-    if (!put || !['Enter', ' '].includes(e.key)) return;
-    e.preventDefault();
-    if (live) return tty.at(shellSpot(put), putFill(put.dataset.put, true));
-    typed(putFill(put.dataset.put, true));
-  });
-
   document.addEventListener('keydown', e => {
-    if (!on() || e.target === input || inTty(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!on() || e.target === input || guest?.busy(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.length === 1 && e.key !== ' ') input.focus({ preventScroll: true });
   });
-  document.addEventListener('keydown', stop);
+  document.addEventListener('keydown', e => guest?.key(e));
   input.addEventListener('input', look);
   addEventListener('popstate', () => on() && run(runFor(location.hash.slice(1)), false));
   document.addEventListener('themed', start);
+  const guest = typeof liveGuest === 'function' ? liveGuest({ on, node, line, ps, log, screen, form, input, follow, look, clear, run, runFor, rewind: () => (back = past.length) }) : null;
   plant();
   let saved = null;
   try {
@@ -1526,6 +1703,7 @@ try {
   }
 
   function pick(name, byKey) {
+    if (!byKey) document.activeElement?.blur();
     if (name === 'matrix') root.dataset.theme = 'matrix';
     else delete root.dataset.theme;
     document.dispatchEvent(new Event('themed'));

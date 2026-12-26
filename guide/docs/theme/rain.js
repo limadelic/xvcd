@@ -19,8 +19,13 @@ const rain = (() => {
       small.width = cols * 4;
       small.height = rows * 4;
       const ink = small.getContext('2d', { willReadFrequently: true });
-      ink.drawImage(picture, (at.left - box.left) / W * 4, (at.top - box.top) / H * 4, at.width / W * 4, at.height / H * 4);
-      const data = ink.getImageData(0, 0, small.width, small.height).data;
+      let data;
+      try {
+        ink.drawImage(picture, (at.left - box.left) / W * 4, (at.top - box.top) / H * 4, at.width / W * 4, at.height / H * 4);
+        data = ink.getImageData(0, 0, small.width, small.height).data;
+      } catch {
+        return;
+      }
       weight = new Float32Array(cols * rows);
       for (let y = 0; y < small.height; y++) {
         for (let x = 0; x < small.width; x++) {

@@ -50,6 +50,10 @@ class Element {
   removeAttribute() {}
   setAttribute() {}
   focus() {}
+  after() {}
+  before() {}
+  replaceWith() {}
+  setSelectionRange() {}
   click() {}
   blur() {}
   scrollIntoView() {}
@@ -70,13 +74,13 @@ byId.prompt.querySelector = () => new Element('label');
 byId.drawer.querySelector = () => new Element();
 byId.motd.content = { querySelector: () => null, cloneNode: () => new Element() };
 const lists = {
-  '#book > .page[id] > .text': [text('one', 'First'), text('two', 'Second')],
+  '#book > .page[id] > .text': [text('one', 'First'), text('two', 'Second'), text('glossary', 'Glossary'), text('index', 'Index')],
   '#book .contents li': [row('one'), row('two')]
 };
 const docListeners = {};
 globalThis.document = {
   documentElement: { dataset: { theme: 'matrix' } },
-  getElementById: id => (byId[id] ??= new Element()),
+  getElementById: id => (id === 'tapes' ? null : (byId[id] ??= new Element())),
   querySelector: sel => (sel.includes('dude-live') ? Object.assign(new Element('meta')) : sel.includes('dude-line') ? Object.assign(new Element('meta'), { content: 'Hi dude' }) : new Element()),
   querySelectorAll: sel => lists[sel] ?? [],
   createElement: tag => new Element(tag),

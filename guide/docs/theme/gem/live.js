@@ -1,0 +1,265 @@
+const LIVE_END = /\x1b\]777;exit=(\d+)\x07$/;
+const LIVE_HOLD = /^\x1b\]777;exit=\d*\x07?$/;
+
+const isLive = text => /^(dude|claude)(\s|$)/.test(text.trim());
+
+const isStop = e => e.key === 'c' && e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
+function liveCut(raw) {
+  const at = raw.lastIndexOf('\x1b');
+  const tail = raw.slice(at);
+  const held = at >= 0 && ('\x1b]777;exit='.startsWith(tail) || LIVE_HOLD.test(tail));
+  return held ? { text: raw.slice(0, at), rest: tail } : { text: raw, rest: '' };
+}
+
+function liveEnd(raw) {
+  const end = raw.match(LIVE_END);
+  return end ? { text: raw.slice(0, end.index), exit: Number(end[1]) } : { text: raw, exit: null };
+}
+
+const putFill = (put, collapsed) => (collapsed && put ? put.trim() : '');
+
+const shellSpot = put => put.closest('pre, p, li, dd, table, blockquote') ?? put;
+
+const shellPast = (term, box, cut) => {
+  const { normal } = term.buffer;
+  const rows = Array.from({ length: normal.length }, (_, n) => normal.getLine(n));
+  let keep = rows.length;
+  while (keep && !rows[keep - 1].translateToString(true)) keep--;
+  if (cut && keep) {
+    keep--;
+    while (keep && rows[keep].isWrapped) keep--;
+  }
+  const lines = [];
+  rows.slice(0, keep).forEach(row => {
+    const text = row.translateToString(true);
+    if (row.isWrapped && lines.length) lines[lines.length - 1] += text;
+    else lines.push(text);
+  });
+  const words = lines.join('\n');
+  if (!words.trim()) return;
+  box.before(Object.assign(document.createElement('pre'), { className: 'tape', textContent: words }));
+};
+
+const shellNote = (box, words) =>
+  box.replaceWith(Object.assign(document.createElement('p'), { className: 'say', textContent: words }));
+
+const PLAIN = 'Only plain ASCII, up to 500 characters.';
+const BUSY = 'One at a time, man.';
+const BUSY_LINE = {
+  claude: 'Claude has the shell now. Leave Claude first, then click again.',
+  program: 'A program has the shell now. Leave it first, then click again.'
+};
+const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
+const LOST = 'I lost the line to your machine. Start me again with xvcd.';
+
+function liveShell(send, log, lost) {
+  let now = null;
+  let note = null;
+  let queue = Promise.resolve();
+  let last = null;
+  const post = termPost(send);
+  const hush = () => {
+    note?.remove();
+    note = null;
+  };
+  const fontOf = () => {
+    const { fontFamily, fontSize } = getComputedStyle(log);
+    return { fontFamily, fontSize: parseFloat(fontSize) };
+  };
+  const shut = cur => {
+    if (now === cur) now = null;
+    if (cur.wire) cur.wire.close();
+    else cur.term?.dispose();
+  };
+  const fail = cur => {
+    shut(cur);
+    shellNote(cur.box, lost);
+  };
+  const finish = cur => {
+    shellPast(cur.term, cur.box, false);
+    shut(cur);
+    cur.box.remove();
+  };
+  const move = (cur, spot) => {
+    shellPast(cur.term, cur.box, true);
+    spot.after(cur.box);
+    cur.term.clear();
+    cur.wire.fit();
+  };
+  const settle = () => {
+    let quiet = null;
+    let end = null;
+    const done = new Promise(finished => {
+      end = finished;
+      setTimeout(finished, 3000);
+    });
+    const write = () => {
+      quiet ??= termQuiet(end);
+      quiet.later();
+    };
+    return { done, write };
+  };
+  const putLine = async line => {
+    try {
+      const res = await send('/put', new URLSearchParams({ line }));
+      return { status: res.status, text: res.status === 409 ? (await res.text()).trim() : '' };
+    } catch (e) {
+      return { status: 0, text: '' };
+    }
+  };
+  const noteAt = (spot, words) => {
+    hush();
+    note = Object.assign(document.createElement('p'), { className: 'say', textContent: words });
+    spot.after(note);
+  };
+  const busyWords = got => (got.text ? (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text) : BUSY);
+  const land = async (cur, job, got) => {
+    if (got.status === 204) {
+      if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
+      cur.term.focus();
+      if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
+    } else if (got.status === 409) noteAt(job.spot, busyWords(got));
+    else if (got.status === 400) noteAt(job.spot, PLAIN);
+    else fail(cur);
+  };
+  const deliver = async (job, cur, again) => {
+    const got = await putLine(job.line);
+    if (got.status !== 410) return land(cur, job, got);
+    if (again) return fail(cur);
+    shut(cur);
+    cur.box.remove();
+    return open(job, true);
+  };
+  const open = async (job, again = false) => {
+    const box = Object.assign(document.createElement('div'), { className: 'live_shell' });
+    job.spot.after(box);
+    const cur = { box, term: null, wire: null };
+    let reader = null;
+    let failed = false;
+    const lose = () => {
+      failed = true;
+      reader?.cancel().catch(() => {});
+    };
+    now = cur;
+    try {
+      const view = termOpen(await termLoad(), { font: fontOf(), box });
+      cur.term = view.term;
+      view.size.fit();
+      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols }));
+      if (res.status !== 200) return fail(cur);
+      reader = res.body.getReader();
+      cur.wire = termWire(post, view, lose);
+      view.term.focus();
+      const ready = settle();
+      let closed = false;
+      termPour(reader, bytes => {
+        view.term.write(bytes);
+        ready.write();
+      }).then(() => (failed ? fail(cur) : finish(cur)), () => fail(cur)).finally(() => (closed = true));
+      await ready.done;
+      if (job === last && !closed) await deliver(job, cur, again);
+    } catch (e) {
+      fail(cur);
+    }
+  };
+  const go = async job => {
+    if (job !== last) return;
+    const cur = now;
+    if (!cur) return open(job);
+    return deliver(job, cur, false);
+  };
+  const at = (spot, line, press = false) => {
+    hush();
+    const job = { spot, line, press };
+    if (!plain(line)) return noteAt(spot, PLAIN);
+    last = job;
+    queue = queue.then(() => go(job));
+    return queue;
+  };
+  return { at };
+}
+
+function liveGuest(page) {
+  const live = document.querySelector('meta[name="dude-live"]') !== null;
+  const said = document.querySelector('meta[name="dude-line"]')?.content ?? '';
+  const { log, input, form, screen } = page;
+  const post = (path, body) => fetch(path, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Guide-Key': guideKey } });
+  const tty = liveShell(post, log, LOST);
+  const inTty = e => e.target.closest('.live_shell') !== null;
+  const picked = () => !getSelection().isCollapsed || input.selectionStart !== input.selectionEnd;
+  const echoed = command => {
+    const entry = page.node('div', { className: 'entry' }, page.node('p', { className: 'echo' }, page.node('span', {}, page.ps()), ' ' + command));
+    log.append(entry);
+    return entry;
+  };
+  const typed = command => {
+    input.value = command;
+    page.look();
+    input.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'nearest' });
+    input.setSelectionRange(command.length, command.length);
+  };
+  const drop = () => {
+    const entry = echoed(input.value + '^C');
+    page.rewind();
+    page.clear();
+    page.follow(entry);
+  };
+  const stop = e => {
+    if (!live || inTty(e) || !page.on() || !isStop(e) || picked()) return;
+    e.preventDefault();
+    drop();
+  };
+  const putKey = put => {
+    if (live) return tty.at(shellSpot(put), putFill(put.dataset.put, true));
+    typed(putFill(put.dataset.put, true));
+  };
+  let lineSaid = false;
+  const tell = () => {
+    if (lineSaid || !said) return;
+    lineSaid = true;
+    log.append(page.line(said));
+  };
+  let shown = null;
+  let place = 0;
+  screen.addEventListener('scroll', () => {
+    if (page.on()) place = screen.scrollTop;
+  });
+  return {
+    live: text => live && isLive(text),
+    send: text => tty.at(echoed(text), text, true),
+    busy: inTty,
+    click: e => {
+      if (inTty(e)) return true;
+      const put = e.target.closest('[data-put]');
+      const fill = put && putFill(put.dataset.put, getSelection().isCollapsed);
+      if (!fill) return false;
+      if (live) tty.at(shellSpot(put), fill);
+      else typed(fill);
+      return true;
+    },
+    key: e => {
+      const put = e.target.closest('#shell [data-put]');
+      if (put && ['Enter', ' '].includes(e.key)) {
+        e.preventDefault();
+        return putKey(put);
+      }
+      stop(e);
+    },
+    ran: command => {
+      shown = location.hash;
+      if (command === 'home') tell();
+    },
+    begin: first => {
+      if (first !== 'home') tell();
+    },
+    resume: () => {
+      if (!log.querySelector('.live_shell')) return false;
+      const first = page.runFor(location.hash.slice(1));
+      if (location.hash !== shown && first !== 'home') page.run(first, false);
+      else screen.scrollTop = place;
+      return true;
+    }
+  };
+}

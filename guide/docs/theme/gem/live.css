@@ -1,0 +1,40 @@
+.live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; padding: 0.5rem 0.75rem; overflow: hidden; background: #030604; }
+@media (max-width: 700px) { .live_shell { margin-inline: 0; } }
+.front.you { color: var(--ink); font-weight: 700; }
+@media screen {
+  :root[data-theme="matrix"] .front.you { color: #e6ffe9; }
+}
+#shell .echo > span:first-child,
+#prompt label {
+  color: #00ff41;
+  font-weight: 700;
+}
+#shell .put {
+  color: #e6ffe9;
+  text-decoration: underline dotted #3ba55d;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+#shell .put:is(:hover, :focus-visible) {
+  color: #00ff41;
+  text-decoration-color: #00ff41;
+}
+#shell .put:focus-visible { outline: 1px solid #00ff41; }
+#tale { position: fixed; z-index: 11; left: 0; bottom: calc(var(--edge) - 8px); width: var(--rail); min-height: 56px; box-sizing: border-box; padding: 0 0 10px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+#tale img { display: block; width: 38px; height: 38px; margin: 0 auto; }
+#tale:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 700px) {
+  #tale { bottom: calc(6px + env(safe-area-inset-bottom)); height: 44px; min-height: 0; padding: 0; }
+  #tale img { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tale img { transition: transform 0.2s; }
+  #tale:hover img { transform: rotate(-6deg); }
+}
+#tale::after { content: attr(data-tip); position: absolute; left: calc(100% + 4px); top: 19px; transform: translateY(-50%); padding: 3px 9px; border-radius: 4px; background: #2a211c; color: #f5ecd5; font: 14px/20px var(--serif); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; }
+#tale:focus-visible::after { opacity: 1; visibility: visible; }
+@media (hover: hover) { #tale:hover::after { opacity: 1; visibility: visible; } }
+@media (max-width: 700px) {
+  :root[data-theme="matrix"] #tale { bottom: env(safe-area-inset-bottom); }
+}
+@media print { #tale { display: none; } }
