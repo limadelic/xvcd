@@ -22,6 +22,8 @@ module Xvcd
       end
     end
 
+    def renew = @gate.synchronize { @token = SecureRandom.urlsafe_base64(32) }
+
     def holds?(cookies)
       given = cookies.to_s.split(/;\s*/).map { |pair| pair.split('=', 2) }
       same?(given.to_h { |name, value| [name, value] }[@name].to_s, @secret)
