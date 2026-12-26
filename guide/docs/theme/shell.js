@@ -393,7 +393,7 @@
     haunt(Boolean(hero));
     screen.scrollTop += entry.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
     if (touch.matches) document.activeElement?.closest('[data-run]')?.blur();
-    else input.focus({ preventScroll: true });
+    else if (!document.activeElement?.closest('.themes')) input.focus({ preventScroll: true });
   }
 
   let seeking = false;

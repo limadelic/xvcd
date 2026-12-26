@@ -44,9 +44,15 @@ globalThis.addEventListener = listen;
 globalThis.getSelection = () => ({ isCollapsed: true });
 globalThis.getComputedStyle = () => ({ getPropertyValue: () => (PHONE ? '44px' : '56px') });
 const target = { closest: () => null };
+const tale = { closest: sel => (sel.includes('#tale') ? {} : null) };
+const theme = { closest: sel => (sel.includes('.themes') ? {} : null) };
 const away = { closest: () => null };
 const click = (x, at = pages[0]) => fire('click', { target: at, clientX: x });
-const key = name => fire('keydown', { key: name, target });
+const key = (name, at = target) => {
+  let prevented = false;
+  fire('keydown', { key: name, target: at, preventDefault: () => (prevented = true) });
+  return prevented;
+};
 const swipe = dx => {
   const at = x => ({ target, changedTouches: [{ clientX: x, clientY: 0 }] });
   fire('touchstart', at(500));

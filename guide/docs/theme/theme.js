@@ -9,6 +9,7 @@
   }
 
   function pick(name, byKey) {
+    if (!byKey) document.activeElement?.blur();
     if (name === 'matrix') root.dataset.theme = 'matrix';
     else delete root.dataset.theme;
     document.dispatchEvent(new Event('themed'));

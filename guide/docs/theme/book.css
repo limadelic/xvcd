@@ -625,8 +625,9 @@ body:has(#book.bound) {
 }
 
 .themes button:focus-visible {
-  outline: 1px solid var(--gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--table);
 }
 
 @media print {
