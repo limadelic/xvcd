@@ -73,7 +73,6 @@
   topic: Global
   command: |
     dude global
-    dude global shortcuts
     dude global short
   before:
     - global: |

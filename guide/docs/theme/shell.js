@@ -190,21 +190,10 @@
   const say = text => node('p', { className: 'say' }, text);
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
 
-  function sgr(mode, params) {
-    const codes = params.split(';').map(Number);
-    let next = { ...mode };
-    for (let i = 0; i < codes.length; i++) {
-      const c = codes[i];
-      if (c === 0) next = {};
-      else if (c === 9 || c === 29) next.gone = c === 9;
-      else if (c === 38 || c === 48) {
-        next[c === 38 ? 'fg' : 'bg'] = true;
-        i += codes[i + 1] === 5 ? 2 : 4;
-      } else if (c === 39 || c === 49) next[c === 39 ? 'fg' : 'bg'] = false;
-      else if ((c >= 30 && c <= 37) || (c >= 90 && c <= 97)) next.fg = true;
-      else if ((c >= 40 && c <= 47) || (c >= 100 && c <= 107)) next.bg = true;
-    }
-    return next;
+  function tinted(mode, text) {
+    const el = node('span', { className: mode.gone ? 'gone' : '' }, text);
+    Object.assign(el.style, tapeStyle(mode));
+    return el;
   }
 
   function paint(raw) {
@@ -213,8 +202,8 @@
     let mode = {};
     for (let i = 0; i < parts.length; i += 3) {
       const text = parts[i].replace(/\x1b/g, '');
-      if (text) out.push(node('span', { className: [mode.fg && 'fg', mode.bg && 'bg', mode.gone && 'gone'].filter(Boolean).join(' ') }, text));
-      if (parts[i + 2] === 'm') mode = sgr(mode, parts[i + 1]);
+      if (text) out.push(tinted(mode, text));
+      if (parts[i + 2] === 'm') mode = tapeSgr(mode, parts[i + 1]);
     }
     return out;
   }
