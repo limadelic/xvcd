@@ -415,9 +415,9 @@ Your other Claude settings stay as they were. Turn it on again with `dude bar on
 
 ## Global
 
-Claude Code reads one file at the start of every session, whatever the project: `~/.claude/CLAUDE.md`. We call it the global, since every dude you have reads the same one.
+The global is the file `~/.claude/CLAUDE.md`. Claude Code reads it at the start of every session, in every project, so all your dudes get the same one. Put a rule there when it is true for all your work and you do not want to type it again in each session.
 
-Open `~/.claude/CLAUDE.md` in your editor. If it's not there, create it. If it is, keep what you have and add to it. Here's a whole one to start from:
+Open `~/.claude/CLAUDE.md` in your editor. If it is not there, make it with the lines below. If it is there, keep what you have and add them:
 
 ```
 # Core rules
@@ -429,15 +429,15 @@ Open `~/.claude/CLAUDE.md` in your editor. If it's not there, create it. If it i
 - tldr: say it again in one line
 ```
 
-The first section is how things are done here. A shortcut is a word, and the line says what he does when you type that word.
+Core rules are for how the work is done. A shortcut is one word that you type in place of a longer request: the word comes first, and what it means comes after the colon.
 
-When you want to know what's on the board without opening an editor, ask in the shell:
+You can read the file in the shell, without an editor:
 
 ```
 dude global
 ```
 
-That prints the whole thing. For one section, add its name, and part of the name is enough:
+That prints all of it. To print one section, add its name. A part of the name is enough:
 
 ```
 dude global short
@@ -449,18 +449,33 @@ dude global short
 - tldr: say it again in one line
 ```
 
-He's been on all this time, though, and he read the file when he started, before your lines were in it.
+If no section has that name, you get `no section named` and the word that you typed.
+
+A session that is already running has read the file as it was before your change. Stop the dude and start it again in the shell, and it reads the new one. The conversation stays:
 
 ```
 dude off
+```
+
+```
+off: dude
+```
+
+```
 dude on
 ```
 
-Now open his row, ask him to explain something with a lot of history, like time zones, let him go on, and then type:
+```
+on: dude
+```
+
+To try the shortcut, open the session, ask for something with a long answer, for example how time zones work, and then type:
 
 ```
 tldr
 ```
+
+The dude gives the same answer in one line.
 
 ## Local
 
