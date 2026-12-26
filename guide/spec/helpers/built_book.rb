@@ -34,13 +34,6 @@ class BuiltBook
     ids.include?(unit) ? unit : id
   end
 
-  def clicks
-    env = { script: Book::TextSwitch::SCRIPT, dataset: dataset }
-    hashes = ids.map { |id| "##{id}" }
-    code = [helper('place')]
-    ids.zip(node(code, env.merge(hashes: hashes))).to_h
-  end
-
   def paper(phone)
     pages = leaves.map { |leaf| [leaf.id, leaf.kinds, leaf.terms] }
     env = { pages: pages, hashes: places.map { |id| "##{id}" } }
@@ -80,11 +73,6 @@ class BuiltBook
     list.scan(/<li class="([^"]*)"(.*?)<\/li>/m).map do |kinds, body|
       [body[/(?:data-id="|href="#)([^"]+)"/, 1], kinds.split]
     end
-  end
-
-  def dataset
-    button = @html[/<button id="tale"[^>]*>/]
-    button.scan(/ data-(\w+)="([^"]*)"/).to_h
   end
 
   def each_hash(script, result)

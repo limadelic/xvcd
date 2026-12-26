@@ -18,35 +18,8 @@ describe 'the place of the reader' do
     File.read(File.expand_path("../../text/#{version.text}", __dir__))
   end
 
-  def headings(file)
-    text(file).scan(/^(?:# |## )(.+)$/).flatten.map { |title| Book::Slug.of(title) }
-  end
-
   def empty(file)
     text(file).scan(/^## (.+)\n\s*(?=^#)/).flatten.map { |title| Book::Slug.of(title) }
-  end
-
-  def landing(file, id)
-    before = headings(file).take_while { |title| title != id }
-    before.reverse.find { |title| !empty(file).include?(title) }
-  end
-
-  books.zip(books.rotate).each do |here, following|
-    it "stays the same on a click from #{here} to #{following}" do
-      from = book(here)
-      wanted = from.ids.to_h do |id|
-        unit = id.sub(/_\d+$/, '')
-        place = from.place(id)
-        place = landing(following, unit) if empty(following).include?(unit)
-        [id, "#{following}##{place}"]
-      end
-      expect(from.clicks).to eq(wanted)
-    end
-
-    it "is in #{following} on each click in #{here}" do
-      targets = book(here).clicks.values.map { |url| url[/#(.*)/, 1] }
-      expect(targets - book(following).places).to eq([])
-    end
   end
 
   books.each do |file|

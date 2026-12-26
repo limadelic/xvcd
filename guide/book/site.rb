@@ -64,12 +64,12 @@ module Book
     end
 
     def retired(file, target)
-      leads(file, target, 'clear')
-      leads(File.join('guide', file), "../#{target}", 'clear')
+      leads(file, target)
+      leads(File.join('guide', file), "../#{target}")
     end
 
-    def leads(file, target, saved = nil)
-      html = Forward.new(name, target, saved).html
+    def leads(file, target)
+      html = Forward.new(name, target).html
       File.write(File.join(@output, file), html)
     end
 

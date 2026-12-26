@@ -32,8 +32,7 @@ describe Book::Site do
     }
     leads.each do |file, target|
       expect(File.read(File.join(output, file))).to include(
-        "location.replace('#{target}' + location.search + location.hash)",
-        "localStorage.setItem('book_text', 'clear')"
+        "location.replace('#{target}' + location.search + location.hash)"
       )
     end
   end
@@ -42,5 +41,27 @@ describe Book::Site do
     expect(Dir.glob('**/*poignant*', base: output)).to contain_exactly(
       'poignant.html', 'guide/poignant.html'
     )
+  end
+
+  it 'builds no button by id, no book_text and no face_clear' do
+    pages = Dir.glob('**/*.html', base: output).map { |name| page(name) }
+    expect(pages.join).not_to include('id="tale"', 'book_text', 'face_clear')
+  end
+
+  it 'names no version clear in a title, a label or a tip' do
+    names = Dir.glob('**/*.html', base: output).flat_map do |name|
+      page(name).scan(/(?:title|aria-label|data-tip)="([^"]*)"|<title>([^<]*)</)
+    end
+    expect(names.flatten.compact.grep(/\bclear\b/i)).to eq([])
+  end
+
+  it 'holds the tapes and the front css in index.html and matrix.html' do
+    %w[index.html matrix.html].each do |name|
+      expect(page(name)).to include('var tape = 1;', '.front { color: red }')
+    end
+  end
+
+  def page(name)
+    File.read(File.join(output, name))
   end
 end

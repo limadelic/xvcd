@@ -22,8 +22,7 @@ describe Book::Site, 'the theme pictures' do
   end
 
   %w[
-    switch cover cover_face back_face face_clear
-    author_classic cover_matrix
+    switch cover cover_face back_face author_classic cover_matrix
   ].each do |name|
     it "writes #{name}.webp with the bytes the pages hold" do
       bytes = File.binread(File.join(output, 'pictures', "#{name}.webp"))

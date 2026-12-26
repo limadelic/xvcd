@@ -1,5 +1,4 @@
 require_relative '../spec_helper'
-require_relative '../../book/text_switch'
 require 'json'
 require 'open3'
 
@@ -12,7 +11,7 @@ describe 'the wake of the matrix text' do
     code = [
       "globalThis.startTheme = #{from.inspect};",
       "globalThis.startHash = #{hash.inspect};",
-      File.read(helper), Book::TextSwitch::SCRIPT, File.read(theme_js),
+      File.read(helper), File.read(theme_js),
       File.read(wake_js), action,
       'console.log(JSON.stringify(result()))'
     ]
@@ -21,15 +20,6 @@ describe 'the wake of the matrix text' do
 
   def done(href)
     { 'href' => href, 'hash' => '', 'waking' => false }
-  end
-
-  it 'goes to the next text on a click on the switch, at once' do
-    expect(play("fire('click', tale)")).to include(done('index.html'))
-  end
-
-  it 'goes to the next text on Enter and on Space on the switch' do
-    expect(play("press('Enter', tale)")).to include(done('index.html'))
-    expect(play("press(' ', tale)")).to include(done('index.html'))
   end
 
   it 'ends the lines on a click elsewhere, and the click stops there' do

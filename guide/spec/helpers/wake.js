@@ -47,10 +47,6 @@ const shell = element({
   classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) },
   append() {}
 });
-const tale = element({
-  dataset: { text: 'clear', file: 'index.html', topics: 'observer', here: 'observer' },
-  closest: sel => (sel.includes('#tale') ? tale : null)
-});
 const other = element();
 other.addEventListener('click', () => (location.href = 'other'));
 const theme = element({ closest: sel => (sel.includes('.themes') ? {} : null) });
@@ -59,7 +55,7 @@ const buttons = ['classic', 'matrix'].map(pick => element({
   dataset: { pick },
   closest: sel => (sel.includes('.themes') ? {} : null)
 }));
-const byId = { shell, tale, command, tapes: null };
+const byId = { shell, command, tapes: null };
 globalThis.document = {
   documentElement: { dataset: startTheme === 'matrix' ? { theme: 'matrix' } : {} },
   get activeElement() { return active; },

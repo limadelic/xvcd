@@ -6,9 +6,7 @@ module BookDocs
     'docs/title.md' => "# The Dude’s Guide\n\nto Extreme Vibe Coding\n",
     'docs/theme/template.html.erb' => <<~HTML,
       <title><%= title %></title>
-      <%= guard %>
       <style><%= css %></style>
-      <%= text_switch %>
       <%= main %>
       <script><%= js %></script>
     HTML

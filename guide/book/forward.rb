@@ -1,9 +1,8 @@
 module Book
   class Forward
-    def initialize(name, target, saved = nil)
+    def initialize(name, target)
       @name = name
       @target = target
-      @saved = saved
     end
 
     def html
@@ -24,13 +23,7 @@ module Book
     private
 
     def script
-      "#{save}location.replace('#{@target}' + location.search + location.hash)"
-    end
-
-    def save
-      return '' unless @saved
-
-      "try { localStorage.setItem('book_text', '#{@saved}') } catch (e) {}\n"
+      "location.replace('#{@target}' + location.search + location.hash)"
     end
   end
 end

@@ -14,9 +14,7 @@ describe Book::Version do
   end
 
   it 'names its files' do
-    expect([clear.text, clear.glossary, clear.face]).to eq(
-      %w[clear.md clear_glossary.md face_clear.webp]
-    )
+    expect([clear.text, clear.glossary]).to eq(%w[clear.md clear_glossary.md])
     expect([clear.icon(180), clear.manifest]).to eq(
       %w[dude_clear_180.png clear.webmanifest]
     )

@@ -6,9 +6,9 @@ describe Book::Version, 'as the matrix text' do
   let(:matrix) { described_class.new('matrix') }
   let(:clear) { described_class.new('clear') }
 
-  it 'has its own text and page, and the face and glossary of clear' do
-    expect([matrix.file, matrix.text, matrix.face, matrix.glossary]).to eq(
-      %w[matrix.html matrix.md face_clear.webp clear_glossary.md]
+  it 'has its own text and page, and the glossary of clear' do
+    expect([matrix.file, matrix.text, matrix.glossary]).to eq(
+      %w[matrix.html matrix.md clear_glossary.md]
     )
   end
 
@@ -21,10 +21,6 @@ describe Book::Version, 'as the matrix text' do
   it 'has its own plan, and is the only matrix' do
     expect([matrix.plan, matrix.matrix?]).to eq(['index_matrix.yml', true])
     expect([clear.plan, clear.matrix?]).to eq(['index.yml', false])
-  end
-
-  it 'has the tapes, and clear has none' do
-    expect([matrix.taped?, clear.taped?]).to eq([true, false])
   end
 end
 

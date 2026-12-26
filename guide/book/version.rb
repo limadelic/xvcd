@@ -5,7 +5,6 @@ module Book
     }.freeze
     PLANS = { 'matrix' => 'index_matrix.yml' }.freeze
     BASE = { 'matrix' => 'clear' }.freeze
-    TAPED = %w[matrix].freeze
 
     attr_reader :name
 
@@ -19,10 +18,6 @@ module Book
 
     def default?
       @name == FILES.keys.first
-    end
-
-    def taped?
-      TAPED.include?(@name)
     end
 
     def matrix?
@@ -47,10 +42,6 @@ module Book
 
     def glossary
       "#{base}_glossary.md"
-    end
-
-    def face
-      "face_#{base}.webp"
     end
 
     def icon(size)

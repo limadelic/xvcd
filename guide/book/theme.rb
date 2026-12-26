@@ -6,15 +6,13 @@ module Book
       @dir = dir
     end
 
-    def css(version)
-      fronts = version.matrix? ? read('front.css') : ''
+    def css
       book_css + cover_css + face_css + back_css + read('drawer.css') +
-        read('matrix.css') + fronts + read('edition.css')
+        read('matrix.css') + read('front.css') + read('edition.css')
     end
 
-    def js(version)
-      names = version.taped? ? JS : JS - %w[tape]
-      names.map { |name| read("#{name}.js") }.join
+    def js
+      JS.map { |name| read("#{name}.js") }.join
     end
 
     def template

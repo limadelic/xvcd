@@ -47,7 +47,6 @@ globalThis.addEventListener = listen;
 globalThis.getSelection = () => ({ isCollapsed: true });
 globalThis.getComputedStyle = () => ({ getPropertyValue: () => (PHONE ? '44px' : '56px') });
 const target = { closest: () => null };
-const tale = { closest: sel => (sel.includes('#tale') ? {} : null) };
 const theme = { closest: sel => (sel.includes('.themes') ? {} : null) };
 const away = { closest: () => null };
 const view = globalThis.VIEW ?? { W: 1000, H: 800, side: 0 };

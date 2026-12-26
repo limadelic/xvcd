@@ -7,7 +7,7 @@ describe 'the old poignant links' do
   include VisitRun
 
   let(:name) { Book::Name.new("# The Guide\n") }
-  let(:index) { "<html><head></head><body>#{button}</body></html>" }
+  let(:index) { '<html><head></head><body></body></html>' }
   let(:pages) do
     {
       'index.html' => index, '../index.html' => index,
@@ -16,12 +16,8 @@ describe 'the old poignant links' do
     }
   end
 
-  def button
-    '<button id="tale"></button>'
-  end
-
   def forward(target)
-    Book::Forward.new(name, target, 'clear').html + button
+    Book::Forward.new(name, target).html
   end
 
   it 'leads poignant.html to index.html with its query and place' do
@@ -46,14 +42,11 @@ describe 'the old poignant links' do
     )
   end
 
-  it 'saves a poignant choice as clear' do
-    shown = visit(pages, 'poignant.html', saved: { book_text: 'poignant' })
-    expect(shown).to include(page: 'index.html', saved: { book_text: 'clear' })
-  end
-
-  it 'saves clear over a matrix choice, so index.html does not go on' do
-    shown = visit(pages, 'poignant.html', saved: { book_text: 'matrix' })
-    expect(shown).to include(page: 'index.html', saved: { book_text: 'clear' })
+  it 'leaves an old poignant or matrix book_text alone' do
+    %w[poignant matrix].each do |text|
+      shown = visit(pages, 'poignant.html', saved: { book_text: text })
+      expect(shown).to include(page: 'index.html', saved: { book_text: text })
+    end
   end
 
   it 'still leads when nothing can be saved' do

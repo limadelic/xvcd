@@ -29,7 +29,7 @@ describe 'the keys of the book on the switches' do
     JSON.parse(out.first)
   end
 
-  %w[tale theme].each do |on|
+  %w[theme].each do |on|
     it "leaves the paper book alone on #{on} with any of the keys" do
       keys.each do |key|
         expect(press(key, on: on)).to eq(['#one', false])

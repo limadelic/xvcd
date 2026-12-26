@@ -445,7 +445,7 @@
     const script = lines.flatMap((text, i) => [...[...text].map((_, n) => [text.slice(0, n + 1), 38]), [text, i === 2 ? 650 : 420]]);
     let timer = null;
     const stop = e => {
-      const button = e?.target.closest?.('.themes, #tale');
+      const button = e?.target.closest?.('.themes');
       if (button && e.type === 'keydown') return;
       clearTimeout(timer);
       if (e?.type === 'click' && !button) e.stopPropagation();

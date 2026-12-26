@@ -17,7 +17,6 @@ require_relative 'source'
 require_relative 'switch'
 require_relative 'tapes'
 require_relative 'text'
-require_relative 'text_switch'
 require_relative 'theme'
 require_relative 'title'
 require_relative 'version'
@@ -39,40 +38,19 @@ module Book
       @output
     end
 
-    def places
-      layout = Layout.new(units({}))
-      [layout.places, layout.ids].map { |ids| ['cover', *ids, 'back'] }
-    end
-
     private
 
     def page
       locals = {
-        title: name.full, css: @theme.css(@version), js: @theme.js(@version),
+        title: name.full, css: @theme.css, js: @theme.js,
         main: main, version: @version, theme_attr: theme_attr,
-        short: Manifest::SHORT, guard: text_switch.guard,
-        text_switch: text_switch.html
+        short: Manifest::SHORT
       }
       ERB.new(@theme.template).result_with_hash(locals)
     end
 
     def theme_attr
       @version.matrix? ? ' data-theme="matrix"' : ''
-    end
-
-    def text_switch
-      TextSwitch.new(@version, faces)
-    end
-
-    def faces
-      Version.all.map do |version|
-        image = @theme.image(version.face)
-        TextSwitch::Face.new(version, image, *places_of(version))
-      end
-    end
-
-    def places_of(version)
-      Build.new(root: @root, version: version, output: nil, edition: nil).places
     end
 
     def shell
@@ -103,7 +81,7 @@ module Book
     end
 
     def tapes
-      Tapes.new(File.join(@root, 'tapes.json'), plan.topics) if @version.taped?
+      Tapes.new(File.join(@root, 'tapes.json'), plan.topics)
     end
 
     def units(numbers)

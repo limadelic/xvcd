@@ -11,7 +11,7 @@
   let down = null;
   let touch = null;
 
-  const controls = 'a, button, input, select, textarea, label, #drawer, #tale, .themes, #status';
+  const controls = 'a, button, input, select, textarea, label, #drawer, .themes, #status';
   const inside = (box, x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
   const onPaper = (x, y) => pages.some(p => p.classList.contains('open') && inside(p.getBoundingClientRect(), x, y));
   const spine = () => {
@@ -217,7 +217,7 @@
   }, { passive: false });
 
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || matrix() || e.target.closest('.themes, #tale')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || matrix() || e.target.closest('.themes')) return;
     if (e.key in step) turn(step[e.key]);
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(starts.length - 1);

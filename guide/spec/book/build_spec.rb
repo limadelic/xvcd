@@ -323,24 +323,6 @@ describe Book::Build do
     expect(matrix).to be < html.index('p { color: blue }')
   end
 
-  it 'puts the guard and the switch of the texts in the page' do
-    expect(html).to include(
-      "location.replace('matrix.html'", 'id="tale"'
-    )
-  end
-
-  it 'gives the button the file and the places of the next text' do
-    expect(html).to include(
-      'data-text="matrix" data-file="matrix.html" ' \
-      'data-topics="cover title contents orders observer ' \
-      'glossary term_agent term_route index back"'
-    )
-  end
-
-  it 'puts the tape js in the matrix text only' do
-    expect(html).not_to include('var tape = 1;')
-  end
-
   context 'with the real template' do
     before do
       file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
@@ -407,9 +389,7 @@ describe Book::Build, 'with the fronts of a code block' do
 
   it 'marks the fronts in the matrix text only' do
     expect(build('matrix')).to include(front, '.front { color: red }')
-    expect(build('clear')).not_to include(
-      '<span class="front', '.front { color'
-    )
+    expect(build('clear')).not_to include('<span class="front')
   end
 end
 
@@ -469,8 +449,8 @@ describe Book::Build, 'as the matrix text' do
     expect(html).not_to include('Mediator')
   end
 
-  it 'has the tape js and the text switch' do
-    expect(html).to include('var tape = 1;', 'id="tale"')
+  it 'has the tape js' do
+    expect(html).to include('var tape = 1;')
   end
 
   it 'has the glossary of clear' do
