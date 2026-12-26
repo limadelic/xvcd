@@ -32,13 +32,13 @@ The second is Ruby, 3.3 or newer:
 ruby -v
 ```
 
-The Ruby that comes with a Mac is too old. To install a newer one with Homebrew (https://brew.sh), type these in the shell, one at a time:
+The Ruby that comes with a Mac is too old. You can install a newer one with Homebrew. If you don't have Homebrew, install it first from https://brew.sh. Then type these in the shell, one at a time:
 
 1. `brew install rbenv`
 2. `rbenv init`, and then open a new terminal.
-3. `rbenv install -l`, to see the versions. Take the one that starts with 3.4, and use its number in the next two lines.
-4. `rbenv install 3.4.13`
-5. `rbenv global 3.4.13`
+3. `rbenv install -l`, to see the versions. Take the one that starts with 3.4.
+4. `rbenv install 3.4.13`, with the number that you took.
+5. `rbenv global 3.4.13`, with the same number.
 6. `ruby -v`, to see that the new one is in use.
 
 Then install the command:
@@ -578,7 +578,7 @@ To see what is in the file, type this in the session. The `!` at the start runs 
 - riley: ship the demo
 ```
 
-`! dude local` prints the whole file. The command works only in a session, because it prints the local of the dude that you are in. In a plain shell you get this:
+The word after `dude local` is the section that you want to see. With no word after it, `! dude local` prints the whole file. The command works only in a session, because it prints the local of the dude that you are in. In a plain shell you get this:
 
 ```
 dude local
@@ -590,7 +590,7 @@ failed: no session
 
 ## Eli
 
-Eli checks the form of your global. It reads `~/.claude/CLAUDE.md` and prints one line for each fault. Claude reads that file in every session, so a long or untidy file takes space in every brain. Run Eli each time after you change the file.
+Eli checks the form of your global. It comes with duder, so you have it already. Eli reads `~/.claude/CLAUDE.md` and prints one line for each fault. Claude reads that file in every session, so a long or untidy file takes space in every brain. Run Eli each time after you change the file.
 
 In the shell:
 
@@ -768,7 +768,7 @@ When the compact is done, look at the new section:
 
 This is the first recap of the session, so your messages from Chapter 1 are there too, as you typed them. The three dots stand for the messages in between; on your screen you see all of them. If there is no New section, and the dude has not merged it yet, run `dude hooks on` and do the compact again.
 
-Send the dude another message, so that it does the merge. Then the same command says that there is no section named new, and the picture is in Todo.
+Send the dude another message, so that it does the merge. Then `! dude local new` says that there is no section named new, and `! dude local todo` shows the picture.
 
 To turn the three hooks off, use this in the shell. Hooks that you made yourself stay:
 
