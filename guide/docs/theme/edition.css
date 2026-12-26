@@ -21,6 +21,9 @@
   #tale img { transition: transform 0.2s; }
   #tale:hover img { transform: rotate(-6deg); }
 }
+#tale::after { content: attr(data-tip); position: absolute; left: calc(100% + 4px); top: 19px; transform: translateY(-50%); padding: 3px 9px; border-radius: 4px; background: #2a211c; color: #f5ecd5; font: 14px/20px var(--serif); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; }
+#tale:focus-visible::after { opacity: 1; visibility: visible; }
+@media (hover: hover) { #tale:hover::after { opacity: 1; visibility: visible; } }
 @media (min-width: 701px) {
   #shell { padding-left: var(--rail); }
 }

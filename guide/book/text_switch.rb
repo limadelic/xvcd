@@ -58,9 +58,13 @@ module Book
 
     def data
       {
-        text: nxt.version.name, file: nxt.version.file,
+        tip: tip, text: nxt.version.name, file: nxt.version.file,
         topics: nxt.topics.join(' '), here: here.ids.join(' ')
       }.map { |key, value| %(data-#{key}="#{value}") }.join(' ')
+    end
+
+    def tip
+      @version.base
     end
 
     def label

@@ -66,8 +66,6 @@ module Book
       "#{@name}.webmanifest"
     end
 
-    private
-
     def base
       BASE.fetch(@name, @name)
     end
