@@ -18,8 +18,6 @@ That was a good month. Then the honeymoon ended, and if you've worked with one o
 
 So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
 
-![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
-
 ```
 days without cursing: 7
 ```
@@ -38,11 +36,15 @@ I used to end on that question, because I didn't have the answer. I've got one n
 
 I'm the human, by the way. That's the whole name, there's no photo on the back. It isn't a very exclusive title. You've got it too, and at the rate things are going, I'd hang on to it.
 
+![On a rainy night, a man in a trench coat stands just inside the door of the bowling alley and studies his road map, a White Russian already in his other hand, while a friend holds the door and the Dude looks on, hands in the pockets of his bathrobe.](pictures/door.webp "You only came in to ask for directions.")
+
 ## The dude
 
 So who is he?
 
 He's Claude Code with a name, a memory, and the habit of coming back. That's the clear answer. You can give it at parties, depending on the parties.
+
+![In a red booth at the bowling alley, the Dude sits in his bathrobe with a milk carton at his side and a White Russian in front of him, and the friends on either side of him don't look up from their cards.](pictures/robe.webp "He's back.")
 
 The longer one is that he's two things in one bathrobe. Some of what a programmer does is mush: read this, figure out what they meant, find a nicer way to say it. A machine that talks is good at mush. The rest isn't mush at all. Start this, stop that, count those, always do B after A. If you leave that part to a machine that talks, it'll do B after A nine times, and the tenth time it'll tell you a wonderful story about B.
 
@@ -73,8 +75,6 @@ Two tenants move out of the same apartment, and in the morning you open the door
 
 The first one's today's gem, 0.2.6. He left his key on the counter, and the key's the `dude` command, and it's the only thing that's gone. The dudes are still on the couch, with their files. If you've turned the bar on, it's still glowing away in the empty kitchen, so run `dude bar off` first, while there's somebody around to reach the switch.
 
-![An empty bathrobe sits upright on an old couch in an empty apartment.](pictures/robe.webp "Nobody told the robe.")
-
 The second one's the next release, and I'll explain those words in a minute. He packs a box: his own things, and the dudes you never wrote anything for. Your settings, your rules and your conversations he leaves where they are. He deletes none of it, either. The box goes to a temp folder, and he prints the path on his way out.
 
 So there you are in a clean apartment, with an address in your hand, and I'll warn you, it's the second one you miss.
@@ -99,7 +99,7 @@ The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
 
-![A finger from a bathrobe sleeve pushes a coin back across a bar to a hand in a suit.](pictures/coin.webp "No.")
+![At an old slot machine, a man in a grey suit points at his three cherries and looks over at the next table, where the Dude and a friend touch glasses and don't notice.](pictures/coin.webp "Three cherries. Nobody saw.")
 
 They tell me programming is dead. Well, I was a natural-born programmer, and I feel fine. I like the new name. Vibe coder. You can laugh, it's a funny name. Now put *extreme* in front of it, tie your shoes, and see who's laughing.
 
@@ -186,8 +186,6 @@ With yolo the questions stop. It goes quiet, your feet come up off the floor, an
 
 Then you look down.
 
-![Two slippers and a blown bathrobe high over a city at night, with one safety net on a roof far to the right.](pictures/net.webp "You'll be fine.")
-
 One of those lights is your project, with a net under it. That's Git, and it brings the project back, up to your last commit. The other lights are the other files on your machine, and Git doesn't bring those back. The road out of town is the network, and Git can do nothing about what's gone out on it. The people who make Claude say to use this only in an isolated container or a VM, which is a city with nobody living in it.
 
 And that tall building, with every window lit?
@@ -199,6 +197,8 @@ Then don't run it on that laptop.
 "Good," he says, and pulls the knot tight. His name's Walter. He hasn't been introduced yet, and he's not going to wait for it.
 
 Those old XP people had a short list of things they valued, and one of them was courage. Everybody loved that one. It looked great on a mug. But it always came as part of a set: they had the courage to change anything because they had the tests to catch them. So those are your shoes, and you need the pair. Be as brave as you like, with a commit under you.
+
+![A man stands at the lane with his eyes shut and the ball at his chest, perfectly calm, while a friend sets up the bumper rail along the gutter and the Dude watches from a bench with a White Russian.](pictures/net.webp "Somebody checked.")
 
 ```
 🧠 ██▓░░░░░░   🎳 X
@@ -418,7 +418,7 @@ Picture his spot at the bar, and say nobody ever clears it. Every glass stays, a
 
 So he's very attentive, and he's running out of counter.
 
-![A bar counter covered with used glasses, napkins and peanut shells, and a hand from a bathrobe holds one more glass over the only gap.](pictures/counter.webp "Put it anywhere.")
+![Glasses, coasters and peanut shells crowd the bar, and while the barman holds up one more full glass, the Dude points at the one empty coaster and two friends look on with small smiles.](pictures/counter.webp "Room for one more?")
 
 That counter is called the context, and the brain shows you how much of it is taken:
 
@@ -479,7 +479,7 @@ At half past eight, they're **yellow**. You're ahead of the clock, but not by do
 
 At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-![A barman holds a bottle with one drop over an empty glass, and behind the bar are two slates, one with a sun and one with a moon.](pictures/moon.webp "You sure, man?")
+![Behind the bar glow a yellow neon sun and a blue neon moon, and the barman, about to pour a drink, looks up at the clock while the Dude and a friend wait at the counter.](pictures/moon.webp "He looks at the clock first.")
 
 So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
 
@@ -765,7 +765,7 @@ Here's what else gets a word out of him:
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
 
-![The tip of a red and cream bowling shoe is just on the black foul line, and a man on a low stool leans down to look at it.](pictures/line.webp "Over.")
+![A quiet man in a grey cardigan crouches at the foul line and puts one finger on it, right beside the tip of a bowler's shoe, while she looks down with the ball in her hands and the Dude leans in to see.](pictures/line.webp "It's a toe.")
 
 (The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
@@ -952,6 +952,8 @@ It's late. They've turned the lights off over the far lanes. You've got one ball
 
 Listen to the floor for a second. There's that rumble. You threw a ball down there, and it's coming back, and in your whole life you've never once had to ask for it. There's no sign on the wall that says *please remember to return the balls.* Nobody's relying on anybody's good intentions. There's a machine under the floor, and it does it every time.
 
+![The Dude stands between two friends with a White Russian in one hand, and his other hand already rests on the ball that waits on the ball return, while his eyes are on his friend.](pictures/pin.webp "He didn't even ask.")
+
 That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he changes a file, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
 
 *Next release:*
@@ -1033,8 +1035,6 @@ You pick up the ball. It's the ugly one, the one nobody else wanted, and it's be
 It takes a long time to get down there.
 
 Behind you the Dude's on his stool, in front of a clean counter with one napkin on it. You don't turn around.
-
-![Seen from between the pins, a bowling ball rolls down the lane, people stand and watch it, and a man in a bathrobe sits at the bar with his back to them.](pictures/pin.webp "Any minute now.")
 
 "Hey," you say. "Where were we?"
 
