@@ -44,4 +44,47 @@ describe Book::Frame do
     expect(foot).to start_with('<nav id="status"')
     expect(foot).not_to include('>exit<')
   end
+
+  it 'loads from the address only the five pictures, with no click' do
+    files = %w[frame.html guide.css guide.js]
+    urls = files.flat_map do |f|
+      loads(f, File.read(File.join(page, f), encoding: 'UTF-8'))
+    end
+    expect((urls - files).uniq.sort).to eq(five.sort)
+  end
+
+  it 'holds no author_ picture in any file of the page' do
+    files = Dir[File.join(page, '*')]
+    expect(files.select { |f| File.binread(f).include?('author_') }).to be_empty
+  end
+
+  def five
+    %w[switch cover cover_face back_face cover_matrix].map do |n|
+      "https://xvcd.org/pictures/#{n}.webp"
+    end
+  end
+
+  def loads(file, text)
+    found = css(text) + markup(text) + srcsets(text)
+    file.end_with?('.js') ? found + js(text) : found
+  end
+
+  def css(text)
+    text.scan(%r{url\(\s*['"]?([^'")\s]+)}).flatten +
+      text.scan(%r{@import\s+(?:url\()?\s*['"]?([^'";)\s]+)}).flatten
+  end
+
+  def markup(text)
+    text.scan(%r{\b(?:src|poster)\s*=\s*["']([^"']*)}).flatten +
+      text.scan(%r{<link\b[^>]*\bhref\s*=\s*["']([^"']*)}).flatten
+  end
+
+  def srcsets(text)
+    text.scan(%r{\bsrcset\s*=\s*["']([^"']*)}).flatten
+      .flat_map { |set| set.split(',').map { |c| c.split.first } }
+  end
+
+  def js(text)
+    text.scan(%r{["'`](https?://[^"'`\s]*)}).flatten
+  end
 end

@@ -1986,21 +1986,9 @@ pre.look { display: none; }
   overflow: hidden;
   background: linear-gradient(115deg, #fbe7a8 0%, #d9b467 30%, #9a7230 50%, #d9b467 68%, #fbe7a8 88%, #d9b467 100%);
 }
-.byline span.coin::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url(https://xvcd.org/pictures/author_classic.webp) center / cover;
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
-}
 :root:not([data-theme="matrix"]) .byline span.coin {
   border-color: #1b1918;
   background: #1b1918;
-}
-:root:not([data-theme="matrix"]) .byline span.coin::before {
-  filter: none;
-  mix-blend-mode: normal;
 }
 #shell .avatar[aria-hidden="true"] {
   border-color: transparent;
