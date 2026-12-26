@@ -612,21 +612,20 @@ Do not send the next minion with the same job. Take what is left and give it a s
 
 ## Recap
 
-A summary keeps what seems important to whoever writes it.
+Recap saves your own words before a compact (next release). A compact replaces the conversation with a summary, and a summary can drop something that you asked for. Recap writes what you typed into the local of the dude, and the local is a file, so it stays.
 
-Minions make the compact come later. It still comes. Recap is for when it does (next release).
+It works in two steps:
 
-Just before the compact, `dude recap` takes what you typed since the last one and puts it in his local, word for word, in a section called New. It takes your words and leaves out what he said, which is most of the volume and which he can work out again. What you said you wanted, he can't work out from anywhere else.
-
-Then the compact happens, the talk becomes a summary, and as he comes back he's told where his local is and what to do with it:
+1. Just before the compact, `dude recap` takes each message that you typed since the last recap and adds it to the local, word for word, in a section with the name New. The answers of the dude are left out.
+2. Just after the compact, the dude is told where its local is and what to do with the new section:
 
 ```says
 Merge its New section into Todo and Rules, then empty it.
 ```
 
-So he goes through your sentences one at a time. When he's done, New is empty and the local is short again.
+After your next message, the dude puts each one where it belongs, and New is empty again until the next compact.
 
-You never type `dude recap` yourself. Something else has to run it.
+You do not type `dude recap` yourself. A hook runs it, and the next topic turns the hooks on.
 
 ## Hooks
 
