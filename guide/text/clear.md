@@ -100,19 +100,21 @@ Rental shoes are ugly and other people have been in them. Nobody cares, because 
 
 ## Yolo
 
-Claude wants to run the tests. Yes. Claude wants to edit a file. Yes. Claude wants to list a folder. Yes, yes, go. By the time it asks for something that matters, you've said yes thirty times and your finger answers without you.
-
-I don't think that counts as safety. You were asked and you weren't there. But taking the question away isn't safety either, and `dude yolo` takes the question away, so let's be clear about what it does before you run it. It starts this:
+`dude yolo` opens the agent view of Claude Code with the permission prompts turned off. The agent view is one screen for all your background sessions. The command runs this:
 
 ```
 claude agents --dangerously-skip-permissions
 ```
 
-The flag has the word in its name. With it, Claude stops asking permission for anything. It edits, deletes, installs and calls the network, and you hear about it afterwards, if you read the output. The people who make Claude Code say to use it only in an isolated container or a virtual machine, and they're right. That's the real protection. If you have one, run the rest of this book in there.
+By default, Claude asks before it edits a file or runs most commands. The sessions you start from this view don't ask. They can edit and delete files, install packages and use the network without waiting for you.
 
-If you don't, and you go ahead anyway, know what you're holding. Git protects your project, as long as you commit first, and better if you also push, because the history lives in the same folder as the code. Git does nothing for your other files. It does nothing for your keys, or for what goes out over the network. Those are protected by luck and by Claude being reasonable, and it usually is.
+Some checks stay on. If your Claude Code settings have deny rules, those still block, and ask rules still ask. Claude can also still stop to ask you a question about the work.
 
-So go to a project folder. Never your home folder, where everything you own is within reach. The best one has real code in it, all of it committed, because later on you'll send him looking through it. Pick one you wouldn't cry over. If you don't have one like that, make a new one:
+Use it when you want several sessions to work in the background without stopping at every step for your approval.
+
+Anthropic, who make Claude Code, say to use this mode only in a container or a virtual machine. Outside one, a session can reach what your user account can reach: your other files, your keys and the network. Git can bring back what you committed, but a session can change the `.git` folder too, so push your commits to have a copy somewhere else.
+
+Run it in a project folder with everything committed, never in your home folder. To make a new one:
 
 ```
 mkdir rug
@@ -121,15 +123,15 @@ git init
 git commit --allow-empty -m "before the dude"
 ```
 
-The last line is a commit with nothing in it, so there's a place to go back to. An empty folder works for now, but put some code in it before Chapter 4, or there'll be nothing to find. Then:
+The last line makes an empty commit, so there is a point to go back to. An empty folder is enough for now. In Chapter 4 you send a session to look through the code, so have some in there by then. Then:
 
 ```
 dude yolo
 ```
 
-Claude asks if you trust this folder. Then it shows you a disclaimer about what you're about to do, just once, so read it that one time. Say yes to both and you're in.
+The first time, Claude Code asks if you trust the folder and shows a disclaimer about this mode. Accept both and the agent view opens.
 
-You'll see a mostly empty screen with a place to type at. It doesn't look like the danger I just described. That's what bothers me about it a little, and it's why the warning came first.
+`dude yolo` doesn't change your permission settings. To start sessions with your normal permissions, open the view with `claude agents` instead.
 
 ## Agent view
 
