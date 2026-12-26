@@ -6,7 +6,7 @@ module Play
   class Inline
     def self.faults(file, release = 'book')
       text = File.read(file, encoding: 'UTF-8')
-      new(File.basename(file), text, entries(release)).faults
+      new(File.basename(file), text, entries(release), release: release).faults
     end
 
     def self.entries(release)
@@ -15,10 +15,11 @@ module Play
       end
     end
 
-    def initialize(name, text, entries, sandbox: Sandbox)
+    def initialize(name, text, entries, release: 'book', sandbox: Sandbox)
       @name = name
       @text = text
       @entries = entries
+      @release = release
       @sandbox = sandbox
     end
 
@@ -33,7 +34,7 @@ module Play
 
     def install(base)
       out, code = base.run(
-        format(Check::PLAN['install']['book'], Check::VERSIONS)
+        format(Check::PLAN['install'][@release], Check::VERSIONS)
       )
       raise "no gem to play on:\n#{out}" unless code.zero?
     end

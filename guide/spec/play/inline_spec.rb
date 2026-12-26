@@ -124,4 +124,24 @@ RSpec.describe Play::Inline do
 
     expect { faults }.to raise_error("no gem to play on:\nno gem")
   end
+
+  it 'installs the gem of the release it plays' do
+    gem = format(Play::Check::PLAN['install']['next'], Play::Check::VERSIONS)
+    answers[gem] = ['no gem', 1]
+    inline = described_class.new(
+      'clear.md', text, [entry], release: 'next', sandbox: sandbox
+    )
+
+    expect { inline.faults }.to raise_error("no gem to play on:\nno gem")
+  end
+
+  it 'passes the release of the file to the install' do
+    gem = format(Play::Check::PLAN['install']['next'], Play::Check::VERSIONS)
+    answers[gem] = ['no gem', 1]
+    allow(File).to receive(:read).and_return(text)
+    allow(Play::Sandbox).to receive(:open).and_yield(sandbox)
+
+    expect { described_class.faults('clear.md', 'next') }
+      .to raise_error("no gem to play on:\nno gem")
+  end
 end
