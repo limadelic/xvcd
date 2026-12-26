@@ -10,6 +10,12 @@ describe Play::Recorder do
     def tape(_command, session: nil) = [[10, text]]
   end
 
+  Local = Class.new(Fake) do
+    attr_reader :wrote
+
+    def here(path, text) = @wrote = [path, text]
+  end
+
   def marks(command: 'dude new')
     [{ 'number' => 5, 'topic' => 'New dude', 'command' => command }]
   end
@@ -53,5 +59,28 @@ describe Play::Recorder do
     expect(described_class.leaks?("x.rb:12:in `go'")).to be(true)
     expect(described_class.leaks?("token sk-abcdefghijkl")).to be(true)
     expect(described_class.leaks?("made: dude")).to be(false)
+  end
+
+  it 'prepares a mark with the local that the check prepares' do
+    fake = Local.new("x\n", 0)
+    described_class.new(fake, riley).call
+    local = Play::Check::PLAN['before']['dude local riley']['local']
+    expect(fake.wrote).to eq([Play::World::LOCAL, local])
+  end
+
+  it 'takes the riley in the session of the dude' do
+    fake = Local.new("- riley: ship the demo\n", 0)
+    tapes = described_class.new(fake, riley).call
+    expect(tapes['31'].first['pieces'])
+      .to eq([[10, "- riley: ship the demo\n"]])
+  end
+
+  def riley
+    [
+      {
+        'number' => 31, 'topic' => 'Local', 'command' => 'dude local riley',
+        'session' => 'dude', 'prepare' => 'dude local riley'
+      }
+    ]
   end
 end

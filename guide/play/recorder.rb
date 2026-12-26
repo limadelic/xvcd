@@ -22,6 +22,7 @@ module Play
     def initialize(sandbox, marks = YAML.load_file(MARKS))
       @sandbox = sandbox
       @marks = marks
+      @world = World.new(sandbox, nil, Check::PLAN.fetch('before'))
     end
 
     def call
@@ -33,6 +34,7 @@ module Play
 
     def record(mark)
       mark.fetch('before', []).each { prepare(_1) }
+      @world.prepare(nil, mark['prepare'])
       takes(mark)
     end
 

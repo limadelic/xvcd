@@ -5,7 +5,7 @@
       "command": "dude ls",
       "pieces": [
         [
-          215,
+          300,
           "\r\n"
         ]
       ]
@@ -17,7 +17,7 @@
       "command": "dude new",
       "pieces": [
         [
-          297,
+          275,
           "made: dude\r\n"
         ]
       ]
@@ -27,8 +27,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          197,
-          "  dude\r\n"
+          186,
+          "  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -39,8 +39,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          185,
-          "  dude\r\n"
+          183,
+          "  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -61,8 +61,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          189,
-          "  dude\r\n"
+          177,
+          "  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -83,8 +83,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          177,
-          "  dude\r\n"
+          175,
+          "  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -105,8 +105,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          184,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          225,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -127,8 +127,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          191,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          228,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -147,8 +147,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          182,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          181,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -167,8 +167,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          185,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          172,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -187,8 +187,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          195,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          182,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -209,8 +209,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          199,
-          "  \u001b[30;48;2;95;175;255mbackend\u001b[0m\r\n  dude\r\n"
+          178,
+          "  \u001b[30;48;2;95;175;255mbackend\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -231,8 +231,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          196,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          182,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -253,8 +253,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          182,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  \u001b[9mdude\u001b[0m\r\n"
+          185,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  \u001b[9mdude\u001b[0m\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -275,8 +275,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          207,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          211,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -287,7 +287,7 @@
       "command": "dude bar on",
       "pieces": [
         [
-          144,
+          146,
           "bar is on\r\n"
         ]
       ]
@@ -297,8 +297,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          185,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          179,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -309,7 +309,7 @@
       "command": "dude bar usage off",
       "pieces": [
         [
-          138,
+          133,
           "usage is off\r\n"
         ]
       ]
@@ -319,8 +319,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          186,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          184,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -329,7 +329,7 @@
       "command": "dude bar usage on",
       "pieces": [
         [
-          141,
+          136,
           "usage is on\r\n"
         ]
       ]
@@ -339,8 +339,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          184,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          177,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -351,7 +351,7 @@
       "command": "dude bar models off",
       "pieces": [
         [
-          132,
+          130,
           "models is off\r\n"
         ]
       ]
@@ -361,8 +361,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          182,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          178,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -373,7 +373,7 @@
       "command": "dude bar off",
       "pieces": [
         [
-          140,
+          133,
           "bar is off\r\n"
         ]
       ]
@@ -383,8 +383,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          183,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          198,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -393,7 +393,7 @@
       "command": "dude bar on",
       "pieces": [
         [
-          135,
+          203,
           "bar is on\r\n"
         ]
       ]
@@ -403,8 +403,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          192,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          236,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -413,7 +413,7 @@
       "command": "dude bar models on",
       "pieces": [
         [
-          140,
+          142,
           "models is on\r\n"
         ]
       ]
@@ -423,8 +423,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          182,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          181,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -435,7 +435,7 @@
       "command": "dude global",
       "pieces": [
         [
-          140,
+          142,
           "# Core rules\r\n\r\n- run the tests before a commit\r\n\r\n# Shortcuts\r\n\r\n- tldr: say it again in one line\r\n"
         ]
       ]
@@ -445,7 +445,7 @@
       "command": "dude global short",
       "pieces": [
         [
-          134,
+          138,
           "# Shortcuts\r\n\r\n- tldr: say it again in one line\r\n"
         ]
       ]
@@ -467,8 +467,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          180,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          184,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -487,8 +487,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          183,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          181,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }
@@ -499,8 +499,8 @@
       "command": "dude local riley",
       "pieces": [
         [
-          156,
-          "failed: no session\r\n"
+          138,
+          "## Riley\r\n\r\n- riley: ship the demo\r\n"
         ]
       ]
     }
@@ -518,7 +518,7 @@
       "command": "dude eli global",
       "pieces": [
         [
-          146,
+          140,
           "~/.claude/CLAUDE.md:7 Shortcuts mark * is not -\r\n"
         ]
       ]
@@ -552,8 +552,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          195,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          181,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     },
@@ -572,8 +572,8 @@
       "command": "dude ls",
       "pieces": [
         [
-          187,
-          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n"
+          182,
+          "  \u001b[30;48;2;95;175;255mapi\u001b[0m\r\n  dude\r\n  \u001b[1mweb\u001b[0m\r\n"
         ]
       ]
     }

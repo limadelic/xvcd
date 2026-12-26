@@ -32,38 +32,33 @@ describe 'a fixed line in a small window' do
     expect(style(400, 300, '12px')['fontSize']).to eq('')
   end
 
-  %w[clear].each do |version|
-    context "in #{version}.md" do
-      let(:html) do
-        file = File.expand_path("../../text/#{version}.md", __dir__)
-        Book::Pages.html(File.read(file).scan(/^```.*?^```/m).join("\n\n"))
-      end
+  context 'in clear.md' do
+    let(:html) do
+      file = File.expand_path('../../text/clear.md', __dir__)
+      Book::Pages.html(File.read(file).scan(/^```.*?^```/m).join("\n\n"))
+    end
 
-      def shown(start, width)
-        line = /<pre(?: class="(\w+)")?><code>#{Regexp.escape(start)}/
-        style(358, width, '', html.match(line)[1])
-      end
+    def shown(start, width)
+      line = /<pre(?: class="(\w+)")?><code>#{Regexp.escape(start)}/
+      style(358, width, '', html.match(line)[1])
+    end
 
-      shown_at = { 'clear' => ['Merge its New section', 547] }
-      start, width = shown_at.fetch(version)
+    it 'wraps the sentence in Recap in normal letters' do
+      expect(shown('Merge its New section', 547)).to eq(
+        'fontSize' => '', 'whiteSpace' => ''
+      )
+    end
 
-      it 'wraps the sentence in Recap in normal letters' do
-        expect(shown(start, width)).to eq(
-          'fontSize' => '', 'whiteSpace' => ''
-        )
-      end
+    it 'keeps the command in Yolo on one row, in smaller letters' do
+      expect(shown('claude agents --dangerously', 422)).to eq(
+        'fontSize' => '13.5px', 'whiteSpace' => ''
+      )
+    end
 
-      it 'keeps the command in Yolo on one row, in smaller letters' do
-        expect(shown('claude agents --dangerously', 422)).to eq(
-          'fontSize' => '13.5px', 'whiteSpace' => ''
-        )
-      end
-
-      it 'keeps the bar in Brain on one row, in smaller letters' do
-        expect(shown('🧠 ██▓▓▓░░░░ 🌞', 432)).to eq(
-          'fontSize' => '13.2px', 'whiteSpace' => ''
-        )
-      end
+    it 'keeps the bar in Brain on one row, in smaller letters' do
+      expect(shown('🧠 ██▓▓▓░░░░ 🌞', 432)).to eq(
+        'fontSize' => '13.2px', 'whiteSpace' => ''
+      )
     end
   end
 

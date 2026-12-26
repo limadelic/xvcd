@@ -5,6 +5,7 @@
 - number: 5
   topic: New dude
   command: dude new
+  prepare: dude new
 
 - number: 6
   topic: New dude
@@ -93,7 +94,8 @@
 - number: 31
   topic: Local
   command: dude local riley
-  exit: 1
+  session: dude
+  prepare: dude local riley
 
 - number: 32
   topic: Eli

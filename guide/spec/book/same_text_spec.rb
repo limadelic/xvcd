@@ -17,11 +17,13 @@ describe 'the two pages of the book, from one text' do
   let(:clear) { topics(pages['clear']) }
   let(:matrix) { topics(pages['matrix']) }
 
-  OPEN = '<section class="[^"]*pattern[^"]*" id="([^"]+)"[^>]*>'.freeze
-  SECTION = /#{OPEN}(.*?)<\/section>/m
+  def section
+    open = '<section class="[^"]*pattern[^"]*" id="([^"]+)"[^>]*>'
+    /#{open}(.*?)<\/section>/m
+  end
 
   def topics(html)
-    html.scan(SECTION).to_h { |id, body| [id, body] }
+    html.scan(section).to_h { |id, body| [id, body] }
   end
 
   def words(body)
