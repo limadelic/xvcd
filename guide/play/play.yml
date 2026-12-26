@@ -67,6 +67,11 @@ own:
 
 part: [matrix.md]
 
+quiet:
+  clear.md: ['dude eli global #2']
+  poignant.md: ['dude eli global #2']
+  matrix.md: ['dude eli global', 'dude eli global #3']
+
 prose:
   - shows: claude agents --dangerously-skip-permissions
     run: dude yolo

@@ -8,12 +8,9 @@ module Play
       @sandbox = sandbox
       @script = script
       @before = before
-      @seen = Hash.new(0)
     end
 
-    def prepare(step)
-      count = @seen[step.command] += 1
-      key = [step.command, ("##{count}" if count > 1)].compact.join(' ')
+    def prepare(step, key)
       @before.fetch(key, {}).each { |act, value| send(act, value, step) }
     end
 

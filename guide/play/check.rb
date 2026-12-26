@@ -1,5 +1,7 @@
 require 'yaml'
 require_relative 'faults'
+require_relative 'keys'
+require_relative 'quiet'
 require_relative 'sandbox'
 require_relative 'script'
 require_relative 'world'
@@ -24,10 +26,12 @@ module Play
 
     def faults
       install
-      (book + prose + eli + [last] + marks).compact
+      (book + quiet.faults(keys) + prose + eli + [last] + marks).compact
     end
 
     private
+
+    def quiet = Quiet.new(@name, PLAN['quiet'].fetch(@name, []))
 
     def install
       out, code = @sandbox.run(format(PLAN['install'][@release], VERSIONS))
@@ -48,29 +52,38 @@ module Play
       end
     end
 
+    def steps = @script.steps.reject { skip?(_1) }
+
+    def keys = Keys.of(steps)
+
     def book
-      steps = @script.steps.reject { skip?(_1) }
       raise "#{@name}: no commands" if steps.empty?
 
-      steps.map { play(_1) }
+      steps.zip(keys).map { play(*_1) }
     end
 
     def skip?(step)
       PLAN['skip'].fetch(step.topic, []).include?(step.command)
     end
 
-    def play(step)
-      @world.prepare(step)
+    def play(step, key)
+      @world.prepare(step, key)
       session = @sandbox.session('dude') if step.session
-      wrong = judge(step, *@sandbox.run(step.command, session: session))
+      out, code = @sandbox.run(step.command, session: session)
+      wrong = judge(step, quiet.include?(key), out, code)
       "#{@name}:#{step.line} #{step.topic}: `#{step.command}` #{wrong}" if wrong
     end
 
-    def judge(step, out, code)
+    def judge(step, quiet, out, code)
       return early(step, out) if early?(step)
+      return silent(out) if quiet
       return differ(step.shown, out) if step.shown
 
       "exits #{code}\n#{indent(out)}" unless code.zero?
+    end
+
+    def silent(out)
+      "differs\n  book: (nothing)\n  gem:\n#{indent(out)}" unless out.empty?
     end
 
     def early?(step) = !next? && PLAN['next'].include?(step.command)
