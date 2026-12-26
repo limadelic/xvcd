@@ -103,19 +103,19 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     end
   end
 
-  def stream(headers)
+  def stream(headers, body = 'rows=24&cols=80')
     chunks = Queue.new
-    [chunks, Thread.new { pour_run(headers, chunks) }]
+    [chunks, Thread.new { pour_run(headers, chunks, body) }]
   end
 
-  def run_request(headers)
+  def run_request(headers, body)
     Net::HTTPGenericRequest.new('POST', true, true, '/run', headers)
-      .tap { _1.body = 'rows=24&cols=80' }
+      .tap { _1.body = body }
   end
 
-  def pour_run(headers, chunks)
+  def pour_run(headers, chunks, body)
     Net::HTTP.start(url.host, url.port) do |http|
-      http.request(run_request(headers)) { |res| read_into(res, chunks) }
+      http.request(run_request(headers, body)) { |res| read_into(res, chunks) }
     end
   ensure
     chunks.close
@@ -324,6 +324,36 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     server.stop
     expect { server.prompt.send(:attach, [24, 80]) }
       .to raise_error(Xvcd::Reject) { |e| expect(e.status).to eq 410 }
+  end
+
+  it 'answers a living /run with no content and starts no shell' do
+    expect(ask('POST', '/run', shared, 'rows=24&cols=80&living=1').code)
+      .to eq '204'
+    expect(server.prompt.instance_variable_get(:@shell)).to be_nil
+  end
+
+  it 'answers a living /run with no content once the shell began its end' do
+    live = shell
+    live.send(:close_if, live.instance_variable_get(:@quiet))
+    expect(ask('POST', '/run', shared, 'rows=24&cols=80&living=1').code)
+      .to eq '204'
+  end
+
+  it 'streams a living shell at /run with the text it has' do
+    first, = stream(shared)
+    wait_for_shell
+    type_line("echo WORD-$((3+3))\r")
+    expect(collect(first, 'WORD-6')).to include 'WORD-6'
+    second, = stream(shared, 'rows=24&cols=80&living=1')
+    expect(collect(second, 'WORD-6')).to include 'WORD-6'
+  end
+
+  it 'refuses a living /run with no cookie or no key and starts no shell' do
+    living = 'rows=24&cols=80&living=1'
+    expect(ask('POST', '/run', origin, living).code).to eq '403'
+    no_key = origin.merge('Cookie' => cookie)
+    expect(ask('POST', '/run', no_key, living).code).to eq '403'
+    expect(server.prompt.instance_variable_get(:@shell)).to be_nil
   end
 
   it 'ends the shell when the server stops' do

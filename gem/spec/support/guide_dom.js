@@ -35,10 +35,12 @@ class Element {
     this.parent = null;
   }
   contains(it) { return it === this || this.children.some(kid => kid.contains?.(it)); }
-  cloneNode() { return Object.assign(new Element(this.tagName), { children: [...this.children], names: new Set(this.names) }); }
+  cloneNode() { return Object.assign(new Element(this.tagName), { children: [...this.children], names: new Set(this.names), dataset: { ...this.dataset } }); }
   descendants() { return this.children.flatMap(kid => (kid instanceof Element ? [kid, ...kid.descendants()] : [])); }
   matches(sel) {
     const cls = sel.match(/^\.([\w-]+)$/);
+    const data = sel.match(/^\[data-(\w+)\]$/);
+    if (data) return this.dataset[data[1]] !== undefined;
     return cls ? this.names.has(cls[1]) : this.tagName === sel.toUpperCase();
   }
   querySelectorAll(sel) { return this.descendants().filter(kid => kid.matches(sel)); }
@@ -50,7 +52,13 @@ class Element {
   removeAttribute() {}
   setAttribute() {}
   focus() { document.activeElement = this; }
-  after() {}
+  after(kid) {
+    if (!this.parent) return;
+    kid.remove();
+    const at = this.parent.children.indexOf(this) + 1;
+    kid.parent = this.parent;
+    this.parent.children.splice(at, 0, kid);
+  }
   before() {}
   replaceWith(next) {
     if (!this.parent) return;
