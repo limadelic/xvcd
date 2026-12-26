@@ -13,32 +13,44 @@ You do not have to know Claude Code well to start. You need a project of your ow
 
 ## The dude
 
-There's the dude, who is Claude Code with a name, some notes and a few habits. And there's `dude`, the command you type, which gives him all that.
+Two things have the name dude:
 
-You need Claude Code, installed, logged in and up to date (`claude update`), because the agent view, the screen we'll work from, needs a recent one. You also need Ruby, 3.3 or newer:
+- The dude is a Claude Code session with a name, its own notes and its own rules. You talk to it, and it does the work.
+- `dude` is a command that you type in the shell. It makes a dude, starts it, stops it and shows you what it uses.
+
+A plain Claude Code session has no name of its own and starts with no notes about its work. A dude keeps both, so you can stop it today and go on with it tomorrow.
+
+You need two things first. The first is Claude Code, installed and logged in. The agent view of Chapter 1 needs a recent version, so bring it up to date:
+
+```
+claude update
+```
+
+The second is Ruby, 3.3 or newer:
 
 ```
 ruby -v
 ```
 
-If you're on a Mac and never touched Ruby, the one that came with it is too old. Get a newer one with rbenv or Homebrew or whatever you already trust, open a new terminal, and run `ruby -v` again. Then:
+The Ruby that comes with a Mac is too old. Install a newer one, for example with Homebrew or rbenv, open a new terminal and run `ruby -v` again. Then install the command:
 
 ```
 gem install duder
 ```
 
-The gem is called `duder` and the command is `dude`.
+The gem has the name `duder`, and the command has the name `dude`.
 
-To leave, turn him off and uninstall him:
+To remove it, stop the dude, turn off the bar if you turned it on in Chapter 2, and uninstall the gem:
 
 ```
 dude off
+dude bar off
 gem uninstall duder
 ```
 
-With today's version, 0.2.6, the second line removes only the command. Whatever he put in place stays: the dudes and their files, and the bar from Chapter 2 if it's on, so run `dude bar off` first if you turned it on.
+This removes the command. The dudes and their files stay.
 
-The tidy way out comes in the next release. It's written and it works, but it isn't in 0.2.6, and I mark things like that (next release). With that one he takes his own things with him, along with any dude you made and never wrote anything for. Your settings, your rules and your sessions stay. Nothing gets deleted, either: it all moves to a temp folder, and he prints the path.
+When you remove the last version of duder on your computer, the uninstall also takes out what the command put in place, and each dude whose local you never changed (next release). Your rules and your sessions stay. In your Claude Code settings, only the lines of `dude` go out, and a copy of the file is made first. Nothing is deleted: it all moves to a temp folder, and you see the path.
 
 ## Extreme vibe coding
 
