@@ -701,6 +701,7 @@ function termSize(post, term, fit) {
   let last = '';
   let line = Promise.resolve();
   return () => {
+    if (!term.element?.offsetParent) return;
     fit.fit();
     const { rows, cols } = term;
     if (last === `${rows} ${cols}`) return;
@@ -758,9 +759,11 @@ function termWire(post, { term, size }, lost) {
   const quiet = termQuiet(fit);
   term.onData(keys.add);
   addEventListener('resize', quiet.later);
+  document.addEventListener('themed', fit);
   fit();
   const close = () => {
     removeEventListener('resize', quiet.later);
+    document.removeEventListener('themed', fit);
     quiet.stop();
     keys.stop();
     term.dispose();
@@ -1301,6 +1304,7 @@ try {
       if (id && address && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
     log.append(entry);
+    shown = location.hash;
     if (command === 'home') tell();
     while (log.children.length > 30) log.firstChild.remove();
     draw();
@@ -1356,6 +1360,17 @@ try {
   }
 
   let woken = false;
+  let shown = null;
+  let place = 0;
+  screen.addEventListener('scroll', () => {
+    if (on()) place = screen.scrollTop;
+  });
+
+  function resume() {
+    const first = runFor(location.hash.slice(1));
+    if (location.hash !== shown && first !== 'home') return run(first, false);
+    screen.scrollTop = place;
+  }
 
   function wake(then) {
     const lines = ['Wake up, dude...', 'The shell has you.', 'Follow the white russian.'];
@@ -1389,6 +1404,7 @@ try {
 
   function start() {
     if (!on()) return;
+    if (log.querySelector('.live_shell')) return resume();
     log.replaceChildren();
     here = null;
     const first = runFor(location.hash.slice(1));
