@@ -1,0 +1,33 @@
+name: Image
+
+on:
+  push:
+    branches: [main, wip]
+    paths: ['gem/**', 'docker/**', '.github/workflows/image.yml']
+  pull_request:
+    paths: ['gem/**', 'docker/**', '.github/workflows/image.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+      - run: docker build -f docker/Dockerfile -t xvcd .
+      - run: gem install rspec
+      - run: rspec docker/spec
+        env:
+          IMAGE: xvcd

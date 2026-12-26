@@ -1,0 +1,8 @@
+*
+!gem
+!docker
+docker/*
+!docker/start.rb
+gem/vendor
+gem/spec
+gem/features
