@@ -7,8 +7,18 @@ module StandIns
     #!/bin/sh
     printf '%s' "$1" > "$(dirname "$0")/opened"
   SH
-
-  OPENERS = %w[open xdg-open]
+  CLAUDE = <<~'SH'
+    #!/bin/sh
+    echo claude-up
+    sleep 30
+  SH
+  DUDE = <<~'SH'
+    #!/bin/sh
+    echo "$*"
+  SH
+  STANDS = {
+    'open' => OPEN, 'xdg-open' => OPEN, 'claude' => CLAUDE, 'dude' => DUDE
+  }.freeze
 
   FLUSHING = <<~RUBY
     #!#{RbConfig.ruby}
@@ -28,33 +38,33 @@ module StandIns
   end
 
   def self.open_in(folder)
-    OPENERS.each { write_opener(folder, _1) }
+    STANDS.each { |name, text| write_stand(folder, name, text) }
     folder
   end
 
-  def self.write_opener(folder, name)
+  def self.write_stand(folder, name, text)
     file = File.join(folder, name)
-    File.write(file, OPEN)
+    File.write(file, text)
     File.chmod(0o755, file)
   end
 
   def self.guard!(path = ENV.fetch('PATH'))
     dirs = path.split(File::PATH_SEPARATOR)
-    OPENERS.each { check_first(dirs, _1) }
+    STANDS.each { |name, text| check_first(dirs, name, text) }
   end
 
-  def self.check_first(dirs, name)
+  def self.check_first(dirs, name, text)
     first = dirs.map { File.join(_1, name) }.find { File.file?(_1) }
-    return if first && File.read(first) == OPEN
+    return if first && File.read(first) == text
 
-    raise 'no false open first in PATH'
+    raise 'no stand-in first in PATH'
   end
 
-  def self.env(home, stand, url)
-    path = "#{stand}:#{ENV.fetch('PATH')}"
-    guard!(path)
+  def self.env(home, stand, url, path = nil)
+    full = "#{stand}:#{ENV.fetch('PATH')}"
+    guard!(full)
     {
-      'HOME' => home, 'SHELL' => '/bin/sh', 'PATH' => path,
+      'HOME' => home, 'SHELL' => '/bin/sh', 'PATH' => path || full,
       'RUBYOPT' => "-r#{stub(url)}"
     }
   end
