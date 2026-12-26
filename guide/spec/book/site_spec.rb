@@ -22,7 +22,7 @@ describe Book::Site do
       'index.html', 'poignant.html', 'matrix.html', 'dude_clear_180.png',
       'favicon.ico', 'clear.webmanifest', 'poignant.webmanifest',
       'matrix.webmanifest', 'guide', 'apple-touch-icon.png',
-      'apple-touch-icon-precomposed.png'
+      'apple-touch-icon-precomposed.png', 'pictures'
     )
   end
 

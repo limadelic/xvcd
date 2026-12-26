@@ -37,6 +37,7 @@ module Book
         File.join(@root, "text", version.text)
       end
       Pictures.new(@root).copy(@output, texts)
+      Pictures.new(@root).theme(@output)
     end
 
     def page(version)
