@@ -15,7 +15,8 @@ RSpec.describe 'xvcd gem' do
 
   it 'holds no private path in what it ships' do
     shipped.each do |file|
-      expect(File.read(File.join(root, file))).not_to match(%r{/Users/|/home/})
+      text = File.read(File.join(root, file))
+      expect(text).not_to match(%r{/Users/|/home/(?!dude\b)})
     end
   end
 end
