@@ -105,35 +105,38 @@ The first time, Claude Code asks if you trust the folder and shows a disclaimer 
 
 ## Agent view
 
-It's called the agent view, and it's part of Claude Code. Every session is a row, and you can see from here which one needs you.
+The agent view is part of Claude Code. It shows all your background sessions on one screen, one row for each: what is running, what needs your input and what is done. Use it when you have several separate tasks that Claude can work on without you watching each step.
 
-Type this and press Enter:
+To start a session, type what you want and press Enter:
 
+```says
+write a haiku about rain
 ```
-write a haiku about bowling
-```
 
-A row appears. The rows sit in groups: Needs input, Working, Completed. Needs input is the one to look at when you come back.
+A new row appears. The session works in the folder where you opened the view.
 
-Now move to the row and press Enter. You're inside the session, an ordinary Claude conversation, and there's your haiku.
+The rows are in groups. Needs input means that Claude waits for something only you can give. Working means that it is busy. Completed holds the sessions that finished, failed or were stopped. Look at Needs input first.
 
-While you're in there, give the session a name and a color, one line at a time:
+Move to a row with the arrow keys and press Enter to open the session. It is a normal Claude conversation, and the haiku is in it. Give the session a name and a color, one line at a time:
 
 ```
 /rename web
 /color blue
 ```
 
-To get out, make sure the prompt is empty and press the left arrow. You're back with the rows, and the blue one says web.
+To go back to the rows, press the left arrow when the prompt is empty. The session goes on.
 
-- Space on a row lets you peek without going in, and you can reply from there.
-- Ctrl+S groups the rows by folder instead. It remembers, so press it once.
-- `?` shows all the keys.
-- Esc closes the view. The sessions go on without you.
+- Space shows the last output of a row without opening it, and you can reply from there.
+- Ctrl+S groups the rows by folder. Claude Code remembers the choice.
+- Ctrl+X stops a session. Ctrl+X again within two seconds deletes it from the list.
+- `?` shows the keys.
+- Esc closes the view.
 
-One warning. Two sessions in the same folder can edit the same file at the same time, and neither will know about the other. For now, let one of them touch the code.
+The sessions don't need the view or the terminal. They go on when you close either one. If the computer sleeps, they go on when it wakes. They stop when it shuts down.
 
-Press Esc. You want the shell for the next part.
+Two things to watch for. In a git repository, Claude moves a session to its own copy of the project, a worktree under `.claude/worktrees/`, before it edits files. In a folder without git, all sessions edit the same files, so don't give two of them work on the same file. And each session uses your subscription limit: ten at once use it about ten times as fast as one.
+
+Press Esc now. The next commands are for the shell.
 
 ## New dude
 
