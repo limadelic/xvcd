@@ -119,23 +119,19 @@ When a command does not run in the guide, the guide says so, and nothing changes
 
 ## Yolo
 
-`dude yolo` opens the agent view of Claude Code with the permission prompts turned off. The agent view is one screen for all your background sessions. The command runs this:
+This is the red pill. Take it, and the book goes on. The blue pill isn't in this book.
+
+`dude yolo` opens the agent view of Claude Code with the permission prompts turned off. It's one word for this:
 
 ```
 claude agents --dangerously-skip-permissions
 ```
 
-By default, Claude asks before it edits a file or runs most commands. The sessions you start from this view don't ask. They can edit and delete files, install packages and use the network without waiting for you.
+The agent view is one screen for all your background sessions. With the prompts off, a session doesn't stop to ask before it edits a file or runs a command. It goes on until the work is done, or until it has a question about the work. You give it the job, and the vibes flow.
 
-Some checks stay on. If your Claude Code settings have deny rules, those still block, and ask rules still ask. Claude can also still stop to ask you a question about the work.
+That's why yolo is a must here. A dude works the same way: `dude new` starts each dude with the prompts off, so a dude that it starts doesn't stop to wait for a yes.
 
-Use it when you want several sessions to work in the background without stopping at every step for your approval.
-
-Anthropic, who make Claude Code, say to use this mode only in a container or a virtual machine. You can follow this guide inside one of them. On your own computer, the risk is the one described here. If you don't want that risk, type `claude agents` wherever the guide says `dude yolo`, and answer the prompts.
-
-Outside a container or a virtual machine, a session can reach what your user account can reach: your other files, your keys and the network. Git can bring back what you committed, but a session can change the `.git` folder too, so push your commits to have a copy somewhere else. The demo folder below has nothing to lose, so it needs no copy.
-
-Run it in a project folder with everything committed, never in your home folder itself; a new folder inside it is fine. This makes the folder `demo` inside the folder where your terminal is, and moves you into it:
+Make a folder for the guide:
 
 ```
 mkdir demo
@@ -144,15 +140,13 @@ git init
 git commit --allow-empty -m "first commit"
 ```
 
-The last line makes an empty commit, so there is a point to go back to. An empty folder is enough for now. Then:
+The last line gives the repository its first commit. Then:
 
 ```
 dude yolo
 ```
 
-The first time, Claude Code asks if you trust the folder and shows a disclaimer about this mode. Accept both and the agent view opens.
-
-`dude yolo` doesn't change your permission settings. To start sessions with your normal permissions, open the view with `claude agents` instead.
+The first time, Claude Code shows two screens of its own: it asks if you trust the folder, and if you accept the mode with no prompts. Accept both, and the agent view opens.
 
 ## Agent view
 
@@ -205,7 +199,7 @@ made: dude
 
 You gave no name, so this one is called `dude`. It is running now, in the folder where you made it.
 
-A dude starts with the permission prompts turned off, the same as a session from `dude yolo`. What that topic says about containers, your files and your keys is true here too.
+A dude starts with the permission prompts turned off, the same as a session from `dude yolo`.
 
 The command also makes two files in `.claude/dudes/dude/` in your project. `CLAUDE.md` says who it is: `You are dude.` `CLAUDE.local.md` is for what it must remember, such as its current work and its rules. Claude gets both when the dude is made. They are files, so what is in them stays when a long conversation is cut down to a summary.
 

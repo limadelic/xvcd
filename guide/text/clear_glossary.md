@@ -80,4 +80,4 @@ The section of the local for the other work, after the riley. [[Local]]
 Extreme Programming, a way to write software with tests, small steps and frequent feedback. [[Extreme vibe coding]]
 
 ### Yolo
-`dude yolo` starts Claude with no permission questions. Anthropic says to use it only in a container or a virtual machine. Commit and push your work first. [[Yolo]]
+`dude yolo` opens the agent view of Claude Code with the permission prompts turned off. The whole book runs on it. [[Yolo]]
