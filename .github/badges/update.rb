@@ -4,13 +4,20 @@ module Badges
     GEM = '.github/workflows/gem.yml'.freeze
     SPECS = [
       {
-        label: 'guide', job: 'book', artifact: 'rspec-guide', path: GUIDE
+        label: 'guide', job: 'book', artifact: 'rspec-guide', path: GUIDE,
+        file: 'rspec.json', counts: Examples
       },
       {
-        label: 'gem 4.0', job: 'gem (4.0)', artifact: 'rspec-gem-4.0', path: GEM
+        label: 'gem 4.0', job: 'gem (4.0)', artifact: 'rspec-gem-4.0',
+        path: GEM, file: 'rspec.json', counts: Examples
       },
       {
-        label: 'gem 3.3', job: 'gem (3.3)', artifact: 'rspec-gem-3.3', path: GEM
+        label: 'gem 3.3', job: 'gem (3.3)', artifact: 'rspec-gem-3.3',
+        path: GEM, file: 'rspec.json', counts: Examples
+      },
+      {
+        label: 'cukes', job: 'gem (4.0)', artifact: 'cukes-gem-4.0',
+        path: GEM, file: 'cucumber.json', counts: Scenarios
       }
     ].freeze
 

@@ -24,13 +24,15 @@ module Badges
 
     def message
       return 'running' unless finished?
-      return "#{passed}/#{total}" if counted?
+      return "#{counts.passed}/#{counts.total}" if counted?
+      return 'no result' if succeeded?
 
-      succeeded? ? 'passed' : 'failed'
+      'failed'
     end
 
     def color
       return 'lightgrey' unless finished?
+      return 'lightgrey' if succeeded? && !counted?
 
       succeeded? ? 'green' : 'red'
     end
@@ -44,25 +46,19 @@ module Badges
     end
 
     def counted?
-      report && total.positive?
+      report && counts.total.positive?
     end
 
-    def passed
-      total - summary.fetch('failure_count') - summary.fetch('pending_count')
-    end
-
-    def total
-      summary.fetch('example_count')
-    end
-
-    def summary
-      report.fetch('summary')
+    def counts
+      @counts ||= @spec.fetch(:counts).new(report)
     end
 
     def report
       return @report if defined?(@report)
 
-      @report = artifact && @github.result(artifact.fetch('id'))
+      @report = artifact && @github.result(
+        artifact.fetch('id'), @spec.fetch(:file)
+      )
     end
 
     def job

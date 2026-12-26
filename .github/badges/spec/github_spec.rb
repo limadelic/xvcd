@@ -7,6 +7,7 @@ class GithubSpec
     let(:replies) { {} }
     let(:github) { described_class.new('o/r', 'secret') }
     let(:unzip) { ['{"summary":{}}', double(success?: true)] }
+    let(:warning) { "artifact 9: cucumber.json is missing or not JSON\n" }
 
     before do
       allow(Net::HTTP).to receive(:start) do |host, *, &block|
@@ -31,6 +32,12 @@ class GithubSpec
       "/repos/o/r/actions/artifacts/#{id}/zip"
     end
 
+    def stub_zip(id)
+      location = { 'location' => 'https://blob.example/z' }
+      replies[zip(id)] = reply(Net::HTTPFound, '302', '', location)
+      replies['/z'] = reply(Net::HTTPOK, '200', 'zip')
+    end
+
     it 'sends the token to the api' do
       replies['/repos/o/r/pulls/1'] = reply(Net::HTTPOK, '200', '{}')
       github.get('pulls/1')
@@ -38,19 +45,53 @@ class GithubSpec
     end
 
     it 'follows an artifact redirect without the token' do
-      location = { 'location' => 'https://blob.example/z' }
-      replies[zip(9)] = reply(Net::HTTPFound, '302', '', location)
-      replies['/z'] = reply(Net::HTTPOK, '200', 'zip')
-      github.result(9)
+      stub_zip(9)
+      github.result(9, 'rspec.json')
       host, req = calls.last
       expect(host).to eq('blob.example')
       expect(req['Authorization']).to be_nil
     end
 
+    it 'reads the named file out of the zip' do
+      stub_zip(9)
+      github.result(9, 'cucumber.json')
+      expect(Open3).to have_received(:capture2)
+        .with('unzip', '-p', anything, 'cucumber.json')
+    end
+
+    it 'gives no result when the zip has no such file' do
+      stub_zip(9)
+      allow(Open3).to receive(:capture2)
+        .and_return(['', double(success?: false)])
+      expect(github.result(9, 'cucumber.json')).to be_nil
+    end
+
+    it 'gives no result when the file is not JSON' do
+      stub_zip(9)
+      broken = ['{"broken', double(success?: true)]
+      allow(Open3).to receive(:capture2).and_return(broken)
+      expect(github.result(9, 'cucumber.json')).to be_nil
+    end
+
+    it 'warns with the artifact id and file name when the zip has no such file' do
+      stub_zip(9)
+      allow(Open3).to receive(:capture2)
+        .and_return(['', double(success?: false)])
+      expect { github.result(9, 'cucumber.json') }.to output(warning).to_stderr
+    end
+
+    it 'warns with the artifact id and file name when the file is not JSON' do
+      stub_zip(9)
+      broken = ['{"broken', double(success?: true)]
+      allow(Open3).to receive(:capture2).and_return(broken)
+      expect { github.result(9, 'cucumber.json') }.to output(warning).to_stderr
+    end
+
     it 'refuses an artifact link that is not https' do
       location = { 'location' => 'http://blob.example/z' }
       replies[zip(9)] = reply(Net::HTTPFound, '302', '', location)
-      expect { github.result(9) }.to raise_error(Badges::Github::Error)
+      expect { github.result(9, 'rspec.json') }
+        .to raise_error(Badges::Github::Error)
     end
 
     it 'pages a list of 100 and asks for the next page' do

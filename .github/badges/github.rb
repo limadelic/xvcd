@@ -36,23 +36,33 @@ module Badges
       request(Net::HTTP::Patch, api(path), JSON.generate(data))
     end
 
-    def result(id)
+    def result(id, file)
       location = request(Net::HTTP::Get, api("actions/artifacts/#{id}/zip"))
-      extract(request(Net::HTTP::Get, URI(location['location'].to_s)).body)
+      zip = request(Net::HTTP::Get, URI(location['location'].to_s)).body
+      extract(zip, id, file)
     end
 
     private
 
-    def extract(zip)
+    def extract(zip, id, file)
       Dir.mktmpdir do |dir|
         path = File.join(dir, 'result.zip')
         File.binwrite(path, zip)
-        parse(*Open3.capture2('unzip', '-p', path, 'rspec.json'))
+        parse(*Open3.capture2('unzip', '-p', path, file), id, file)
       end
     end
 
-    def parse(out, status)
-      status.success? ? JSON.parse(out) : nil
+    def parse(out, status, id, file)
+      return JSON.parse(out) if status.success?
+
+      unreadable(id, file)
+    rescue JSON::ParserError
+      unreadable(id, file)
+    end
+
+    def unreadable(id, file)
+      warn "artifact #{id}: #{file} is missing or not JSON"
+      nil
     end
 
     def api(path)

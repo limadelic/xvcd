@@ -18,7 +18,7 @@ class FakeGithub
     @patched = [path, data]
   end
 
-  def result(id)
+  def result(id, _file)
     @results[id]
   end
 end

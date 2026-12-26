@@ -3,6 +3,8 @@ require_relative '../github'
 require_relative '../runs'
 require_relative '../badge'
 require_relative '../block'
+require_relative '../examples'
+require_relative '../scenarios'
 require_relative '../update'
 
 class UpdateSpec
@@ -33,7 +35,8 @@ class UpdateSpec
     let(:artifacts) do
       {
         'artifacts' => [
-          { 'id' => 9, 'name' => 'rspec-gem-4.0', 'created_at' => 'x' }
+          { 'id' => 9, 'name' => 'rspec-gem-4.0', 'created_at' => 'x' },
+          { 'id' => 10, 'name' => 'cukes-gem-4.0', 'created_at' => 'x' }
         ]
       }
     end
@@ -55,7 +58,13 @@ class UpdateSpec
         }
       }
     end
-    let(:results) { { 9 => summary } }
+    let(:scenario) do
+      { 'type' => 'scenario', 'before' => [], 'after' => [],
+        'steps' => [{ 'result' => { 'status' => 'passed' } }] }
+    end
+    let(:results) do
+      { 9 => summary, 10 => [{ 'elements' => [scenario] }] }
+    end
     let(:github) { FakeGithub.new(routes, results) }
 
     def call
@@ -86,6 +95,10 @@ class UpdateSpec
 
     it 'shows passed of total for a gem job with a report' do
       expect(body).to include('label=gem+4.0&message=1%2F2&color=green')
+    end
+
+    it 'shows passed of total for cucumber scenarios of the gem job' do
+      expect(body).to include('label=cukes&message=1%2F1&color=green')
     end
 
     it 'shows failed in red when the job has no result' do

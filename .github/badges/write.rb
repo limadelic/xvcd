@@ -2,6 +2,8 @@ require_relative 'github'
 require_relative 'runs'
 require_relative 'badge'
 require_relative 'block'
+require_relative 'examples'
+require_relative 'scenarios'
 require_relative 'update'
 
 module Badges
