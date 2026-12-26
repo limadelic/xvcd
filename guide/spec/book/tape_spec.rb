@@ -55,16 +55,16 @@ describe 'the tape play rule' do
       [['dude rm', 'dude ls'], '15'],
     'rm, -rm, ls plays the ls after -rm' =>
       [['dude rm', 'dude -rm', 'dude ls'], '16'],
-    'walter off twice plays its one take' =>
-      [['dude walter off', 'dude walter off'], '12'],
-    'on walter, ls plays the ls after it' =>
-      [['dude on walter', 'dude ls'], '12'],
-    'new walter color blue plays mark 11' =>
-      [['dude new walter color blue'], '11'],
+    'api off twice plays its one take' =>
+      [['dude api off', 'dude api off'], '12'],
+    'on api, ls plays the ls after it' =>
+      [['dude on api', 'dude ls'], '12'],
+    'new api color blue plays mark 11' =>
+      [['dude new api color blue'], '11'],
     'more than one space counts as one' =>
       [['dude  ls'], '6'],
     'a command with no take after the place plays the last one before' =>
-      [['dude walter off', 'dude new'], '5'],
+      [['dude api off', 'dude new'], '5'],
     'a command plays its own take, not the ls after it' =>
       [['dude new', 'dude new'], '5'],
     'a command with no take plays nothing' =>

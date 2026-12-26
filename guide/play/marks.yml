@@ -20,23 +20,23 @@
 
 - number: 11
   topic: New dude
-  command: dude new walter color blue
+  command: dude new api color blue
 
 - number: 12
   topic: New dude
   command: |
-    dude walter off
-    dude walter on
-    dude off walter
-    dude on walter
+    dude api off
+    dude api on
+    dude off api
+    dude on api
 
 - number: 13
   topic: New dude
-  command: dude walter mv smokey
+  command: dude api mv backend
 
 - number: 14
   topic: New dude
-  command: dude smokey mv walter
+  command: dude backend mv api
 
 - number: 15
   topic: New dude

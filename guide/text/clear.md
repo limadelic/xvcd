@@ -120,11 +120,11 @@ Now move to the row and press Enter. You're inside the session, an ordinary Clau
 While you're in there, give the session a name and a color, one line at a time:
 
 ```
-/rename donny
+/rename web
 /color blue
 ```
 
-To get out, make sure the prompt is empty and press the left arrow. You're back with the rows, and the blue one says donny.
+To get out, make sure the prompt is empty and press the left arrow. You're back with the rows, and the blue one says web.
 
 - Space on a row lets you peek without going in, and you can reply from there.
 - Ctrl+S groups the rows by folder instead. It remembers, so press it once.
@@ -157,10 +157,10 @@ dude ls
 
 ```
   dude
-  donny
+  web
 ```
 
-The list shows your Claude sessions too, so Donny's on it. That doesn't make him a dude. He has no files, only the conversation.
+The list shows your Claude sessions too, so web's on it. That doesn't make him a dude. He has no files, only the conversation.
 
 To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
 
@@ -190,34 +190,34 @@ on: dude
 
 Go back in with `dude yolo`, open his row again and ask him what you lost.
 
-Make Walter:
+Make api:
 
 ```
-dude new walter color blue
-```
-
-```
-made: walter
-```
-
-Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. `dude off walter` works too, if that's how it comes out. If you got the name wrong, change it:
-
-```
-dude walter mv smokey
+dude new api color blue
 ```
 
 ```
-walter is smokey now
+made: api
+```
+
+Nobody owns a color here. Commands for api need his name: `dude api off` turns him off, and `dude api on` wakes him up. `dude off api` works too, if that's how it comes out. If you got the name wrong, change it:
+
+```
+dude api mv backend
+```
+
+```
+api is backend now
 ```
 
 It's the same dude, with the same conversation and the same color.
 
 ```
-dude smokey mv walter
+dude backend mv api
 ```
 
 ```
-smokey is walter now
+backend is api now
 ```
 
 And when you're done with somebody, there's `rm`. Try it on the dude himself, and don't stop halfway, because the command after it brings him back:
@@ -240,7 +240,7 @@ dude -rm
 back: dude
 ```
 
-With a name, like `dude rm walter`, it's Walter who goes, and `dude walter rm` is the same. Careful with the short one.
+With a name, like `dude rm api`, it's api who goes, and `dude api rm` is the same. Careful with the short one.
 
 # Chapter 2: Bar
 

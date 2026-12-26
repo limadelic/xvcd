@@ -123,11 +123,11 @@ Move to the row and press Enter. Now you're inside the session, an ordinary Clau
 While you're in there, give the session a name and a color, one line at a time:
 
 ```
-> /rename donny
+> /rename web
 > /color blue
 ```
 
-To get out, make sure the prompt is empty and press the left arrow. You're back with the rows, and the blue one says donny. And he didn't stop because you left.
+To get out, make sure the prompt is empty and press the left arrow. You're back with the rows, and the blue one says web. And he didn't stop because you left.
 
 A few more keys:
 
@@ -163,10 +163,10 @@ dude:~$ dude ls
 ```
 you$ dude ls
   dude
-  donny
+  web
 ```
 
-It lists your Claude sessions too, so Donny's on it. That doesn't make him a dude. He has no files, only the conversation.
+It lists your Claude sessions too, so web's on it. That doesn't make him a dude. He has no files, only the conversation.
 
 To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter.
 
@@ -188,27 +188,27 @@ on: dude
 
 Go back in with `dude yolo`, open his row again.
 
-Make Walter:
+Make api:
 
 ```
-dude:~$ dude new walter color blue
-made: walter
+dude:~$ dude new api color blue
+made: api
 ```
 
-Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. `dude off walter` works too.
+Nobody owns a color here. Commands for api need his name: `dude api off` turns him off, and `dude api on` wakes him up. `dude off api` works too.
 
 If you got the name wrong, change it:
 
 ```
-dude:~$ dude walter mv smokey
-walter is smokey now
+dude:~$ dude api mv backend
+api is backend now
 ```
 
 It's the same dude, with the same conversation and the same color.
 
 ```
-dude:~$ dude smokey mv walter
-smokey is walter now
+dude:~$ dude backend mv api
+backend is api now
 ```
 
 And when you're done with somebody:
@@ -227,7 +227,7 @@ dude:~$ dude -rm
 back: dude
 ```
 
-With a name, like `dude rm walter`, it's Walter who goes, and `dude walter rm` is the same. Careful with the short one.
+With a name, like `dude rm api`, it's api who goes, and `dude api rm` is the same. Careful with the short one.
 
 ```
 dude:~$ next
@@ -453,7 +453,7 @@ He writes it down in his own words, more or less like this:
 
 ## Rules
 
-- drink: white russian
+- tests: run them before a push
 ```
 
 To check what he really wrote, ask from inside his session, with `!` in front, so that it runs as a command and doesn't go to him as talk:
@@ -608,7 +608,7 @@ And if he wants to stand at the door until it's back:
 send the minion in the background
 ```
 
-He doesn't get one quick look at your code for himself. His own local he can still read and write himself. The hook holds every dude you have, Donny too, and the minions they send. A plain `claude` it leaves alone.
+He doesn't get one quick look at your code for himself. His own local he can still read and write himself. The hook holds every dude you have, web too, and the minions they send. A plain `claude` it leaves alone.
 
 It's not a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit.
 

@@ -27,7 +27,7 @@ next:
 
 before:
   dude new:
-    run: claude --name donny
+    run: claude --name web
   dude global:
     file: '# Core rules'
     swap: ['* tldr', '- tldr']
@@ -43,7 +43,7 @@ before:
 
         ## Rules
 
-        - drink: white russian
+        - tests: run them before a push
   dude eli global:
     swap: ['- tldr', '* tldr']
   'dude eli global #2':
@@ -55,7 +55,7 @@ own:
   matrix.md:
     dude new: {}
     'dude ls #2':
-      run: claude --name donny
+      run: claude --name web
     dude eli global: {}
     'dude eli global #2':
       swap: ['- tldr', '* tldr']

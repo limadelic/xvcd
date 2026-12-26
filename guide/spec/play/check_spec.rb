@@ -45,10 +45,10 @@ describe Play::Check do
     ]
   end
 
-  it 'makes donny when the text makes him' do
+  it 'makes web when the text makes him' do
     faults('matrix.md', "## New\n```\ndude new\ndude ls\ndude ls\n```\n")
     expect(sandbox.ran[1..4])
-      .to eq ['dude new', 'dude ls', 'claude --name donny', 'dude ls']
+      .to eq ['dude new', 'dude ls', 'claude --name web', 'dude ls']
   end
 
   it 'wants every quiet step of its text' do

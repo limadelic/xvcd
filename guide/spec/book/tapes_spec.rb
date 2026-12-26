@@ -10,7 +10,7 @@ describe Book::Tapes do
   end
 
   it 'keeps the marks of the topics that the text has' do
-    expect(marks(['New dude'])).to eq(%w[5 6 8 9 11 12 13 14 15 16])
+    expect(marks(['New dude'])).to eq(%w[0 5 6 8 9 11 12 13 14 15 16])
   end
 
   it 'keeps no mark when the text has none of the topics' do
@@ -19,7 +19,7 @@ describe Book::Tapes do
 
   it 'is a json script for the page' do
     expect(described_class.new(file, ['New dude']).html).to start_with(
-      '<script type="application/json" id="tapes">{"5":'
+      '<script type="application/json" id="tapes">{"0":'
     )
   end
 end
