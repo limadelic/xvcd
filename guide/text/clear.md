@@ -32,7 +32,16 @@ The second is Ruby, 3.3 or newer:
 ruby -v
 ```
 
-The Ruby that comes with a Mac is too old. Install a newer one, for example with Homebrew or rbenv, open a new terminal and run `ruby -v` again. Then install the command:
+The Ruby that comes with a Mac is too old. To install a newer one with Homebrew (https://brew.sh), type these in the shell, one at a time:
+
+1. `brew install rbenv`
+2. `rbenv init`, and then open a new terminal.
+3. `rbenv install -l`, to see the versions. Take the one that starts with 3.4, and use its number in the next two lines.
+4. `rbenv install 3.4.13`
+5. `rbenv global 3.4.13`
+6. `ruby -v`, to see that the new one is in use.
+
+Then install the command:
 
 ```
 gem install duder
@@ -50,7 +59,7 @@ gem uninstall duder
 
 This removes the command. The dudes and their files stay.
 
-When you remove the last version of duder on your computer, the uninstall also takes out what the command put in place, and each dude whose local you never changed (next release). Your rules and your sessions stay. In your Claude Code settings, only the lines of `dude` go out, and a copy of the file is made first. Nothing is deleted: it all moves to a temp folder, and you see the path.
+When you remove the last version of duder on your computer, the uninstall also takes out what the command put in place, and each stopped dude whose files are still as `dude new` made them (next release). A dude with files that you changed stays. Your rules and your sessions stay. In your Claude Code settings, only the lines of `dude` go out, and a copy of the file is made first. Nothing is deleted: it all moves to a temp folder, and you see the path.
 
 ## Extreme vibe coding
 
@@ -112,9 +121,11 @@ Some checks stay on. If your Claude Code settings have deny rules, those still b
 
 Use it when you want several sessions to work in the background without stopping at every step for your approval.
 
-Anthropic, who make Claude Code, say to use this mode only in a container or a virtual machine. Outside one, a session can reach what your user account can reach: your other files, your keys and the network. Git can bring back what you committed, but a session can change the `.git` folder too, so push your commits to have a copy somewhere else.
+Anthropic, who make Claude Code, say to use this mode only in a container or a virtual machine. You can follow this guide inside one of them. On your own computer, the risk is the one described here. If you don't want that risk, type `claude agents` wherever the guide says `dude yolo`, and answer the prompts.
 
-Run it in a project folder with everything committed, never in your home folder. To make a new one:
+Outside a container or a virtual machine, a session can reach what your user account can reach: your other files, your keys and the network. Git can bring back what you committed, but a session can change the `.git` folder too, so push your commits to have a copy somewhere else. The demo folder below has nothing to lose, so it needs no copy.
+
+Run it in a project folder with everything committed, never in your home folder itself; a new folder inside it is fine. This makes the folder `demo` inside the folder where your terminal is, and moves you into it:
 
 ```
 mkdir demo
@@ -227,7 +238,7 @@ dude on
 on: dude
 ```
 
-Open its row again and ask when the release is. It knows, because it is the same conversation.
+Run `dude yolo`, open its row again and ask when the release is. It knows, because it is the same conversation.
 
 You can make more than one, each with its own name and color:
 
@@ -305,13 +316,15 @@ dude bar on
 bar is on
 ```
 
-If you already have a status line of your own, you get `another status line is there` and nothing changes. To use the dude bar, take out `statusLine` in `~/.claude/settings.json` and run the command again.
+If you already have a status line of your own, you get `another status line is there` and nothing changes. To use the dude bar, open `~/.claude/settings.json`, keep a copy of the `statusLine` entry, and delete all of it, from `"statusLine"` to its closing brace, with the comma after it. If it is the last entry, delete the comma before it. Then run the command again.
 
 Open the session of the dude and send a message. The bar is at the bottom:
 
 ```
 🧠 ██▓▓▓░░░░ 🌞 ████░░░░░ 🌛 ██░░░░░░░ 🐸⁸🎭²
 ```
+
+If a session that was already running shows no bar, stop the dude with `dude off`, start it with `dude on` and open it again.
 
 After the brain come the sun and the moon, then the models; each has its own topic. The brain has nine blocks:
 
@@ -378,7 +391,7 @@ So a long green bar is fine, and a short red bar is a warning. The moon works in
 
 If your company pays by the token on an enterprise plan, the sun is what you spent today and the moon is what you spent this month. If no limit is known, you see dollars and no blocks (next release).
 
-The bar only shows the usage. It does not slow the dude down, and it does not stop it at red. To use less, choose a smaller model in the session:
+The bar only shows the usage. It does not slow the dude down, and it does not stop it at red. To use less, choose a smaller model in the session. From small to large, they are Haiku, Sonnet, Opus and Fable:
 
 ```
 /model
@@ -441,7 +454,9 @@ dude bar off
 bar is off
 ```
 
-Your other Claude settings stay as they were. Turn it on again with `dude bar on` and `dude bar models on`: Chapter 4 uses both.
+Your other Claude settings stay as they were. If you took out a status line of your own, `dude bar off` does not put it back. On the day that you stop using the dude bar, add your copy again.
+
+For now, turn the bar on again with `dude bar on` and `dude bar models on`: Chapter 4 uses both.
 
 # Chapter 3: Rules
 
@@ -583,14 +598,14 @@ To see a fault, open the file, go to the line with `tldr`, change the `-` at the
 
 Each line starts with the file and the line number, then comes the section, if there is one, and then what is wrong. Your line number can differ. Change the `*` back to `-` and run the command one more time. It prints nothing again.
 
-These are the faults that you see most. In each one the file and the line number come first:
+These are the faults that you see most. The file and the line number, which come first in each one, are left out here:
 
 - `lines 208 > 200`: the file is too long.
 - `Core rules bullets 8 > 7`: the section has too many rules. Shortcuts can have twenty.
 - `Core rules chars 279 > 255`: the rule is too long.
-- `Core rules is missing`: the file has no section with that name. In the next release you do not need it.
-- `Music is not a region`: Eli calls a section a region, and it does not know this name. In the next release you can use any name.
-- `Git link a.md is not there`: a rule names a file that does not exist.
+- `Core rules is missing`: the file has no section with that name. Add one. In the next release you do not need it.
+- `Music is not a region`: Eli calls a section a region, and it does not know this name. Use one of these: Core rules, KLD is always on, Dudes, Projects, Delegate like a boss (abide), Baby steps, Haiku, Shortcuts, Pro, Perms, Git, Plan mode, Wispr, Compact instructions. Capitals do not matter. In the next release you can use any name.
+- `Git link a.md is not there`: in the section Git, a link such as `[x](a.md)` points to a file that does not exist. Correct the name of the file or take the link out.
 
 Eli never changes the file. It checks only the form, and it does not know if a rule is a good one.
 
@@ -632,13 +647,17 @@ A minion does not know your conversation. It gets only the job that the dude wri
 - Good: "list each file that reads an environment variable, with the line".
 - Bad: "look into the config and improve it". The answer is long, and the dude has to read all of it.
 
-A minion can get lost, and from outside it looks the same as one that works. So with the hooks of this chapter on, a minion has ten minutes for a job (next release). After that, the next time it uses a tool, it is told:
+A minion can get lost, and from outside it looks the same as one that works. So with the hooks of this chapter on (the topic Hooks turns them on), a minion has ten minutes for a job (next release). After that, the next time the minion uses a tool, it gets this line. The line goes to the minion, not to you:
 
 ```
 time is up: report what is done and what is left, then stop
 ```
 
-Do not send the next minion with the same job. Take what is left and give it a smaller part.
+The dude sends the next minion, and it must not give it the same job again. If it does, type this in its session:
+
+```says
+take what is left, cut it into smaller parts, and send a minion for the first part
+```
 
 ## Recap
 
@@ -711,7 +730,7 @@ These lines are for the dude. You have nothing to do when you see one. The dude 
 
 A dude that is already running gets the hooks after a few seconds. If nothing changes, stop it and start it again.
 
-To see recap work, type this in the session of the dude:
+To see recap work with the hooks on, type this in the session of the dude:
 
 ```says
 add a picture to the readme
@@ -737,7 +756,9 @@ When the compact is done, look at the new section:
 - add a picture to the readme
 ```
 
-Your messages are there as you typed them. Send the dude another message, so that it does the merge. Then the same command says that there is no section named new, and the picture is in Todo.
+This is the first recap of the session, so your messages from Chapter 1 are there too, as you typed them. The three dots stand for the messages in between; on your screen you see all of them. If there is no New section, and the dude has not merged it yet, run `dude hooks on` and do the compact again.
+
+Send the dude another message, so that it does the merge. Then the same command says that there is no section named new, and the picture is in Todo.
 
 To turn the three hooks off, use this in the shell. Hooks that you made yourself stay:
 
