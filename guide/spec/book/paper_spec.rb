@@ -28,9 +28,13 @@ describe 'the paper of the book' do
     JS
   end
 
+  def phone?(width, height)
+    width <= 700 || (width <= 1024 && height > width)
+  end
+
   def grid(width, height, theme)
     setup = "globalThis.VIEW = { W: #{width}, H: #{height}, side: 0 };\n" \
-            "const PHONE = #{width <= 700}, THEME = '#{theme}', " \
+            "const PHONE = #{phone?(width, height)}, THEME = '#{theme}', " \
             "START = '#one';\n"
     code = [
       setup, read('../helpers/reader.js'), read('../helpers/paper.js'), script,

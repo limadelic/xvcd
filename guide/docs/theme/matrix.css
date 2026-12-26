@@ -550,13 +550,13 @@
   }
 }
 
-@media screen and (min-width: 701px) and (max-width: 1199px) {
+@media screen and (--wide) and (max-width: 1199px) {
   #screen {
     padding-right: 5rem;
   }
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (--narrow) {
   :root[data-theme="matrix"] #shell {
     font-size: 14px;
   }
@@ -643,6 +643,9 @@
     padding: 0.3rem 0;
   }
 
+}
+
+@media screen and (--phone) {
   #shell .entry {
     margin-bottom: 1.2em;
   }
@@ -659,6 +662,38 @@
     flex: 1;
     min-height: 44px;
     padding: 0;
+  }
+}
+
+@media (--tablet) {
+  :root[data-theme="matrix"] {
+    --rail: 56px;
+    --edge: 20px;
+    --mark: calc(min(100dvh - 3rem, (100vw - 2 * var(--rail) - 3rem) / 1.44) * 0.0646);
+  }
+
+  :root[data-theme="matrix"] #shell {
+    font-size: 15px;
+  }
+
+  #screen {
+    padding-right: 5rem;
+  }
+
+  #shell article {
+    max-width: 64ch;
+  }
+
+  #shell article.topic {
+    font-size: 18px;
+  }
+
+  #shell article pre:not(.says) {
+    font-size: 15px;
+  }
+
+  #shell .motd {
+    font-size: 15px;
   }
 }
 

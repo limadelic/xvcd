@@ -232,7 +232,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-@media (max-width: 700px) {
+@media (--phone) {
   #drawer_panel {
     padding-bottom: var(--foot);
   }
@@ -246,7 +246,7 @@
   }
 }
 
-@media (min-width: 701px) {
+@media (--wide) {
   body:has(#drawer.open) {
     --side: min(20rem, 30vw);
   }
@@ -278,7 +278,7 @@
   }
 }
 
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+@media (--wide) and (prefers-reduced-motion: no-preference) {
   body {
     transition: --side 0.7s ease-in-out;
   }

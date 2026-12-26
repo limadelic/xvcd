@@ -1,7 +1,7 @@
 (() => {
   const book = document.getElementById('book');
   const pages = [...book.querySelectorAll(':scope > .page')];
-  const phone = matchMedia('(max-width: 700px)');
+  const phone = matchMedia('(--phone)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let starts = [];
   let current = 0;
@@ -105,7 +105,8 @@
     text.style.fontSize = '';
     text.querySelectorAll('pre').forEach(narrow);
     if (!phone.matches) return;
-    for (let size = 16.5; size >= 13 && over(text); size -= 0.5) text.style.fontSize = `${size}px`;
+    const css = parseFloat(getComputedStyle(text).fontSize);
+    for (let size = css - 0.5; size >= css * 13 / 17 && over(text); size -= 0.5) text.style.fontSize = `${size}px`;
   }
 
   const ends = (a, b) => a === 0 && b === starts.at(-1);

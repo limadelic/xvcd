@@ -1,18 +1,23 @@
+require_relative 'phone'
+
 module Book
   class Theme
     JS = %w[book search drawer rain tape shell theme].freeze
 
     def initialize(dir)
       @dir = dir
+      @phone = Phone.new(read('phone.css'))
     end
 
     def css
-      book_css + cover_css + face_css + back_css + read('drawer.css') +
+      @phone.expand(
+        book_css + cover_css + face_css + back_css + read('drawer.css') +
         read('matrix.css') + read('front.css') + read('edition.css')
+      )
     end
 
     def js
-      JS.map { |name| read("#{name}.js") }.join
+      @phone.expand(JS.map { |name| read("#{name}.js") }.join)
     end
 
     def template

@@ -94,7 +94,7 @@
       return kids;
     });
     if (body[0]?.tagName !== 'H1') body.unshift(node('h1', {}, unit.id[0].toUpperCase() + unit.id.slice(1).replace(/_/g, ' ')));
-    const out = node('article', {}, ...body);
+    const out = node('article', { className: 'topic' }, ...body);
     const i = files.indexOf(unit);
     const next = reach(i + 1);
     if (next) out.append(node('p', { className: 'more' }, '-- EOF -- ', link('next', `next: ${path(next)}`)));
@@ -556,6 +556,6 @@
   try {
     saved = localStorage.getItem('book_split');
   } catch (e) {}
-  split(saved === 'on' && !matchMedia('(max-width: 700px)').matches);
+  split(saved === 'on' && !matchMedia('(--narrow)').matches);
   start();
 })();

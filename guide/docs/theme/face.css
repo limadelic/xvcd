@@ -51,7 +51,7 @@
   mix-blend-mode: normal;
 }
 
-@media (max-width: 700px) {
+@media (--phone) {
   :root:not([data-theme="matrix"]) #book.bound .cover {
     --ph: min(calc(100dvh - 2rem - var(--top) - var(--foot)), calc((100vw - 2rem) / 0.72));
     --pw: calc(var(--ph) * 0.72);
