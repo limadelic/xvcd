@@ -18,6 +18,8 @@ That was a good month. Then the honeymoon ended, and if you've worked with one o
 
 So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
 
+![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
+
 ```
 days without cursing: 7
 ```
@@ -36,13 +38,9 @@ I used to end on that question, because I didn't have the answer. I've got one n
 
 I'm the human, by the way. That's the whole name, there's no photo on the back. It isn't a very exclusive title. You've got it too, and at the rate things are going, I'd hang on to it.
 
-![A conga line with a mountain of bacon on a silver tray dances through a bowling alley, and a newcomer in a yellow bicycle helmet is caught in it, still holding a map.](pictures/door.webp "You only came in to ask for directions.")
-
 ## The dude
 
 So who is he?
-
-![A man in a bathrobe rides a shopping cart down a sunny aisle with a milk carton in front of his face, two old ladies cheer, and a clerk tumbles out of the way.](pictures/robe.webp "He's in no hurry. The cart is.")
 
 He's Claude Code with a name, a memory, and the habit of coming back. That's the clear answer. You can give it at parties, depending on the parties.
 
@@ -75,6 +73,8 @@ Two tenants move out of the same apartment, and in the morning you open the door
 
 The first one's today's gem, 0.2.6. He left his key on the counter, and the key's the `dude` command, and it's the only thing that's gone. The dudes are still on the couch, with their files. If you've turned the bar on, it's still glowing away in the empty kitchen, so run `dude bar off` first, while there's somebody around to reach the switch.
 
+![An empty bathrobe sits upright on an old couch in an empty apartment.](pictures/robe.webp "Nobody told the robe.")
+
 The second one's the next release, and I'll explain those words in a minute. He packs a box: his own things, and the dudes you never wrote anything for. Your settings, your rules and your conversations he leaves where they are. He deletes none of it, either. The box goes to a temp folder, and he prints the path on his way out.
 
 So there you are in a clean apartment, with an address in your hand, and I'll warn you, it's the second one you miss.
@@ -95,11 +95,11 @@ The bird doesn't have a dentist.
 
 So that's extreme vibe coding. It's the same knobs, with the governor off. You take each XP practice and ask what it turns into when there's an AI in it from the first minute to the last. You don't adapt it, and you don't water it down until it's fit for a meeting. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
 
-![Five friends on a mustard sofa fly high over a sunny street, a laptop and three bowling pins fly with them, and a flying sandal hides the face of the man in the middle.](pictures/coin.webp "Who's got the brakes?")
-
 The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what Rails is to Ruby, a layer of strong opinions on top, so that one way of working gets practical. Everything he does goes back to something those programmers did, and he hasn't got a knob for anything else. That's a limit, and it's why he's worth having. What you're after is work that comes out right on Monday too, with the customer looking, on principle and not on cherries.
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
+
+![A finger from a bathrobe sleeve pushes a coin back across a bar to a hand in a suit.](pictures/coin.webp "No.")
 
 They tell me programming is dead. Well, I was a natural-born programmer, and I feel fine. I like the new name. Vibe coder. You can laugh, it's a funny name. Now put *extreme* in front of it, tie your shoes, and see who's laughing.
 
@@ -108,8 +108,6 @@ They tell me programming is dead. Well, I was a natural-born programmer, and I f
 We're going bowling.
 
 Specifically, we're going to a place whose sign lost its first letter and its last one, so it says OWLIN, in pink, over a parking lot. The regulars call it the Owlin. You'll go through it the way you go through any alley. First the shoes, then a drink, then somebody explains the rules at you, and then you play. That's four chapters, and we'll call it Part 1.
-
-![A man in a bathrobe reads from a red book on top of the bar, and below him his friends wear shoes on their hands, one has a ball bag on her head, and they bowl a cabbage.](pictures/socks.webp "Step one went fine.")
 
 Each chapter has three topics, and each topic is one ball. Four times three is twelve. A perfect game of bowling, the thing people have framed over the bar, is twelve strikes in a row and not one ball more. I'm choosing to call that a plan.
 
@@ -138,6 +136,8 @@ Off, he goes home. On, he's back. There's no name in there, so it's the Dude you
 **That line at the bottom.** From now on, every topic ends with some little blocks and a score. Never mind it for now. It's like the oil light in a car. I'll tell you what it means right after I've made you ignore it for a whole chapter.
 
 Bring socks.
+
+![Two feet in grey socks on a wet parking lot in pink neon light, with one big toe out through a hole.](pictures/socks.webp "Not those.")
 
 ---
 
@@ -273,8 +273,6 @@ $ dude new
 made: dude
 ```
 
-![A bowler stands like a king, with a bathrobe for a cape and a trophy upside down over his eyes for a crown. His friends cheer, and one of them bows so low that his red hair hides his face.](pictures/stool.webp "Long live whatshisname.")
-
 There isn't any lightning. Look who's here, though. You can look all you like, `dude ls` only lists:
 
 ```
@@ -366,6 +364,8 @@ removed: dude
 
 There wasn't a name in that, so that was the Dude himself. `dude ls` still shows him, with a line through him. For Walter you'd have to say so, `dude rm walter` or `dude walter rm`, she'll take it either way around. Donny's looking at the line.
 
+![An empty red bar stool with a bathrobe belt over its back, and a half full glass on the bar with a napkin on top.](pictures/stool.webp "He'll be back.")
+
 So she turns the pencil over:
 
 ```
@@ -418,7 +418,7 @@ Picture his spot at the bar, and say nobody ever clears it. Every glass stays, a
 
 So he's very attentive, and he's running out of counter.
 
-![A mountain of glasses, nachos, trophies and shoes tips over on a bar, three laughing friends hold it up, and the barman reaches over the top with one more olive.](pictures/counter.webp "Room for one more?")
+![A bar counter covered with used glasses, napkins and peanut shells, and a hand from a bathrobe holds one more glass over the only gap.](pictures/counter.webp "Put it anywhere.")
 
 That counter is called the context, and the brain shows you how much of it is taken:
 
@@ -479,7 +479,7 @@ At half past eight, they're **yellow**. You're ahead of the clock, but not by do
 
 At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-![The Dude, seen from behind in his bathrobe, pulls a big red lever, and one half of the alley is a beach party in the sun, the other half a pillow fight in blue and pink neon.](pictures/moon.webp "He only touched the switch.")
+![A barman holds a bottle with one drop over an empty glass, and behind the bar are two slates, one with a sun and one with a moon.](pictures/moon.webp "You sure, man?")
 
 So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
 
@@ -521,7 +521,7 @@ But the room's empty, and the chairs are still out in the van. Somebody's got to
 
 The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
 
-![A team photo: a giant with a tiny marble, a tiny grandmother with a huge ball over her head, and a man in a tuxedo who rocks a melon like a baby.](pictures/chairs.webp "Pick one.")
+![An actor in a long red velvet robe, seen from behind with a tragic mask on the back, carries one folding chair to the stage, and four more chairs lean on the wall.](pictures/chairs.webp "Four more.")
 
 Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
@@ -662,8 +662,6 @@ The board's for everybody. This one's just for him.
 
 In the pocket of the bathrobe there's a matchbook. It's where he writes the things that he, this one particular dude, can't afford to lose. The barman never touches it. He can sweep the whole counter, and the matchbook's in the pocket.
 
-![The Dude has his bathrobe up over his head, and on the bar lies what was in it: matchbooks, a bowling pin, a long sandwich, an alarm clock, a boot and a roller skate. A friend is tangled in a string of flags.](pictures/matches.webp "He knows it's in here.")
-
 It's called the local. It's that second small file from Chapter 1, the one for his notes, and so far it's got his name in it. The label says `CLAUDE.local.md`, it's in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is, and that his riley, his todos and his rules go in it. The riley is the main thing, so let's give him something to live for. Tell him, in his session:
 
 ```says
@@ -709,6 +707,8 @@ I need to talk to you about the riley, though, because it's the best thing in th
 You know the movie. A man wants his rug back. That's all he wants! It's a perfectly good rug, and it's a reasonable thing to want. And everybody he meets has a better idea. There's a briefcase. There's a kidnapping. There's art. Each one's more interesting than the rug, and each one makes sense at the time, and he keeps saying yes. Two hours later he's been hit on the head by most of Los Angeles, his car's on fire, and he *still hasn't got a rug.*
 
 That man had no riley.
+
+![A hand in a burnt bathrobe sleeve holds up an open matchbook, and a car burns on the street behind it.](pictures/matches.webp "Right. The rug.")
 
 You'd think it's laziness that kills a project, or bad code. But picture yourself at one in the morning with nineteen files changed. Every change is an improvement. It's all been fascinating. And the thing you sat down to do hasn't been started. What gets you is the second good idea. And you've got a partner now who'll chase any idea you mention, instantly, at full speed, and tell you it's a great one.
 
@@ -765,7 +765,7 @@ Here's what else gets a word out of him:
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
 
-![A referee lies flat on the lane with a magnifying glass at the huge red sock of a bowler who balances on one leg, one toe right at the foul line, and the rest of the team lies on the floor to watch.](pictures/line.webp "It's a toe.")
+![The tip of a red and cream bowling shoe is just on the black foul line, and a man on a low stool leans down to look at it.](pictures/line.webp "Over.")
 
 (The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
