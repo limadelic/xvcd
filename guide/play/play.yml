@@ -5,6 +5,10 @@ install:
   book: >-
     gem install --minimal-deps elint:%<elint>s duder:%<duder>s
   next: >-
+    curl -fsSL https://github.com/limadelic/eli/archive/refs/heads/wip.tar.gz -o "$TMPDIR/eli.tar.gz" &&
+    tar xzf "$TMPDIR/eli.tar.gz" -C "$TMPDIR" && cd "$TMPDIR/eli-wip" &&
+    gem build elint.gemspec -o elint.gem &&
+    gem install ./elint.gem &&
     curl -fsSL https://github.com/limadelic/dude/archive/refs/heads/wip.tar.gz |
     tar xz -C "$TMPDIR" && cd "$TMPDIR/dude-wip/code" &&
     gem build duder.gemspec -o duder.gem &&
