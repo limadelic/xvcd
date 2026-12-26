@@ -157,11 +157,21 @@ RSpec.describe Xvcd::Shell do
     expect(drain(box)).not_to include '777;exit'
   end
 
-  it 'ends the box it leaves with the exit mark when a new box takes over' do
+  it 'ends the box it leaves with the taken mark when a new box takes over' do
     shell = start
     first = shell.attach
     shell.attach
-    expect(drain(first)).to include "\e]777;exit=0\a"
+    expect(drain(first)).to include "\e]777;taken\a"
+  end
+
+  it 'keeps the shell alive and its text in the new box when it is taken' do
+    shell = start
+    first = shell.attach
+    shell.type("echo TAKEN-$((1+2))\n")
+    read_match(first, /(TAKEN-3)/)
+    second = shell.attach
+    expect(read_match(second, /(TAKEN-3)/)).to eq 'TAKEN-3'
+    expect(shell.live?).to be true
   end
 
   it 'ends a full box with the mark after its text when the shell exits' do
@@ -178,7 +188,7 @@ RSpec.describe Xvcd::Shell do
     first = shell.attach
     64.times { shell.send(:emit, "chunk\n") }
     shell.attach
-    text = until_mark(first, "\e]777;exit=0\a")
+    text = until_mark(first, "\e]777;taken\a")
     expect(text.scan('chunk').size).to eq 64
   end
 

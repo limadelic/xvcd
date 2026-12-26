@@ -6,7 +6,7 @@ module Book
     class Css
       SHEETS = %w[book cover face back drawer matrix front edition].freeze
       GEM = %w[live coin hold].freeze
-      NAMES = %w[switch cover cover_face back_face author_classic].freeze
+      NAMES = %w[switch cover cover_face back_face].freeze
 
       def initialize(root)
         @root = root

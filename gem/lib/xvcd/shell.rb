@@ -59,7 +59,7 @@ module Xvcd
     end
 
     def replace(box)
-      @box&.close(mark)
+      @box&.close("\e]777;taken\a")
       @box = box
       @quiet = nil
       box << @text unless @text.empty?

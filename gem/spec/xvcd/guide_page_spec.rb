@@ -184,19 +184,21 @@ RSpec.describe 'the page script of the guide' do
   describe 'the live box when its stream ends' do
     let(:mark) { '\x1b]777;exit=0\x07' }
     let(:lost) { count('I lost the line to your machine') }
+    let(:taken) { count('Another tab has the shell now') }
+    let(:taken_mark) { '\x1b]777;taken\x07' }
     let(:stub) do
       <<~'JS'
         const made = [];
         class FakeTerm {
           constructor() {
             this.cols = 80; this.rows = 24;
-            this.buffer = { normal: { length: 0, getLine: () => null } };
+            this.buffer = { normal: { length: 1, getLine: () => ({ isWrapped: false, translateToString: () => 'SHELL-TEXT' }) } };
             made.push(this);
           }
           loadAddon() {}
           attachCustomKeyEventHandler() {}
           open(box) { this.area = new Element('textarea'); box.append(this.area); }
-          write() {}
+          write(bytes) { this.text = (this.text ?? '') + new TextDecoder().decode(bytes); }
           focus() { document.activeElement = this.area; }
           clear() {}
           dispose() {}
@@ -204,6 +206,7 @@ RSpec.describe 'the page script of the guide' do
         }
         class FakeFit { fit() {} }
         termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
+        Element.prototype.before = function (node) { document.getElementById('log').append(node); };
         const parts = [];
         const reader = {
           read: () => {
@@ -214,7 +217,9 @@ RSpec.describe 'the page script of the guide' do
           cancel: async () => {}
         };
         const sent = [];
+        const runs = [];
         globalThis.fetch = async (path, init) => {
+          if (path === '/run') runs.push(path);
           if (path === '/keys') sent.push(init.body.toString());
           return {
             status: path === '/run' ? 200 : 204,
@@ -236,28 +241,85 @@ RSpec.describe 'the page script of the guide' do
         await new Promise(done => setTimeout(done, 20));
         #{after}
         await new Promise(done => setTimeout(done, 20));
-        return { lost: #{lost}, keys: sent };
+        return { lost: #{lost}, taken: #{taken}, keys: sent };
       JS
       play(stub, *feeds, "theTty.at(theSpot, 'dude ls');", report(body))
     end
 
     def text(words) = "{ value: bytesOf('#{words}') }"
 
+    def taken_run
+      "parts.push(#{text("hello#{taken_mark}")}, { done: true });"
+    end
+
     it 'says the line once when the stream breaks, and takes no more keys' do
       typed = "made.at(-1).data('x');"
       parts = [text('hello'), "{ error: new Error('broken') }"]
-      expect(ends(*parts, after: typed)).to eq('lost' => 1, 'keys' => [])
+      expect(ends(*parts, after: typed)).to eq(
+        'lost' => 1, 'taken' => 0, 'keys' => []
+      )
     end
 
     it 'says the line once when the stream ends with no end mark' do
       expect(ends(text('hello'), '{ done: true }')).to eq(
-        'lost' => 1, 'keys' => []
+        'lost' => 1, 'taken' => 0, 'keys' => []
       )
     end
 
     it 'says no line when the shell exits and ends with the end mark' do
       expect(ends(text("hello#{mark}"), '{ done: true }')).to eq(
-        'lost' => 0, 'keys' => []
+        'lost' => 0, 'taken' => 0, 'keys' => []
+      )
+    end
+
+    it 'says the taken line once when another tab takes the box' do
+      expect(ends(text("hello#{taken_mark}"), '{ done: true }')).to eq(
+        'lost' => 0, 'taken' => 1, 'keys' => []
+      )
+    end
+
+    it 'says the taken line when the taken mark comes in two pieces' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return { written: made.at(-1).text, lost: #{lost}, taken: #{taken} };
+      JS
+      feeds = [
+        "parts.push(#{text('hello\x1b]777;ta')}, #{text('ken\x07')});",
+        'parts.push({ done: true });'
+      ]
+      steps = [stub, *feeds, "theTty.at(theSpot, 'dude ls');", report(body)]
+      expect(play(*steps)).to eq(
+        'written' => 'hello', 'lost' => 0, 'taken' => 1
+      )
+    end
+
+    it 'takes no tape of the shell when another tab takes the box' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return {
+          tapes: theLog.querySelectorAll('.tape').length, taken: #{taken}
+        };
+      JS
+      steps = [stub, taken_run, "theTty.at(theSpot, 'dude ls');", report(body)]
+      expect(play(*steps)).to eq('tapes' => 0, 'taken' => 1)
+    end
+
+    it 'takes the line away and opens a box on the next click' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        const before = #{taken};
+        parts.push(#{text("again#{mark}")}, { done: true });
+        theTty.at(theSpot, 'dude ls');
+        for (let n = 0; n < 100 && runs.length < 2; n++) {
+          await new Promise(done => setTimeout(done, 10));
+        }
+        return {
+          before, after: #{taken}, runs: runs.length, made: made.length
+        };
+      JS
+      steps = [stub, taken_run, "theTty.at(theSpot, 'dude ls');", report(body)]
+      expect(play(*steps)).to eq(
+        'before' => 1, 'after' => 0, 'runs' => 2, 'made' => 2
       )
     end
 

@@ -1,5 +1,6 @@
-const LIVE_END = /\x1b\]777;exit=(\d+)\x07$/;
-const LIVE_HOLD = /^\x1b\]777;exit=\d*\x07?$/;
+const LIVE_END = /\x1b\]777;(?:exit=(\d+)|(taken))\x07$/;
+const LIVE_HOLD = /^\x1b\]777;(?:exit=\d*|taken)\x07?$/;
+const LIVE_MARKS = ['\x1b]777;exit=', '\x1b]777;taken'];
 
 const isLive = text => /^(dude|claude)(\s|$)/.test(text.trim());
 
@@ -8,13 +9,15 @@ const isStop = e => e.key === 'c' && e.ctrlKey && !e.metaKey && !e.shiftKey && !
 function liveCut(raw) {
   const at = raw.lastIndexOf('\x1b');
   const tail = raw.slice(at);
-  const held = at >= 0 && ('\x1b]777;exit='.startsWith(tail) || LIVE_HOLD.test(tail));
+  const held = at >= 0 && (LIVE_MARKS.some(mark => mark.startsWith(tail)) || LIVE_HOLD.test(tail));
   return held ? { text: raw.slice(0, at), rest: tail } : { text: raw, rest: '' };
 }
 
 function liveEnd(raw) {
   const end = raw.match(LIVE_END);
-  return end ? { text: raw.slice(0, end.index), exit: Number(end[1]) } : { text: raw, exit: null };
+  if (!end) return { text: raw, exit: null, taken: false };
+  const exit = end[1] === undefined ? null : Number(end[1]);
+  return { text: raw.slice(0, end.index), exit, taken: end[2] !== undefined };
 }
 
 const putFill = (put, collapsed) => (collapsed && put ? put.trim() : '');
@@ -41,8 +44,11 @@ const shellPast = (term, box, cut) => {
   box.before(Object.assign(document.createElement('pre'), { className: 'tape', textContent: words }));
 };
 
-const shellNote = (box, words) =>
-  box.replaceWith(Object.assign(document.createElement('p'), { className: 'say', textContent: words }));
+const shellNote = (box, words) => {
+  const line = Object.assign(document.createElement('p'), { className: 'say', textContent: words });
+  box.replaceWith(line);
+  return line;
+};
 
 const PLAIN = 'Only plain ASCII, up to 500 characters.';
 const BUSY = 'One at a time, man.';
@@ -52,6 +58,7 @@ const BUSY_LINE = {
 };
 const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
 const LOST = 'I lost the line to your machine. Start me again with xvcd.';
+const TAKEN = 'Another tab has the shell now. Click a line to bring it here.';
 
 function liveShell(send, log, lost, back) {
   let now = null;
@@ -75,10 +82,20 @@ function liveShell(send, log, lost, back) {
   const leave = cur => {
     if (cur.box.contains(document.activeElement)) back();
   };
-  const fail = cur => {
+  const halt = (cur, words) => {
     leave(cur);
     shut(cur);
-    shellNote(cur.box, lost);
+    return shellNote(cur.box, words);
+  };
+  const fail = cur => halt(cur, lost);
+  const take = cur => {
+    hush();
+    note = halt(cur, TAKEN);
+  };
+  const ended = (cur, end) => {
+    if (end.taken) return take(cur);
+    if (end.exit === null) return fail(cur);
+    return finish(cur);
   };
   const finish = cur => {
     leave(cur);
@@ -157,7 +174,7 @@ function liveShell(send, log, lost, back) {
       termPour(reader, bytes => {
         view.term.write(bytes);
         ready.write();
-      }).then(end => (end.exit === null ? fail(cur) : finish(cur)), () => fail(cur)).finally(() => (closed = true));
+      }).then(end => ended(cur, end), () => fail(cur)).finally(() => (closed = true));
       await ready.done;
       if (job === last && !closed) await deliver(job, cur, again);
     } catch (e) {
