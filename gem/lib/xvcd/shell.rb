@@ -81,7 +81,7 @@ module Xvcd
     end
 
     def emit(text)
-      locked { keep(text); @box }&.push(text)
+      locked { @heard = now; keep(text); @box }&.push(text)
     rescue ClosedQueueError
       nil
     end

@@ -10,6 +10,7 @@ module Xvcd
     def put(form)
       text = Line.new(form['line']).text
       shell = live
+      shell.ready
       raise Reject.new(409, shell.program) if shell.busy?
 
       shell.type("\x15#{text}")

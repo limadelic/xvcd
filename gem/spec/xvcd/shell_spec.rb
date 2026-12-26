@@ -75,9 +75,9 @@ RSpec.describe Xvcd::Shell do
   it 'keeps the shell when a page comes back in time' do
     shell = start(idle: 0.5)
     shell.detach(shell.attach)
-    sleep 0.1
-    shell.attach
-    sleep 0.7
+    box = shell.attach
+    shell.type("echo KEPT\n")
+    read_match(box, /(KEPT)/)
     expect(shell.live?).to be true
   end
 

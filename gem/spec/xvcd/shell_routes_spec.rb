@@ -7,6 +7,15 @@ require_relative '../support/made_up_pages'
 RSpec.describe Xvcd::Server, 'shell routes' do
   include MadeUpPages
 
+  STAND_IN = <<~SH
+    #!/bin/sh
+    set -m
+    echo BOOT
+    sleep 0.5
+    echo STAND-IN
+    exec /bin/sh -i
+  SH
+
   let(:parts) do
     -> { { title: 'T', book: '<p>hi</p>', banner: {}, search: [] } }
   end
@@ -67,6 +76,13 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     text = +''
     text << box.pop(timeout: 0.3).to_s until box.empty?
     text
+  end
+
+  def slow_shell
+    path = File.join(ENV['HOME'], 'slow-shell')
+    File.write(path, STAND_IN)
+    File.chmod(0o755, path)
+    ENV['SHELL'] = path
   end
 
   def stream(headers)
@@ -162,7 +178,27 @@ RSpec.describe Xvcd::Server, 'shell routes' do
   it 'answers /put with 204 and types the line without running it' do
     box = shell.attach
     expect(ask('POST', '/put', shared, 'line=echo+PUT-OK').code).to eq '204'
-    expect(drain(box).scan('PUT-OK').size).to eq 1
+    expect(collect(box, 'PUT-OK').scan('PUT-OK').size).to eq 1
+  end
+
+  it 'waits for a slow shell, then types the line once and does not run it' do
+    slow_shell
+    box = shell.attach
+    collect(box, 'BOOT')
+    expect(ask('POST', '/put', shared, 'line=echo+PUT-OK').code).to eq '204'
+    expect(collect(box, 'PUT-OK').scan('PUT-OK').size).to eq 1
+  end
+
+  it 'answers /put with conflict at once after a slow shell was ready' do
+    slow_shell
+    live = shell
+    expect(live.ready).to be true
+    live.type("cat\r")
+    Timeout.timeout(5) { sleep 0.05 until live.busy? }
+    began = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    response = ask('POST', '/put', shared, 'line=echo+x')
+    expect([response.code, response.body]).to eq ['409', 'program']
+    expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - began).to be < 1
   end
 
   it 'answers /put with bad request for a line with a control character' do
