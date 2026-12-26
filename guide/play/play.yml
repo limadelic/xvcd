@@ -76,7 +76,7 @@ prose:
   - shows: '%<duder>s'
     run: gem list duder
   - shows: no bar yet for dude
-    run: dude bar
+    run: mv ~/.claude/dude/bars ~/.claude/dude/barsgone && dude bar
     next: true
   - shows: another status line is there
     settings: '{"statusLine": {"type": "command", "command": "mine"}}'

@@ -1,9 +1,16 @@
 require 'rspec/core/rake_task'
+require_relative 'book/frame'
 require_relative 'book/make'
 require_relative 'play/tapes'
 require_relative 'play/texts'
 
 RSpec::Core::RakeTask.new(:spec)
+
+desc 'Write the page of the gem from the theme'
+task :page do
+  page = File.expand_path('../gem/lib/xvcd/page', __dir__)
+  Book::Frame.new(root: __dir__).call(page)
+end
 
 desc 'Lint the book builder'
 task :cop do

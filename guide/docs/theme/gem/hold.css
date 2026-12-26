@@ -1,0 +1,4 @@
+#shell .avatar[aria-hidden="true"] {
+  border-color: transparent;
+  background: none;
+}

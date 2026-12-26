@@ -2,12 +2,19 @@ require 'json'
 require 'open3'
 
 RSpec.describe 'the page script of the guide' do
-  def play(*steps)
+  def play(*steps, live: true)
     page = File.read(File.expand_path('../../lib/xvcd/page/guide.js', __dir__))
     inside = page.sub(/\}\);\s*\z/) { "{\n#{steps.join("\n")}\n}\n});" }
     dom = File.read(File.expand_path('../support/guide_dom.js', __dir__))
-    stdin = [dom, inside].join("\n")
+    stdin = [dom, (live ? '' : no_live), inside].join("\n")
     JSON.parse(Open3.capture2('node', '-', stdin_data: stdin).first)
+  end
+
+  def no_live
+    <<~JS
+      const realQuery = document.querySelector.bind(document);
+      document.querySelector = sel => (sel.includes('dude-live') ? null : realQuery(sel));
+    JS
   end
 
   def live_box
@@ -133,5 +140,183 @@ RSpec.describe 'the page script of the guide' do
     expect(play(*steps, report('return posted;'))).to eq(
       [{ 'rows' => 24, 'cols' => 80 }, { 'rows' => 24, 'cols' => 100 }]
     )
+  end
+
+  it 'puts a line by click and runs nothing' do
+    setup = <<~JS
+      const before = document.getElementById('log').children.length;
+      const put = { dataset: { put: 'dude ls' }, closest: () => null };
+      const target = { closest: sel => (sel === '[data-put]' ? put : null) };
+      document.getElementById('shell').fire('click',
+        { target, stopPropagation() {} });
+    JS
+    body = <<~JS
+      return { same: document.getElementById('log').children.length === before,
+        value: document.getElementById('command').value };
+    JS
+    expect(play(setup, report(body), live: false))
+      .to eq('same' => true, 'value' => 'dude ls')
+  end
+
+  it 'sends a live line on Enter to the guest, not to the page' do
+    steps = [
+      "document.getElementById('command').value = 'dude ls';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = <<~JS
+      return { value: document.getElementById('command').value,
+        echo: #{count('dude ls')}, answered: #{count('command not found')} };
+    JS
+    expect(play(*steps, report(body))).to eq(
+      'value' => '', 'echo' => 1, 'answered' => 0
+    )
+  end
+
+  it 'runs a line that is not live the page way on Enter' do
+    steps = [
+      "document.getElementById('command').value = 'nope';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = "return { answered: #{count('command not found: nope')} };"
+    expect(play(*steps, report(body))).to eq('answered' => 1)
+  end
+
+  describe 'the live box when its stream ends' do
+    let(:mark) { '\x1b]777;exit=0\x07' }
+    let(:lost) { count('I lost the line to your machine') }
+    let(:stub) do
+      <<~'JS'
+        const made = [];
+        class FakeTerm {
+          constructor() {
+            this.cols = 80; this.rows = 24;
+            this.buffer = { normal: { length: 0, getLine: () => null } };
+            made.push(this);
+          }
+          loadAddon() {}
+          attachCustomKeyEventHandler() {}
+          open(box) { this.area = new Element('textarea'); box.append(this.area); }
+          write() {}
+          focus() { document.activeElement = this.area; }
+          clear() {}
+          dispose() {}
+          onData(run) { this.data = run; }
+        }
+        class FakeFit { fit() {} }
+        termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
+        const parts = [];
+        const reader = {
+          read: () => {
+            const part = parts.shift();
+            part.move?.();
+            return part.error ? Promise.reject(part.error) : Promise.resolve(part);
+          },
+          cancel: async () => {}
+        };
+        const sent = [];
+        globalThis.fetch = async (path, init) => {
+          if (path === '/keys') sent.push(init.body.toString());
+          return {
+            status: path === '/run' ? 200 : 204,
+            body: { getReader: () => reader },
+            text: async () => ''
+          };
+        };
+        const bytesOf = words => new TextEncoder().encode(words);
+        const theLog = document.getElementById('log');
+        const back = () => document.getElementById('command').focus();
+        const theTty = liveShell((path, body) => fetch(path, { method: 'POST', body }), theLog, LOST, back);
+        const theSpot = { after: node => theLog.append(node) };
+      JS
+    end
+
+    def ends(*parts, after: '')
+      feeds = parts.map { "parts.push(#{_1});" }
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        #{after}
+        await new Promise(done => setTimeout(done, 20));
+        return { lost: #{lost}, keys: sent };
+      JS
+      play(stub, *feeds, "theTty.at(theSpot, 'dude ls');", report(body))
+    end
+
+    def text(words) = "{ value: bytesOf('#{words}') }"
+
+    it 'says the line once when the stream breaks, and takes no more keys' do
+      typed = "made.at(-1).data('x');"
+      parts = [text('hello'), "{ error: new Error('broken') }"]
+      expect(ends(*parts, after: typed)).to eq('lost' => 1, 'keys' => [])
+    end
+
+    it 'says the line once when the stream ends with no end mark' do
+      expect(ends(text('hello'), '{ done: true }')).to eq(
+        'lost' => 1, 'keys' => []
+      )
+    end
+
+    it 'says no line when the shell exits and ends with the end mark' do
+      expect(ends(text("hello#{mark}"), '{ done: true }')).to eq(
+        'lost' => 0, 'keys' => []
+      )
+    end
+
+    it 'gives the focus to the prompt when the box ends with the focus in it' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return { prompt: document.activeElement === document.getElementById('command') };
+      JS
+      feeds = ["parts.push(#{text('hello')});", 'parts.push({ done: true });']
+      steps = [stub, *feeds, "theTty.at(theSpot, 'dude ls');"]
+      expect(play(*steps, report(body))).to eq('prompt' => true)
+    end
+
+    it 'leaves the focus alone when the box ends with the focus outside it' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return { prompt: document.activeElement === theLog };
+      JS
+      done = 'parts.push({ done: true, move: () => ' \
+             '{ document.activeElement = theLog; } });'
+      feeds = ["parts.push(#{text('hello')});", done]
+      steps = [stub, *feeds, "theTty.at(theSpot, 'dude ls');"]
+      expect(play(*steps, report(body))).to eq('prompt' => true)
+    end
+  end
+
+  def frame
+    File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
+  end
+
+  it 'has no picture of the author in the gem' do
+    files = Dir.glob(File.expand_path('../../lib/**/*', __dir__))
+    found = files.select do |f|
+      File.file?(f) && File.binread(f).include?('author_matrix')
+    end
+    expect(found).to eq([])
+  end
+
+  it 'keeps the place of the author photo, with no picture in it' do
+    author = frame[%r{<div class="author">.*?</div>}m].to_s
+    expect(author).to include('<span class="avatar" aria-hidden="true"></span>')
+    expect(author).not_to include('<img')
+  end
+
+  it 'has no exit in the foot bar' do
+    expect(frame[%r{<nav id="status".*?</nav>}m].to_s).not_to include('>exit<')
+  end
+
+  it 'takes the typed exit to the light look' do
+    setup = <<~JS
+      const clicked = [];
+      const realQuery = document.querySelector.bind(document);
+      document.querySelector = sel => (sel === '[data-pick="classic"]' ? { click: () => clicked.push(sel) } : realQuery(sel));
+    JS
+    steps = [
+      setup, "document.getElementById('command').value = 'exit';",
+      "document.getElementById('prompt').fire('submit');"
+    ]
+    body = report('return { clicked: clicked.length };')
+    expect(play(*steps, body, live: false)).to eq('clicked' => 1)
   end
 end

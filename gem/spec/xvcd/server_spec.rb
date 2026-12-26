@@ -81,3 +81,65 @@ RSpec.describe Xvcd::Server do
     expect(ask('GET', '/favicon.ico').code).to eq '204'
   end
 end
+
+RSpec.describe Xvcd::Server, 'the address of the socket' do
+  include MadeUpPages
+
+  let(:parts) do
+    -> { { title: 'T', book: '<p>hi</p>', banner: {}, search: [] } }
+  end
+  let(:pages) { Xvcd::Pages.new(made_up_pages) }
+  let(:port) do
+    door = TCPServer.new('127.0.0.1', 0)
+    door.addr[1].tap { door.close }
+  end
+
+  def ask(url, verb, path, headers = {})
+    req = Net::HTTPGenericRequest.new(verb, false, true, path, headers)
+    Net::HTTP.start(url.host, url.port) { |http| http.request(req) }
+  end
+
+  it 'binds the socket to 127.0.0.1 when no address is given' do
+    allow(TCPServer).to receive(:new).and_call_original
+    described_class.new(pages, parts).stop
+    expect(TCPServer).to have_received(:new).with('127.0.0.1', 0)
+  end
+
+  it 'binds the socket to all addresses on the port it is given' do
+    free = port
+    door = TCPServer.new('127.0.0.1', 0)
+    allow(TCPServer).to receive(:new).and_return(door)
+    box = described_class.new(pages, parts, address: '0.0.0.0', port: free)
+    expect(TCPServer).to have_received(:new).with('0.0.0.0', free)
+    expect(box.url).to start_with "http://127.0.0.1:#{door.addr[1]}/?token="
+    box.stop
+  end
+
+  describe 'on a port it is given' do
+    let(:box) do
+      described_class.new(pages, parts, address: '127.0.0.1', port: port)
+    end
+    let(:url) { URI(box.url) }
+
+    before do
+      box
+      @thread = Thread.new { box.call }
+    end
+
+    after do
+      @thread.kill
+      box.stop
+    end
+
+    it 'answers the token on Host 127.0.0.1 and refuses other hosts' do
+      expect(url.port).to eq port
+      refused = ['0.0.0.0', 'localhost'].map { "#{_1}:#{port}" }
+      refused.each do |host|
+        expect(ask(url, 'GET', '/', 'Host' => host).code).to eq '403'
+      end
+      evil = ask(url, 'POST', '/run', 'Origin' => 'http://evil.example')
+      expect(evil.code).to eq '403'
+      expect(ask(url, 'GET', "/?#{url.query}").code).to eq '302'
+    end
+  end
+end

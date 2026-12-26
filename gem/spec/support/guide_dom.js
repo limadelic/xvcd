@@ -49,7 +49,16 @@ class Element {
   getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, width: 0, height: 0 }; }
   removeAttribute() {}
   setAttribute() {}
-  focus() {}
+  focus() { document.activeElement = this; }
+  after() {}
+  before() {}
+  replaceWith(next) {
+    if (!this.parent) return;
+    this.parent.children = this.parent.children.map(kid => (kid === this ? next : kid));
+    next.parent = this.parent;
+    this.parent = null;
+  }
+  setSelectionRange() {}
   click() {}
   blur() {}
   scrollIntoView() {}
@@ -70,13 +79,14 @@ byId.prompt.querySelector = () => new Element('label');
 byId.drawer.querySelector = () => new Element();
 byId.motd.content = { querySelector: () => null, cloneNode: () => new Element() };
 const lists = {
-  '#book > .page[id] > .text': [text('one', 'First'), text('two', 'Second')],
+  '#book > .page[id] > .text': [text('one', 'First'), text('two', 'Second'), text('glossary', 'Glossary'), text('index', 'Index')],
   '#book .contents li': [row('one'), row('two')]
 };
 const docListeners = {};
 globalThis.document = {
   documentElement: { dataset: { theme: 'matrix' } },
-  getElementById: id => (byId[id] ??= new Element()),
+  activeElement: null,
+  getElementById: id => (id === 'tapes' ? null : (byId[id] ??= new Element())),
   querySelector: sel => (sel.includes('dude-live') ? Object.assign(new Element('meta')) : sel.includes('dude-line') ? Object.assign(new Element('meta'), { content: 'Hi dude' }) : new Element()),
   querySelectorAll: sel => lists[sel] ?? [],
   createElement: tag => new Element(tag),
