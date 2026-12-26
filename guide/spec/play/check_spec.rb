@@ -33,6 +33,11 @@ describe Play::Check do
     "## Eli\n```\n#{"dude eli global\n" * count}```\n"
   end
 
+  def clear_quiet(names)
+    quiet = { 'clear.md' => names }
+    stub_const('Play::Check::PLAN', Play::Check::PLAN.merge('quiet' => quiet))
+  end
+
   it 'wants every message in a whole text' do
     expect(faults('clear.md', "```\n$ dude on\n```\n"))
       .to include('clear.md: `failed: no session` is not in the text')
@@ -52,6 +57,7 @@ describe Play::Check do
   end
 
   it 'wants every quiet step of its text' do
+    clear_quiet(['dude eli global #2'])
     expect(faults('clear.md', eli(1))).to include(
       'clear.md: `dude eli global #2` is in quiet, but no step has it'
     )
@@ -67,6 +73,7 @@ describe Play::Check do
     let(:out) { '~/.claude/CLAUDE.md:7 x' }
 
     it 'fails the step with book nothing and the real lines' do
+      clear_quiet(['dude eli global #2'])
       expect(faults('clear.md', eli(2))).to include(
         "clear.md:4 Eli: `dude eli global` differs\n" \
         "  book: (nothing)\n  gem:\n    ~/.claude/CLAUDE.md:7 x"

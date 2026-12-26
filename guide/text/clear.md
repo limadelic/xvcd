@@ -535,36 +535,34 @@ failed: no session
 
 ## Eli
 
-Eli reads the board and tells you what's out of shape. In the shell:
+Eli checks the form of your global. It reads `~/.claude/CLAUDE.md` and prints one line for each fault. Claude reads that file in every session, so a long or untidy file takes space in every brain. Run Eli each time after you change the file.
+
+In the shell:
 
 ```
 dude eli global
 ```
 
-If your file is the one from two topics ago and nothing else, he prints nothing. That's how he says it's fine. Give him something to find: open the file, go to line 7, the one with `tldr`, change the `-` at the start to a `*`, save it, and run him again:
+If there is no fault, it prints nothing.
+
+To see a fault, open the file, go to the line with `tldr`, change the `-` at the start to `*`, save the file and run the command again:
 
 ```
 ~/.claude/CLAUDE.md:7 Shortcuts mark * is not -
 ```
 
-You get the file, the line, the section, and what's wrong. One line for each fault. Put the dash back, and ask him again:
+Each line starts with the file and the line number, then comes the section, if there is one, and then what is wrong. Your line number can differ. Change the `*` back to `-` and run the command one more time. It prints nothing again.
 
-```
-dude eli global
-```
-
-Nothing. That's the good answer.
-
-These are the usual ones:
+These are the faults that you see most. In each one the file and the line number come first:
 
 - `lines 208 > 200`: the file is too long.
-- `Core rules bullets 8 > 7`: too many rules in one section. Shortcuts may have twenty.
-- `Core rules chars 279 > 255`: that rule has turned into an essay.
-- `Core rules is missing`: he expects that section. In the next release he doesn't.
-- `Music is not a region`: he calls a section a region, and he only knows certain names. Any name will do (next release).
-- `Git link a.md is not there`: a rule points at a file that doesn't exist.
+- `Core rules bullets 8 > 7`: the section has too many rules. Shortcuts can have twenty.
+- `Core rules chars 279 > 255`: the rule is too long.
+- `Core rules is missing`: the file has no section with that name. In the next release you do not need it.
+- `Music is not a region`: Eli calls a section a region, and it does not know this name. In the next release you can use any name.
+- `Git link a.md is not there`: a rule names a file that does not exist.
 
-He never changes the file, so you can run him as often as you like. He also has no idea if a rule is any good.
+Eli never changes the file. It checks only the form, and it does not know if a rule is a good one.
 
 # Chapter 4: Abide
 

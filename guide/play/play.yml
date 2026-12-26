@@ -66,7 +66,7 @@ own:
 part: [matrix.md]
 
 quiet:
-  clear.md: ['dude eli global #2']
+  clear.md: []
   matrix.md: ['dude eli global', 'dude eli global #3']
 
 prose:
