@@ -43,6 +43,13 @@ describe Play::Check do
       .to include('clear.md: `failed: no session` is not in the text')
   end
 
+  it 'installs elint before duder on the next release' do
+    install = described_class::PLAN['install']['next']
+    line = format(install, described_class::VERSIONS)
+
+    expect(line).to match(/elint\.gem.*duder\.gem/m)
+  end
+
   it 'wants every quiet step of its text' do
     clear_quiet(['dude eli global #2'])
     expect(faults('clear.md', eli(1))).to include(
