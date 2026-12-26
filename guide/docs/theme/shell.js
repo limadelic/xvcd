@@ -184,7 +184,7 @@
   const help = () => node('dl', { className: 'help' }, ...[
     ['ls', 'list the files'], ['ls part_1', 'list one folder'], [`cat ${files[0].id}`, 'read a file'],
     ['next', 'read the next file'], ['prev', 'read the file before'], ['grep dude', 'find a word'], ['/dude', 'search in the file pane'],
-    ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
+    ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'go back to the light look'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
   const tape = document.getElementById('tapes');
@@ -192,9 +192,12 @@
   let spot = reel ? tapeStart(reel) : 0;
   const SCREEN = /^(dude yolo|claude( agents)?)( |$)/;
   const SAY = {
-    screen: "That one opens a whole screen, and I haven't got it on tape. Type it in your own terminal, man.",
-    none: "I haven't got that one on tape. Type it in your own terminal, man.",
+    screen: 'This command opens a full screen, so it has no recorded output here. Type it in your own terminal.',
+    none: 'This command has no recorded output here. Type it in your own terminal.',
   };
+  const SAID = new Set([...document.querySelectorAll('#book .front')]
+    .map(front => (front.textContent + (front.nextSibling?.textContent ?? '')).split('\n')[0].replace(/^(dude:~\$|you\$|>)/, '').trim())
+    .filter(Boolean));
   const say = text => node('p', { className: 'say' }, text);
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
 
@@ -248,6 +251,7 @@
     const unit = find(word || name);
     if (Object.hasOwn(EGGS, name)) return [EGGS[name](word)];
     if (reel && ['dude', 'claude'].includes(name)) return play(text);
+    if (SAID.has(text) && !['next', 'prev'].includes(name)) return [say(SAY.none)];
     if (name === 'home') { here = null; cwd = ''; return [motd(), 'cover']; }
     if (name === 'help') return [help()];
     if (name === 'cd') {
@@ -268,7 +272,7 @@
       return page ? [page, 'term_' + word.toLowerCase().replace(/[ -]/g, '_')] : [line(`No manual entry for ${word || 'nothing'}`)];
     }
     const target = name === 'next' ? step(1) : name === 'prev' ? step(-1) : unit;
-    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? line("That was Part 1, man. It's your line.") : line(`${name}: no more files`)];
+    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? line('This is the end of Part 1. Type home to go to the start.') : line(`${name}: no more files`)];
     if (name === 'cat' && !word) return [line('usage: cat file')];
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];
@@ -373,7 +377,7 @@
 
   function run(text, address = true) {
     const command = text.trim();
-    if (command.startsWith('/')) {
+    if (command.startsWith('/') && !SAID.has(command)) {
       input.value = command;
       look();
       return input.focus({ preventScroll: true });

@@ -53,7 +53,9 @@ describe 'the chapters of the Matrix page' do
   end
 
   it 'ends the book on the Matrix page' do
-    expect(shell).to include("That was Part 1, man. It's your line.")
+    expect(shell).to include(
+      'This is the end of Part 1. Type home to go to the start.'
+    )
     expect(shell).not_to include("The rest isn't in here yet")
   end
 end
