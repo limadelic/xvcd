@@ -36,15 +36,11 @@ I used to end on that question, because I didn't have the answer. I've got one n
 
 I'm the human, by the way. That's the whole name, there's no photo on the back. It isn't a very exclusive title. You've got it too, and at the rate things are going, I'd hang on to it.
 
-![On a rainy night, a man in a trench coat stands just inside the door of the bowling alley and studies his road map, a White Russian already in his other hand, while a friend holds the door and the Dude looks on, hands in the pockets of his bathrobe.](pictures/door.webp "You only came in to ask for directions.")
-
 ## The dude
 
 So who is he?
 
 He's Claude Code with a name, a memory, and the habit of coming back. That's the clear answer. You can give it at parties, depending on the parties.
-
-![In a red booth at the bowling alley, the Dude sits in his bathrobe with a milk carton at his side and a White Russian in front of him, and the friends on either side of him don't look up from their cards.](pictures/robe.webp "He's back.")
 
 The longer one is that he's two things in one bathrobe. Some of what a programmer does is mush: read this, figure out what they meant, find a nicer way to say it. A machine that talks is good at mush. The rest isn't mush at all. Start this, stop that, count those, always do B after A. If you leave that part to a machine that talks, it'll do B after A nine times, and the tenth time it'll tell you a wonderful story about B.
 
@@ -99,8 +95,6 @@ The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
 
-![At an old slot machine, a man in a grey suit points at his three cherries and looks over at the next table, where the Dude and a friend touch glasses and don't notice.](pictures/coin.webp "Three cherries. Nobody saw.")
-
 They tell me programming is dead. Well, I was a natural-born programmer, and I feel fine. I like the new name. Vibe coder. You can laugh, it's a funny name. Now put *extreme* in front of it, tie your shoes, and see who's laughing.
 
 ## The guide
@@ -108,8 +102,6 @@ They tell me programming is dead. Well, I was a natural-born programmer, and I f
 We're going bowling.
 
 Specifically, we're going to a place whose sign lost its first letter and its last one, so it says OWLIN, in pink, over a parking lot. The regulars call it the Owlin. You'll go through it the way you go through any alley. First the shoes, then a drink, then somebody explains the rules at you, and then you play. That's four chapters, and we'll call it Part 1.
-
-![On a bench in the bowling alley, a friend looks up the rules in a red book, a finger on the page, while the Dude, one bowling shoe on and the other in his lap, drinks his White Russian through a straw.](pictures/socks.webp "He's on step one.")
 
 Each chapter has three topics, and each topic is one ball. Four times three is twelve. A perfect game of bowling, the thing people have framed over the bar, is twelve strikes in a row and not one ball more. I'm choosing to call that a plan.
 
@@ -198,8 +190,6 @@ Then don't run it on that laptop.
 
 Those old XP people had a short list of things they valued, and one of them was courage. Everybody loved that one. It looked great on a mug. But it always came as part of a set: they had the courage to change anything because they had the tests to catch them. So those are your shoes, and you need the pair. Be as brave as you like, with a commit under you.
 
-![A man stands at the lane with his eyes shut and the ball at his chest, perfectly calm, while a friend sets up the bumper rail along the gutter and the Dude watches from a bench with a White Russian.](pictures/net.webp "Somebody checked.")
-
 ```
 🧠 ██▓░░░░░░   🎳 X
 ```
@@ -257,8 +247,6 @@ There's a card taped to the wall:
 And under it, in ballpoint, the house rule. Two sessions in the same folder can edit the same file at the same time, and neither one knows. That's two people on one lane, both watching the pins. Donny's got his to himself tonight.
 
 There's a lot more to this screen, and it'll make a lot more sense when there's a crowd in it. Tonight you're only here to see that the lights work.
-
-![In a warm neon alley at night, the Dude lies back with a White Russian and his feet up on the ball return, a friend next to him smiles, and two more friends bowl, each on a lane of their own.](pictures/wave.webp "He's supervising.")
 
 ```
 🧠 ██▓░░░░░░   🎳 X X
@@ -375,8 +363,6 @@ She rubs the line out, blows the crumbs off the paper, and there he is. Everywhe
 
 That's his whole life on one page: `new`, `ls`, `on`, `off`, `mv`, `rm`, and a dash for regret. You're wearing the shoes. Your own are back there in a little wooden box, with a number on it, and you've already forgotten the number.
 
-![At the bar of the bowling alley, the barman lays a new bathrobe over the shoulders of a shy new man in a shirt and tie, and the Dude, on a stool in his own old robe, lifts his White Russian to him.](pictures/stool.webp "Long live whatshisname.")
-
 Never mind. The Dude remembers everything. It's early.
 
 ```
@@ -417,8 +403,6 @@ Here's the thing I wish somebody had told me while I was still yelling at the pa
 Picture his spot at the bar, and say nobody ever clears it. Every glass stays, and every napkin, every peanut shell, everything you've said and he's said and every file he opened to check on something. When you say a new thing, he looks over the whole counter, from the beginning, and answers. Then your new thing goes on the counter too, with his answer next to it. The next time you speak, he looks at all of it again.
 
 So he's very attentive, and he's running out of counter.
-
-![Glasses, coasters and peanut shells crowd the bar, and while the barman holds up one more full glass, the Dude points at the one empty coaster and two friends look on with small smiles.](pictures/counter.webp "Room for one more?")
 
 That counter is called the context, and the brain shows you how much of it is taken:
 
@@ -479,8 +463,6 @@ At half past eight, they're **yellow**. You're ahead of the clock, but not by do
 
 At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-![Behind the bar glow a yellow neon sun and a blue neon moon, and the barman, about to pour a drink, looks up at the clock while the Dude and a friend wait at the counter.](pictures/moon.webp "He looks at the clock first.")
-
 So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
 
 Down at the end there's a man whose company's paying, on an enterprise plan. His slates are in dollars. The sun is today and the moon is this month. The man was telling a story until he looked up at the moon. In the next release, if there's no limit that the bar knows of, his slates show only the money, and no blocks.
@@ -520,8 +502,6 @@ The Dude's landlord has a show in the back room tonight, and everybody's going, 
 But the room's empty, and the chairs are still out in the van. Somebody's got to carry them in. One trip is one answer, and the small number next to a name is its share of all the answers in this session, out of ten. A light follows whoever's carrying right now. On your bar, the light is the color behind the emoji.
 
 The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
-
-![An actor in a long red velvet robe, seen from behind with a tragic mask on the back, carries one folding chair to the stage, and four more chairs lean on the wall.](pictures/chairs.webp "Four more.")
 
 Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
@@ -589,8 +569,6 @@ So you're up the ladder with the box of letters, and Walter's holding the ladder
 "I've got nine," says Walter, and starts dictating.
 
 You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
-
-![An arm reaches from a ladder and puts one white dash on a huge empty letter board over dark bowling lanes.](pictures/board.webp "That's one.")
 
 Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
 
@@ -708,8 +686,6 @@ You know the movie. A man wants his rug back. That's all he wants! It's a perfec
 
 That man had no riley.
 
-![A hand in a burnt bathrobe sleeve holds up an open matchbook, and a car burns on the street behind it.](pictures/matches.webp "Right. The rug.")
-
 You'd think it's laziness that kills a project, or bad code. But picture yourself at one in the morning with nineteen files changed. Every change is an improvement. It's all been fascinating. And the thing you sat down to do hasn't been started. What gets you is the second good idea. And you've got a partner now who'll chase any idea you mention, instantly, at full speed, and tell you it's a great one.
 
 So there's one line, and there's one of it. When something shiny comes by, it goes in Todo, where it'll be safe, and where nine times out of ten it'll turn out to have been a briefcase. When the main thing really does change, say so out loud and replace the line. You can't have two. If you've got two main things, what you have is a sentence with *and* in it, and a long night ahead.
@@ -764,8 +740,6 @@ Here's what else gets a word out of him:
 | `Git link a.md is not there` | you're pointing at a file that doesn't exist |
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
-
-![A quiet man in a grey cardigan crouches at the foul line and puts one finger on it, right beside the tip of a bowler's shoe, while she looks down with the ball in her hands and the Dude leans in to see.](pictures/line.webp "It's a toe.")
 
 (The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
@@ -838,8 +812,6 @@ Don't ever send that one.
 
 That frog takes a long time, and what it brings back is a painting of a rug. It's a beautiful rug, there's a little shadow under the fringe. Then the frog's gone, and its counter's gone, and the painting's on the Dude's counter, right in front of him, all of it, and he has to look at it for the rest of the night.
 
-![A painting of a rug in a gold frame, taller than the man who holds it, stands on the pale place where the rug was.](pictures/painting.webp "Rug: looked into.")
-
 So this gets taped up over the pad:
 
 | Slips that work | Slips that don't |
@@ -898,8 +870,6 @@ And the thing Donny said, the one I'd been saving all night? Don't look at me. I
 
 That's how it happened to him, too. There wasn't any drama. He'd been talking all evening, and his counter filled up, and the barman came by with a napkin and a cloth. If you go over there now, he's perfectly friendly. He knows there was a haiku, it says so right there on the napkin. Ask him how it went.
 
-![A man in a bowling shirt, seen from behind, sits alone at a nearly closed bar with one napkin on the counter.](pictures/recap.webp "Did I miss anything?")
-
 He's still sitting there. I think that's what gets me. He's got the same name and he's still blue, and he looks at you like somebody who's just come in halfway through a movie. The old words are in a log on your disk somewhere, if you know where to dig. But *he* doesn't have them, and he doesn't know there's anything to miss. Walter wanted to do something, so he put the bin with the peanut shells into a coffee can, and he's started on a few words, and it's turning out to be mostly about Walter.
 
 So what do you do for the Dude? His counter's going to fill up as well. That can't be helped, they all do.
@@ -951,8 +921,6 @@ Somebody's got to want the rug.
 It's late. They've turned the lights off over the far lanes. You've got one ball left.
 
 Listen to the floor for a second. There's that rumble. You threw a ball down there, and it's coming back, and in your whole life you've never once had to ask for it. There's no sign on the wall that says *please remember to return the balls.* Nobody's relying on anybody's good intentions. There's a machine under the floor, and it does it every time.
-
-![The Dude stands between two friends with a White Russian in one hand, and his other hand already rests on the ball that waits on the ball return, while his eyes are on his friend.](pictures/pin.webp "He didn't even ask.")
 
 That's a hook. A rule on the board is a request, to somebody who's fond of you, and has a lot on his mind. A hook is under the floor. At a certain moment, before he changes a file, say, or just before a compact, Claude Code runs a command. It doesn't ask him, and he doesn't have to remember.
 
