@@ -56,5 +56,13 @@ describe Book::Theme do
         ':root[data-theme="matrix"] pre .front { display: inline; }'
       )
     end
+
+    it 'puts the phone condition in place of its name, css and js' do
+      expect(css).to include(
+        '@media (max-width: 700px) {', '@media (min-width: 701px) {'
+      )
+      expect(sut.js).to include("matchMedia('(max-width: 700px)')")
+      expect(css + sut.js).not_to include('--phone')
+    end
   end
 end

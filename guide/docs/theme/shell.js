@@ -556,6 +556,6 @@
   try {
     saved = localStorage.getItem('book_split');
   } catch (e) {}
-  split(saved === 'on' && !matchMedia('(max-width: 700px)').matches);
+  split(saved === 'on' && !matchMedia('(--phone)').matches);
   start();
 })();

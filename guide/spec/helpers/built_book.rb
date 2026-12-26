@@ -90,7 +90,9 @@ class BuiltBook
   end
 
   def theme(name)
-    File.read(File.join(ROOT, 'docs', 'theme', "#{name}.js"))
+    dir = File.join(ROOT, 'docs', 'theme')
+    phone = Book::Phone.new(File.read(File.join(dir, 'phone.css')))
+    phone.expand(File.read(File.join(dir, "#{name}.js")))
   end
 
   def node(code, env)

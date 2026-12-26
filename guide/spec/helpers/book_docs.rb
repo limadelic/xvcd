@@ -22,6 +22,7 @@ module BookDocs
     'docs/theme/matrix.css' => "p { color: green }\n",
     'docs/theme/front.css' => ".front { color: red }\n",
     'docs/theme/edition.css' => "p { color: blue }\n",
+    'docs/theme/phone.css' => "@custom-media --phone (max-width: 700px);\n",
     'docs/theme/letters.json' => %({"T": ["TT", "T "]}),
     'docs/theme/rain.js' => "var rain = 1;\n",
     'docs/theme/search.js' => "var search = 1;\n",

@@ -1,9 +1,10 @@
 require_relative '../spec_helper'
+require_relative '../helpers/book_js'
 require 'json'
 require 'open3'
 
 describe 'the keys of the book on the switches' do
-  let(:script) { read('../../docs/theme/book.js') }
+  let(:script) { BookJs.read('book.js') }
   let(:helper) { read('../helpers/reader.js') }
   let(:keys) do
     [

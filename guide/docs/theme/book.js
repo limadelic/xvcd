@@ -1,7 +1,7 @@
 (() => {
   const book = document.getElementById('book');
   const pages = [...book.querySelectorAll(':scope > .page')];
-  const phone = matchMedia('(max-width: 700px)');
+  const phone = matchMedia('(--phone)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let starts = [];
   let current = 0;

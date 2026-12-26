@@ -550,13 +550,13 @@
   }
 }
 
-@media screen and (min-width: 701px) and (max-width: 1199px) {
+@media screen and not (--phone) and (max-width: 1199px) {
   #screen {
     padding-right: 5rem;
   }
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (--phone) {
   :root[data-theme="matrix"] #shell {
     font-size: 14px;
   }

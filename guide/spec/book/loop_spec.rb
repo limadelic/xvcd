@@ -1,9 +1,10 @@
 require_relative '../spec_helper'
+require_relative '../helpers/book_js'
 require 'json'
 require 'open3'
 
 describe 'the loop of the book' do
-  let(:script) { read('../../docs/theme/book.js') }
+  let(:script) { BookJs.read('book.js') }
 
   def read(file)
     File.read(File.expand_path(file, __dir__))

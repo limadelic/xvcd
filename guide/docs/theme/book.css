@@ -350,13 +350,13 @@ body:has(#book.bound) {
   aspect-ratio: auto;
 }
 
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+@media not (--phone) and (prefers-reduced-motion: no-preference) {
   #book.bound.turning {
     transition: --shift 0.7s ease-in-out;
   }
 }
 
-@media (min-width: 701px) {
+@media not (--phone) {
   #book.bound {
     --shift: 0;
   }
@@ -532,7 +532,7 @@ body:has(#book.bound) {
   }
 }
 
-@media (max-width: 700px) {
+@media (--phone) {
   :root {
     --rail: 44px;
     --mark: min(2.25rem, calc(min(100dvh - 4.5rem, (100vw - 2rem) / 0.72) * 0.0646));
