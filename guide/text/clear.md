@@ -2,6 +2,15 @@
 
 ## The human
 
+The human is the person who works with the dude: in this book, that is you. The dude writes the code, runs the commands and reads the files. The human does what the dude cannot do:
+
+- Say what the main thing is, and what comes after it.
+- Decide when there is more than one good answer.
+- Look at the result and say if it is right.
+- Turn what goes wrong two times into a rule, so that it does not go wrong again.
+
+You do not have to know Claude Code well to start. You need a project of your own, a terminal, and work that you know well enough to judge.
+
 ## The dude
 
 There's the dude, who is Claude Code with a name, some notes and a few habits. And there's `dude`, the command you type, which gives him all that.
