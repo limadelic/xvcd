@@ -590,7 +590,7 @@ So you're up the ladder with the box of letters, and Walter's holding the ladder
 
 You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
 
-![A barman with a tray, and a policeman, a nun, two grandmothers and a bride in bathrobes, all hop on one leg past the Dude, who stands there like a general.](pictures/board.webp "It's on the board. Everybody hops.")
+![An arm reaches from a ladder and puts one white dash on a huge empty letter board over dark bowling lanes.](pictures/board.webp "That's one.")
 
 Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
 
