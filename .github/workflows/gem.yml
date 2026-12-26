@@ -1,0 +1,32 @@
+name: Gem
+
+on:
+  push:
+    branches: [main, wip]
+    paths: ['gem/**', '.github/workflows/gem.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gem-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gem:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ruby: ["4.0", "3.3"]
+    defaults:
+      run:
+        working-directory: gem
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+          working-directory: gem
+      - run: bundle exec rake
+      - run: gem build xvcd.gemspec

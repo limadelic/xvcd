@@ -1,0 +1,10 @@
+require 'rspec/core/rake_task'
+
+RSpec::Core::RakeTask.new(:spec)
+
+desc 'Lint the gem'
+task :cop do
+  sh 'bundle exec rubocop'
+end
+
+task default: [:spec, :cop]

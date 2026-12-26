@@ -1,0 +1,14 @@
+inherit_from: ../guide/.rubocop.yml
+
+Dude/OneClassPerFile:
+  Include:
+    - lib/**/*.rb
+
+Naming/FileName:
+  Exclude:
+    - spec/**/*
+    - bin/xvcd
+    - lib/xvcd/version.rb
+  CheckDefinitionPathHierarchyRoots:
+    - lib
+

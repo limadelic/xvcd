@@ -1,1 +1,4 @@
 .DS_Store
+gem/*.gem
+gem/coverage/
+gem/vendor/
