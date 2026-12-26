@@ -324,25 +324,37 @@ brain is on
 
 ## Sun and moon
 
+A Claude subscription has two usage limits: one for five hours and one for seven days. The sun shows the five hour limit, and the moon shows the seven day limit. Look at them before you start a big job, or when you have several dudes at work.
+
 ```
 🌞 ████░░░░░ 🌛 ██░░░░░░░
 ```
 
-If you pay a subscription, the sun is the five hour limit and the moon is the seven day limit. The length is how much of it you've used.
+The length is how much of the limit you have used. The color compares that with how much of the time has gone by:
 
-The color is about pace. The sun up there is a bit under half. Say you're three hours into the five. Then you're using it slower than time goes by, and it's green, and you can stop looking. Say you're only one hour in. Now you've spent almost half in a fifth of the time, more than twice as fast as the clock, and the same four blocks are red. In between, faster than the clock but not that fast, it's yellow.
+- Green: you use the limit more slowly than the time goes by. It will last.
+- Yellow: you use it faster than the time goes by, up to twice as fast.
+- Red: you use it more than twice as fast.
 
-So a long green bar is fine, and a short red one means that something's running hotter than you think. Look at the moon in the same way.
+Say the sun above is at 45 percent. Its color depends on when you look:
 
-If your company pays by the token on an enterprise plan, you get dollars there instead: the sun is what you spent today, the moon what you spent this month. When there's no known limit to compare with, you get the dollars and no blocks (next release).
+- Three hours into the five, it is green.
+- Two hours into the five, it is yellow.
+- One hour into the five, it is red.
 
-The bar only shows you. It won't slow him down and it won't stop him at red. Or you can give him a smaller model, in his session:
+So a long green bar is fine, and a short red bar is a warning. The moon works in the same way over seven days.
+
+If your company pays by the token on an enterprise plan, the sun is what you spent today and the moon is what you spent this month. If no limit is known, you see dollars and no blocks (next release).
+
+The bar only shows the usage. It does not slow the dude down, and it does not stop it at red. To use less, choose a smaller model in the session:
 
 ```
 /model
 ```
 
-It opens a list, you pick one, and he goes on with the same conversation.
+It opens a list. Pick a model, and the dude goes on with the same conversation.
+
+To take the sun and the moon out of the bar, type this in the shell:
 
 ```
 dude bar usage off
@@ -352,7 +364,7 @@ dude bar usage off
 usage is off
 ```
 
-`dude bar usage on` brings it back.
+`dude bar usage on` puts them back.
 
 ## Models
 
