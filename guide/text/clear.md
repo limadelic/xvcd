@@ -696,7 +696,7 @@ So he sends one. He can still read a file on his own, because sometimes he has t
 
 Don't take it for a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 
-He doesn't need a restart this time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it.
+He doesn't need a restart this time. In a moment he has them, and nothing on the screen tells you, so wait a little and try it.
 
 That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` still squeezes the talk, but nothing saves your words first. Once they're on, tell him, in his session:
 

@@ -969,7 +969,7 @@ That puts three of them in Claude Code's settings, and by now you know what each
 | before the compact | `dude recap` | your words go in the matchbook |
 | after the compact | `dude recap` | he knows to read them |
 
-The hooks are for every dude you've got, and the frogs they send. So Walter gets stopped too, and he'd like to speak to whoever's in charge of the floor. A plain Claude, in off the street, gets left alone. If the Dude's awake when you turn them on, he's got them in about half a minute, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
+The hooks are for every dude you've got, and the frogs they send. So Walter gets stopped too, and he'd like to speak to whoever's in charge of the floor. A plain Claude, in off the street, gets left alone. If the Dude's awake when you turn them on, he's got them in a moment, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
 So that's the last piece. Look at what's sitting on that stool, you built that. He's got a name that he can't lose. He's got a meter, and rules, and somebody who checks the rules. He's got one thing that matters, in his pocket. He's got help, and a floor under him that remembers. A few hours ago he was three words in a file.
 
