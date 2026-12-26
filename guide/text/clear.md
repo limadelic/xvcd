@@ -33,6 +33,20 @@ The tidy way out comes in the next release. It's written and it works, but it is
 
 ## Extreme vibe coding
 
+XP said: code review is good, so pair program all the time. Testing is good, so write tests first. Integration is good, so integrate continuously.
+
+XVC says the same thing about AI: lean into it completely. Take each XP practice and ask what it becomes when AI is fully in the loop. Not adapt it. Not water it down. Run it without the governor.
+
+XP was limited by human execution speed. Every practice was constrained by what a human pair could actually do. AI removes those constraints. XVC isn't a reinvention of XP. It's XP ungoverned.
+
+The Dude is the reference implementation of XVC on Claude Code. Like Rails to Ruby: not the thing itself, but an opinionated layer on top that makes a specific way of building practical.
+
+Most vibe coding is coins thrown at a slot machine: prompt, hope, get something, throw it away, try again. No discipline, no repeatability, no quality floor.
+
+The Dude codifies what actually works so the output is consistent and principled, not lucky.
+
+In XVC, the Dude isn't a tool you prompt. It's the pair. A pair has opinions. A pair pushes back. A pair has a working style you develop together over time.
+
 ## The guide
 
 Those are the four chapters of Part 1: Bootstrap, Bar, Rules and Abide. You'll make one dude at the start and keep him until the end, and he'll get better as he goes. Follow along with your own terminal, in order, because later chapters use what you made in the earlier ones.
@@ -73,10 +87,10 @@ Anthropic, who make Claude Code, say to use this mode only in a container or a v
 Run it in a project folder with everything committed, never in your home folder. To make a new one:
 
 ```
-mkdir rug
-cd rug
+mkdir demo
+cd demo
 git init
-git commit --allow-empty -m "before the dude"
+git commit --allow-empty -m "first commit"
 ```
 
 The last line makes an empty commit, so there is a point to go back to. An empty folder is enough for now. Then:
@@ -432,7 +446,7 @@ He writes it down in his own words, more or less like this:
 
 ## Rules
 
-- drink: white russian
+- tests: run them before a push
 ```
 
 To check what he really wrote, ask from inside his session, with `!` in front, so that it runs as a command and doesn't go to him as talk:
