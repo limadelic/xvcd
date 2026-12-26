@@ -70,20 +70,29 @@ In XVC, the Dude isn't a tool you prompt. It's the pair. A pair has opinions. A 
 
 ## The guide
 
-Those are the four chapters of Part 1: Bootstrap, Bar, Rules and Abide. You'll make one dude at the start and keep him until the end, and he'll get better as he goes. Follow along with your own terminal, in order, because later chapters use what you made in the earlier ones.
+Part 1 has four chapters: Bootstrap, Bar, Rules and Abide. You make one dude in Chapter 1 and use the same one to the end. Do the chapters in order, in your own project, because each one uses what you made before.
 
-There are two places to type, and mixing them up is the easiest mistake to make in here. One is the shell, the plain terminal. If I don't say otherwise, that's where a command goes. The other is his session, where you're talking to him, and I'll say "tell him" or "in the session" when I mean that one. A line in the session that starts with `!` is a shell command run from inside the conversation, and you'll need it in Chapter 3.
+There are two places to type:
 
-The first two commands to learn are:
+- The shell is your terminal. A command in this book goes there, if the text does not say something else.
+- The session is where you talk to the dude. The text says "in the session" when a line goes there.
+
+A line in the session that starts with `!` runs as a shell command from inside the session. You need it from Chapter 3 on.
+
+You make your dude in Chapter 1 with `dude new`. After that, when you stop for the day, turn it off. The next time, turn it on, and the conversation goes on where it was:
 
 ```
 dude off
 dude on
 ```
 
-The first turns him off, the second brings him back. There's no name in them, so they're about the dude called dude, and they never touch anybody else. If you mean somebody else, you say who. He doesn't exist yet, so don't type them now. You'll make him in Chapter 1 with `dude new`, and they'll work from then on.
+Type both in the shell. With no name, they are for the dude with the name dude.
 
-The things marked (next release) aren't in duder 0.2.6, the version this book was written with. Read them, and try them when they arrive. `gem list duder` shows which version you have, and a later one may have them already.
+This book describes duder 0.2.6. What is marked (next release) is not in that version. To see which version you have:
+
+```
+gem list duder
+```
 
 # Part 1: Solo Dude
 
