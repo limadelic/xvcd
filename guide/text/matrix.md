@@ -343,16 +343,26 @@ What would you remember of tonight if somebody asked you next week? The story, s
 
 So don't take the forgetting personally. Look down, see that he's in the red, and stop explaining the same thing to him louder.
 
-You can have the line without going into the session (next release). The first of these prints it in the shell, the second prints one piece of it, and the third takes a piece away:
+You can have the line without going into the session (next release). This one prints all of it in the shell:
 
 ```
 dude:~$ dude bar
+```
+
+And this one prints one piece of it, here the brain:
+
+```
 dude:~$ dude bar brain
+```
+
+If he hasn't had a bar yet, it says `no bar yet for dude`. You can also take a piece away:
+
+```
 dude:~$ dude bar brain off
 brain is off
 ```
 
-If he hasn't had a bar yet, it says `no bar yet for dude`. And put the brain back with `dude bar brain on`. If the human could keep only one piece, it'd be that one.
+Put the brain back with `dude bar brain on`. If the human could keep only one piece, it'd be that one.
 
 ## Sun and moon
 
@@ -472,11 +482,22 @@ You can do better on the first try. I don't have an editor in here, so open `~/.
 
 The first section is how things are done here. The second one saves your hands. A shortcut is a word, and the line says what he does when you type that word. I run on those. He gives you nine paragraphs about a semicolon, you type `tldr`, you get one line.
 
-To see what's on the board without an editor, there's a command. On the tape the board is the one above. Yours shows yours. The first command prints the whole thing. The other two print one section, because part of the name is enough:
+To see what's on the board without an editor, there's a command. On the tape it's the board above, and yours shows yours. This prints the whole thing:
 
 ```
 dude:~$ dude global
-dude:~$ dude global shortcuts
+# Core rules
+
+- run the tests before a commit
+
+# Shortcuts
+
+- tldr: say it again in one line
+```
+
+For one section, add its name. Part of the name is enough:
+
+```
 dude:~$ dude global short
 # Shortcuts
 

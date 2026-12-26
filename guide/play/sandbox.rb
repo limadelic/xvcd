@@ -8,6 +8,7 @@ require_relative 'terminal'
 module Play
   class Sandbox
     COLOUR = /\e\[[\d;]*m/
+    OURS = %w[claude open security].freeze
     WHERE = 'puts Dir.home, Dir.tmpdir, Gem.dir, Gem.path'.freeze
     READER = {
       'GIT_AUTHOR_NAME' => 'reader', 'GIT_COMMITTER_NAME' => 'reader',
@@ -26,6 +27,7 @@ module Play
       @dir = home
       [home, gems, tmp].each { FileUtils.mkdir_p(_1) }
       guard
+      OURS.each { ours(_1) }
     end
 
     def run(command, session: nil)
@@ -95,6 +97,12 @@ module Play
       out, status = run("ruby -rtmpdir -e '#{WHERE}'")
       inside = out.lines.all? { _1.start_with?('~', "#{@root}/") }
       raise "not in the sandbox:\n#{out}" unless status.zero? && inside
+    end
+
+    def ours(name)
+      found, = run("command -v #{name}")
+      raise "not the #{name} of play: #{found}" unless
+        found == File.join(__dir__, name)
     end
   end
 end

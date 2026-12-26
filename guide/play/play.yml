@@ -51,6 +51,9 @@ before:
     shown: true
 
 own:
+  poignant.md:
+    dude global:
+      file: '# Core rules'
   matrix.md:
     dude new: {}
     'dude ls #2':

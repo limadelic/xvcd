@@ -436,16 +436,26 @@ Once you know about the counter, a lot of the old cursing explains itself. He wa
 
 So keep an eye on the shaded part. When it jumps, ask yourself what he just put on the counter. It's nearly always something big he read to find something small. We'll be doing something about that, and it's the reason there's a Chapter 4.
 
-*Next release:* you can ask for the bar from the shell, all of it or just one piece.
+*Next release:* you can ask for the bar from the shell, and this draws you the whole line:
 
 ```
 $ dude bar
+```
+
+If he's never drawn a bar yet, he'll say `no bar yet for dude`. You can ask for one piece, too, and this draws just the brain:
+
+```
 $ dude bar brain
+```
+
+And this takes it off the bar:
+
+```
 $ dude bar brain off
 brain is off
 ```
 
-I know. Everybody's had a morning like that. If he's never drawn a bar yet, he'll say `no bar yet for dude`.
+I know. Everybody's had a morning like that.
 
 Oh, and that line at the bottom of every topic. This book's got a bar as well. The solid part's what you walked in with, and the shaded part is what I've put in your head since. You'll have noticed that it only goes one way.
 
@@ -596,15 +606,20 @@ Here's what you type into the file, star and all:
 * tldr: say it again in one line
 ```
 
-You can read the board from the shell, too, without opening the file:
+You can read the board from the shell, too, without opening the file. This prints all of it:
 
 ```
 $ dude global
-$ dude global shortcuts
-$ dude global short
 ```
 
-The first one prints it all. The other two print the shortcuts, because part of a section's name is enough.
+For only the shortcuts it's `dude global shortcuts`, and you don't have to finish the word:
+
+```
+$ dude global short
+# Shortcuts
+
+* tldr: say it again in one line
+```
 
 There's one person who hasn't read it. The Dude read the board on his way in, before you got the ladder out, and he's been at the bar ever since, with his back to it. Send him out and back in:
 
@@ -662,7 +677,14 @@ And now check that he did. Put an exclamation mark in front, and you're running 
 - riley: find the rug
 ```
 
-If you try it from a plain shell, it says `failed: no session`. That's fair. It's his pocket, so you've got to be standing next to him.
+That only works in there with him. Out in a plain shell, you get this:
+
+```
+$ dude local
+failed: no session
+```
+
+That's fair. It's his pocket, so you've got to be standing next to him.
 
 There are three sections in a local, and that's enough for anybody:
 

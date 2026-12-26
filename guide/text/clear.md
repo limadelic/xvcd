@@ -318,11 +318,16 @@ When the glass is full, Claude does the squeeze from Chapter 1, the one that sen
 
 It's easy to take the forgetting personally. Now you can look down, see that he's in the red, and stop explaining the same thing to him louder.
 
-You can have the same thing without going into the session (next release). The first of these prints the line in the shell, the second prints one piece of it, and the third takes a piece away:
+You can have the same thing without going into the session (next release). The first of these prints the line in the shell, and the second prints one piece of it:
 
 ```
 dude bar
 dude bar brain
+```
+
+If he hasn't had a bar yet, it says `no bar yet for dude`. You can also take a piece away:
+
+```
 dude bar brain off
 ```
 
@@ -330,7 +335,7 @@ dude bar brain off
 brain is off
 ```
 
-If he hasn't had a bar yet, it says `no bar yet for dude`. And put the brain back with `dude bar brain on`. If I could only keep one piece, I'd keep that one.
+Put the brain back with `dude bar brain on`. If I could only keep one piece, I'd keep that one.
 
 ## Sun and moon
 
@@ -455,11 +460,13 @@ When you want to know what's on the board without opening an editor, ask in the 
 
 ```
 dude global
-dude global shortcuts
-dude global short
 ```
 
-The first one prints the whole thing. The other two print one section, because part of the name is enough:
+That prints the whole thing. For one section, add its name, and part of the name is enough:
+
+```
+dude global short
+```
 
 ```
 # Shortcuts
@@ -527,6 +534,10 @@ To check what he really wrote, ask from inside his session, with `!` in front, s
 ```
 
 `! dude local` prints everything. It has to be in the session, because it's his local and the command needs to know whose. In a plain shell you get this:
+
+```
+dude local
+```
 
 ```
 failed: no session
