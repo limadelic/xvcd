@@ -568,9 +568,11 @@ Eli never changes the file. It checks only the form, and it does not know if a r
 
 ## Minion
 
-It's a subagent: a second Claude. It gets the errand. All that reached his brain was the errand and the answer.
+A minion is a subagent: a second Claude that the dude starts for one job. It has its own brain. It does the job, sends back a short answer and stops. What it read on the way stays out of the brain of the dude.
 
-Add a line under Shortcuts, in `~/.claude/CLAUDE.md`:
+Use a minion for work that reads a lot and needs little thinking, such as a search in many files, a test run or a long log. The dude keeps its brain free for the decisions, and a small model does the reading.
+
+Make a shortcut for it. In `~/.claude/CLAUDE.md`, add the last line here under Shortcuts:
 
 ```
 # Shortcuts
@@ -579,36 +581,34 @@ Add a line under Shortcuts, in `~/.claude/CLAUDE.md`:
 - abide: send a minion on haiku for the legwork
 ```
 
-Run `dude eli global`.
+Check the file with `dude eli global`. Then start the dude again in the shell, so that it reads the new line:
 
 ```
 dude off
 dude on
 ```
 
-Open his row. Before you type anything, look at the bar and remember it. Then give him something:
+Open the session, look at the brain in the bar, and give the dude a job with the shortcut in front:
 
 ```says
 abide: find every place where we read an environment variable, and list the file and line
 ```
 
-You'll see him send somebody. When the list is back, look at the bar again. The brain has hardly moved, and Haiku's number has a reason to go up. If you want to see the other version, ask for the same kind of search without the word, and watch the shaded blocks come in.
+The dude starts a minion and tells you when the list is there. Look at the bar again: the brain has grown only a little, and the share of Haiku 🐸 can go up.
 
-The errand is where it goes wrong. "Look into the config and improve it" is bad. The minion wasn't here for the conversation. It'll come back with something large and confident, and now the dude has to read all that, and you've lost what you saved.
+A minion does not know your conversation. It gets only the job that the dude writes for it, so a job must be small and clear:
 
-So cut the work small. If you can't say in one sentence what should come back, it's not an errand yet.
+- Say what must come back, in one sentence. If you cannot, cut the job into smaller ones.
+- Good: "list each file that reads an environment variable, with the line".
+- Bad: "look into the config and improve it". The answer is long, and the dude has to read all of it.
 
-You'll still get one wrong now and then, and you won't notice, because a minion that's lost looks the same as a minion that's busy. So a minion gets ten minutes for a job (next release). After that, the next time it reaches for anything, it's told:
+A minion can get lost, and from outside it looks the same as one that works. So with the hooks of this chapter on, a minion has ten minutes for a job (next release). After that, the next time it uses a tool, it is told:
 
 ```
 time is up: report what is done and what is left, then stop
 ```
 
-That's a hook, and the hooks are at the end of this chapter.
-
-Don't send the next one out with the same errand. It'll get lost in the same place. Take what's left and cut a smaller piece off it. XP people called it baby steps: a step so small that it's hard to get wrong, then look where you are, then the next one. And when a step didn't work, you didn't push harder, you took a smaller one.
-
-Picking the next step is what the big model is for.
+Do not send the next minion with the same job. Take what is left and give it a smaller part.
 
 ## Recap
 
