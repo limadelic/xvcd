@@ -13,7 +13,6 @@ require_relative 'pictures'
 require_relative 'plan'
 require_relative 'search'
 require_relative 'shell'
-require_relative 'slug'
 require_relative 'source'
 require_relative 'switch'
 require_relative 'tapes'
@@ -40,6 +39,11 @@ module Book
       @output
     end
 
+    def places
+      layout = Layout.new(units({}))
+      [layout.places, layout.ids].map { |ids| ['cover', *ids, 'back'] }
+    end
+
     private
 
     def page
@@ -63,13 +67,12 @@ module Book
     def faces
       Version.all.map do |version|
         image = @theme.image(version.face)
-        TextSwitch::Face.new(version, image, topics(version))
+        TextSwitch::Face.new(version, image, *places_of(version))
       end
     end
 
-    def topics(version)
-      file = File.join(@root, version.plan)
-      Plan.new(file).topics.map { |name| Slug.of(name) }
+    def places_of(version)
+      Build.new(root: @root, version: version, output: nil, edition: nil).places
     end
 
     def shell

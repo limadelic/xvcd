@@ -59,6 +59,19 @@ describe Book::Layout do
     )
   end
 
+  it 'gives the places in order: all, and the ones with a page' do
+    glossary = unit(
+      'glossary', 'glossary', false, ['a', '<dt id="term_a">A</dt>']
+    )
+    empty = unit('pattern', 'visitor', true, [])
+    list = [title, part, pattern, empty, glossary]
+    sut = described_class.new(list)
+    expect(sut.places).to eq(%w[title orders observer glossary term_a])
+    expect(sut.ids).to eq(
+      %w[title orders observer visitor glossary term_a]
+    )
+  end
+
   it 'gives no page and no blank to a unit with no text' do
     empty = unit('pattern', 'visitor', true, [])
     expect(described_class.new([title, empty]).numbers).to eq('title' => 1)

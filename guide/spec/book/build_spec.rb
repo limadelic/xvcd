@@ -330,10 +330,11 @@ describe Book::Build do
     )
   end
 
-  it 'gives the button the file and the topics of the next text' do
+  it 'gives the button the file and the places of the next text' do
     expect(html).to include(
       'data-text="poignant" data-file="poignant.html" ' \
-      'data-topics="observer visitor mediator"'
+      'data-topics="cover title contents orders observer flow mediator ' \
+      'glossary term_agent term_route index back"'
     )
   end
 
@@ -369,6 +370,8 @@ describe Book::Build, 'when it builds' do
       edition: '2026-12-22'
     )
   end
+
+  before { allow(sut).to receive(:places_of).and_return([[], []]) }
 
   it 'reads the glossary once' do
     expect(Book::Glossary).to receive(:new).once.and_call_original

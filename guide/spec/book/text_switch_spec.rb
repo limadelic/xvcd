@@ -5,7 +5,9 @@ require_relative '../../book/version'
 describe Book::TextSwitch do
   let(:faces) do
     Book::Version.all.map do |version|
-      described_class::Face.new(version, "data:#{version.name}", %w[observer])
+      described_class::Face.new(
+        version, "data:#{version.name}", %w[observer], %w[observer flow]
+      )
     end
   end
   let(:clear) { described_class.new(Book::Version.new('clear'), faces) }
@@ -33,8 +35,9 @@ describe Book::TextSwitch do
     expect(matrix.html).to include('data-text="clear" data-file="index.html"')
   end
 
-  it 'gives the button the topics of the next text' do
+  it 'gives the button the places of the next text and of its own' do
     expect(clear.html).to include('data-topics="observer"')
+    expect(clear.html).to include('data-here="observer flow"')
   end
 
   it 'has no menu, no list and no frame' do

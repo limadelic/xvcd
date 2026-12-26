@@ -7,7 +7,7 @@
   let current = 0;
   let shown = null;
   let anims = [];
-  let term = null;
+  let asked = null;
   let down = null;
   let touch = null;
 
@@ -122,7 +122,7 @@
   }
 
   function sync(method) {
-    const hash = term ? '#' + term : '#' + pages.slice(current).find(p => p.id).id;
+    const hash = '#' + (asked ?? pages.slice(current).find(p => p.id).id);
     if (location.hash !== hash) history[method](null, '', hash);
   }
 
@@ -130,15 +130,15 @@
     const id = hash.slice(1);
     const el = document.getElementById(id);
     const page = pages.find(p => p === el || p.contains(el));
-    term = page && page !== el ? id : null;
+    asked = page ? id : null;
     current = page ? pages.indexOf(page) : 0;
     paint(animate);
-    if (term) page.querySelector('.text').scrollTop = el.offsetTop;
+    if (page && page !== el) page.querySelector('.text').scrollTop = el.offsetTop;
   }
 
   function go(k) {
     if (k < 0 || k >= starts.length || k === opening()) return;
-    term = null;
+    asked = null;
     current = starts[k];
     paint(true);
     sync('pushState');

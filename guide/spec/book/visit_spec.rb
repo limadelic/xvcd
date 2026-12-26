@@ -10,7 +10,6 @@ describe 'a visit with the two buttons' do
   before(:all) do
     root = BookDocs.write(Dir.mktmpdir('guide'))
     %w[template.html.erb theme.js].each { |file| real(root, file) }
-    poignant(root)
     @pages = Book::Version.all.to_h do |version|
       [version.file, page(root, version)]
     end
@@ -19,15 +18,6 @@ describe 'a visit with the two buttons' do
   def real(root, file)
     theme = File.expand_path('../../docs/theme', __dir__)
     FileUtils.cp(File.join(theme, file), File.join(root, 'docs', 'theme'))
-  end
-
-  def poignant(root)
-    %w[.md _glossary.md].each do |tail|
-      FileUtils.cp(
-        File.join(root, 'text', "clear#{tail}"),
-        File.join(root, 'text', "poignant#{tail}")
-      )
-    end
   end
 
   def page(root, version)
@@ -117,9 +107,14 @@ describe 'a visit with the two buttons' do
     end
   end
 
-  it 'leaves out a topic that the next version has not got' do
+  it 'goes to the place before a topic the next version has not got' do
     shown = visit('poignant.html#mediator', 'it.tale()')
-    expect(shown[:page]).to eq('matrix.html')
+    expect(shown[:page]).to eq('matrix.html#observer')
+  end
+
+  it 'goes to the place before a topic with no page' do
+    shown = visit('index.html#visitor', 'it.tale()')
+    expect(shown[:page]).to eq('poignant.html#observer')
   end
 
   it 'keeps the topic from its second page' do
