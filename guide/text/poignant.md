@@ -364,8 +364,6 @@ removed: dude
 
 There wasn't a name in that, so that was the Dude himself. `dude ls` still shows him, with a line through him. For Walter you'd have to say so, `dude rm walter` or `dude walter rm`, she'll take it either way around. Donny's looking at the line.
 
-![An empty red bar stool with a bathrobe belt over its back, and a half full glass on the bar with a napkin on top.](pictures/stool.webp "He'll be back.")
-
 So she turns the pencil over:
 
 ```
@@ -376,6 +374,8 @@ back: dude
 She rubs the line out, blows the crumbs off the paper, and there he is. Everywhere else in the shell, a dash near an `rm` means you're pressing harder. Here it's the end with the eraser.
 
 That's his whole life on one page: `new`, `ls`, `on`, `off`, `mv`, `rm`, and a dash for regret. You're wearing the shoes. Your own are back there in a little wooden box, with a number on it, and you've already forgotten the number.
+
+![At the bar of the bowling alley, the barman lays a new bathrobe over the shoulders of a shy new man in a shirt and tie, and the Dude, on a stool in his own old robe, lifts his White Russian to him.](pictures/stool.webp "Long live whatshisname.")
 
 Never mind. The Dude remembers everything. It's early.
 
