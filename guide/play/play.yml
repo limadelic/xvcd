@@ -75,3 +75,77 @@ prose:
     run: dude bar on
 
 last: gem uninstall duder
+
+inline:
+  - command: dude api off
+    given: [dude new api color blue]
+    proof: claude agents
+    shows: '[]'
+    hides: api
+  - command: dude api on
+    given: [dude new api color blue, dude api off]
+    proof: claude agents
+    shows: api
+  - command: dude off api
+    given: [dude new api color blue]
+    proof: claude agents
+    shows: '[]'
+    hides: api
+  - command: dude api rm
+    given: [dude new api color blue]
+    proof: cat ~/.claude/dude/roster.json
+    shows: '"removed": true'
+  - command: dude rm api
+    given: [dude new api color blue]
+    proof: cat ~/.claude/dude/roster.json
+    shows: '"removed": true'
+  - command: dude minion
+    next: true
+    given: [dude new]
+    stdin: '{"session_id":"SESSION","tool_name":"Bash","tool_input":{"command":"ls"},"cwd":"/"}'
+    shows: send the minion
+  - command: dude recap
+    next: true
+    given:
+      - dude new
+      - >-
+        printf '{"type":"user","origin":{"kind":"human"},"timestamp":"2026-12-26T10:00:00.000Z","message":{"role":"user","content":"ship the demo"}}\n' > transcript.jsonl
+    stdin: '{"hook_event_name":"PreCompact","session_id":"SESSION","cwd":"/","transcript_path":"transcript.jsonl"}'
+    proof: cat ~/.claude/dudes/dude/CLAUDE.local.md
+    shows: '- ship the demo'
+  - command: dude bar usage on
+    given: [dude bar usage off]
+    proof: dude bar
+    shows: usage on
+    hides: usage off
+  - command: dude bar models on
+    given: [dude bar models off]
+    proof: dude bar
+    shows: models on
+    hides: models off
+  - command: '! dude local'
+    given:
+      - dude new
+      - >-
+        printf "## Riley\n\n- riley: ship the demo\n\n## Todo\n\n- readme: add a picture\n\n## Rules\n\n- tests: run them before a push\n" > $HOME/.claude/dudes/dude/CLAUDE.local.md
+    shows: |-
+      ## Riley
+
+      - riley: ship the demo
+
+      ## Todo
+
+      - readme: add a picture
+
+      ## Rules
+
+      - tests: run them before a push
+  - command: '! dude local todo'
+    given:
+      - dude new
+      - >-
+        printf "## Riley\n\n- riley: ship the demo\n\n## Todo\n\n- readme: add a picture\n\n## Rules\n\n- tests: run them before a push\n" > $HOME/.claude/dudes/dude/CLAUDE.local.md
+    shows: |-
+      ## Todo
+
+      - readme: add a picture

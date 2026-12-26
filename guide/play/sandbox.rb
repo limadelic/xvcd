@@ -18,24 +18,24 @@ module Play
       'TERM' => 'xterm-256color'
     }.freeze
 
-    def self.open
-      Dir.mktmpdir('play') { |root| yield new(File.realpath(root)) }
+    def self.open(gems = nil)
+      Dir.mktmpdir('play') { |root| yield new(File.realpath(root), gems) }
     end
 
-    def initialize(root)
+    def initialize(root, gems_from = nil)
       @root = root
       @dir = home
-      [home, gems, tmp].each { FileUtils.mkdir_p(_1) }
+      make(gems_from)
       guard
       OURS.each { ours(_1) }
     end
 
-    def run(command, session: nil)
+    def run(command, session: nil, input: nil)
       return move(command) if command.start_with?('cd ')
 
       out, status = Open3.capture2e(
         env(session), 'sh', '-c', command,
-        chdir: @dir, stdin_data: answer(command), unsetenv_others: true
+        chdir: @dir, stdin_data: input || answer(command), unsetenv_others: true
       )
       [tidy(out).gsub(COLOUR, '').rstrip, status.exitstatus]
     end
@@ -48,6 +48,8 @@ module Play
     end
 
     attr_reader :status
+
+    def gems = File.join(@root, 'gems')
 
     def here(path, text) = write(path, text, @dir)
 
@@ -69,9 +71,12 @@ module Play
 
     def home = File.join(@root, 'home')
 
-    def gems = File.join(@root, 'gems')
-
     def tmp = File.join(@root, 'tmp')
+
+    def make(gems_from)
+      [home, gems, tmp].each { FileUtils.mkdir_p(_1) }
+      FileUtils.cp_r("#{gems_from}/.", gems) if gems_from
+    end
 
     def move(command)
       dir = File.expand_path(target(command), @dir)
