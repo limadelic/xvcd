@@ -1,3 +1,11 @@
+let guideKey = '';
+try { guideKey = sessionStorage.getItem('xvcd_key') ?? ''; } catch (e) {}
+const hashKey = location.hash.match(/^#key=(.*)$/);
+if (hashKey) {
+  guideKey = hashKey[1];
+  try { sessionStorage.setItem('xvcd_key', guideKey); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+}
 let theme = location.search.slice(1)
 try { if (!['matrix', 'classic'].includes(theme)) theme = localStorage.getItem('book_theme') } catch (e) {}
 if (theme === 'matrix') document.documentElement.dataset.theme = 'matrix'
@@ -582,25 +590,6 @@ const rain = (() => {
     else picture.addEventListener('load', begin, { once: true });
   };
 })();
-const tapeWords = text => text.trim().split(/\s+/).join(' ');
-
-function tapeRun(tapes) {
-  return Object.keys(tapes).sort((a, b) => a - b).flatMap(mark => tapes[mark].map(take => ({ ...take, mark })));
-}
-
-function tapeStart(run) {
-  return Math.max(0, run.findIndex(take => take.mark === '6'));
-}
-
-function tapeStep(run, place, typed) {
-  const want = tapeWords(typed);
-  const ls = want === 'dude ls';
-  const hits = run.flatMap((take, i) => (tapeWords(take.command) === want ? [i] : []));
-  const i = hits.find(n => (ls ? n >= place : n > place)) ?? hits.findLast(n => n <= place);
-  if (i === undefined) return null;
-  return { take: run[i], place: ls ? place : i };
-}
-
 const TAPE_PAGE = [3, 6, 4];
 const TAPE_TEXT = [169, 216, 181];
 const TAPE_NAMED = [
@@ -612,93 +601,12 @@ const TAPE_NAMED = [
 
 const tapeHex = hex => [hex >> 16, (hex >> 8) & 255, hex & 255];
 
-function tapeCube(n) {
-  const steps = [Math.floor(n / 36), Math.floor(n / 6) % 6, n % 6];
-  return steps.map(step => (step ? step * 40 + 55 : 0));
-}
-
-function tapeIndexed(n) {
-  if (!(n <= 255)) return null;
-  if (n < 16) return tapeHex(TAPE_NAMED[n]);
-  return n < 232 ? tapeCube(n - 16) : Array(3).fill(n * 10 - 2312);
-}
-
-function tapeTrue(rgb) {
-  return rgb.length === 3 && rgb.every(part => part <= 255) ? rgb : null;
-}
-
-function tapeLong(codes) {
-  const [kind, ...rest] = codes.splice(0, codes[0] === 5 ? 2 : 4);
-  if (kind === 5) return tapeIndexed(rest[0]);
-  return kind === 2 ? tapeTrue(rest) : null;
-}
-
-function tapeShort(code) {
-  const base = [30, 40, 90, 100].find(at => code >= at && code < at + 8);
-  if (!base) return {};
-  const color = tapeHex(TAPE_NAMED[code - base + (base < 90 ? 0 : 8)]);
-  return base % 60 === 30 ? { fg: color } : { bg: color };
-}
-
-const TAPE_CODES = {
-  9: () => ({ gone: true }),
-  29: () => ({ gone: false }),
-  38: codes => ({ fg: tapeLong(codes) }),
-  39: () => ({ fg: null }),
-  48: codes => ({ bg: tapeLong(codes) }),
-  49: () => ({ bg: null })
-};
-
-function tapeCode(mode, codes) {
-  const code = codes.shift();
-  if (code === 0) return {};
-  return { ...mode, ...(TAPE_CODES[code]?.(codes) ?? tapeShort(code)) };
-}
-
-function tapeSgr(mode, params) {
-  const codes = params.split(';').map(Number);
-  let next = mode;
-  while (codes.length) next = tapeCode(next, codes);
-  return next;
-}
-
-function tapeLinear(part) {
-  const v = part / 255;
-  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-}
-
-function tapeLight(rgb) {
-  const [r, g, b] = rgb.map(tapeLinear);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function tapeContrast(one, two) {
-  const [low, high] = [one, two].map(tapeLight).sort((a, b) => a - b);
-  return (high + 0.05) / (low + 0.05);
-}
-
-function tapeRead(text, back) {
-  if (tapeContrast(text, back) >= 4.5) return text;
-  const [black, white] = [[0, 0, 0], [255, 255, 255]];
-  const dark = tapeContrast(black, back) > tapeContrast(white, back);
-  return dark ? black : white;
-}
-
-const tapeRgb = rgb => `rgb(${rgb.join(', ')})`;
-
-function tapeStyle({ fg, bg }) {
-  if (!fg && !bg) return {};
-  const color = tapeRgb(tapeRead(fg ?? TAPE_TEXT, bg ?? TAPE_PAGE));
-  return bg ? { color, backgroundColor: tapeRgb(bg) } : { color };
-}
 const LIVE_END = /\x1b\]777;exit=(\d+)\x07$/;
 const LIVE_HOLD = /^\x1b\]777;exit=\d*\x07?$/;
 
-const isLive = text => /^dude(\s|$)/.test(text.trim());
+const isLive = text => /^(dude|claude)(\s|$)/.test(text.trim());
 
 const isStop = e => e.key === 'c' && e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-
-const liveCols = (px, ch) => Math.min(500, Math.max(1, Math.floor(px / ch)));
 
 function liveCut(raw) {
   const at = raw.lastIndexOf('\x1b');
@@ -712,50 +620,6 @@ function liveEnd(raw) {
   return end ? { text: raw.slice(0, end.index), exit: Number(end[1]) } : { text: raw, exit: null };
 }
 
-async function liveRun(send, line, cols, put, open, code) {
-  let res;
-  try {
-    res = await send('/run', new URLSearchParams({ line, rows: 24, cols, ...(code && { code }) }));
-  } catch (e) {
-    return 'lost';
-  }
-  if (res.status === 422) {
-    const refused = (await res.text()).trim();
-    return refused ? { refused } : 'lost';
-  }
-  if (res.status === 409) return 'busy';
-  if (res.status === 410) return 'late';
-  if (res.status === 428) return res.json();
-  if (res.status !== 200) return 'lost';
-  if (res.headers.get('Run')) return open(res);
-  const reader = res.body.getReader();
-  const utf8 = new TextDecoder();
-  let held = '';
-  for (let part = await reader.read(); !part.done; part = await reader.read()) {
-    held += utf8.decode(part.value, { stream: true });
-    const cut = liveCut(held);
-    put(cut.text);
-    held = cut.rest;
-  }
-  const end = liveEnd(held + utf8.decode());
-  put(end.text);
-  return end.exit === null ? 'stopped' : 'done';
-}
-
-const TAPE_NOTE = 'This is a tape. For the real one: dude guide';
-const LIVE_TAPE_NOTE = 'This is a tape. For the real one, use your own terminal.';
-
-const LIVE_NONE = 'This one changes something or starts Claude. ' +
-  'Type it in your own terminal for now.';
-
-const tapeNone = (live, text, words) => (live && isLive(text) ? LIVE_NONE : words);
-
-const tapeNote = (live, noted) => (live ? LIVE_TAPE_NOTE : noted ? '' : TAPE_NOTE);
-
-const PUT_FRONT = /(<span class="front dude">dude:~\$<\/span>) (dude [^\n<]*)/g;
-const PUT_CODE = /(?<!<pre[^>]*>)<code>(dude [^\n<]*)<\/code>/g;
-const putSpan = cmd => `<span class="put" role="button" tabindex="0" data-put="${cmd.replace(/"/g, '&quot;')}">${cmd}</span>`;
-const livePut = html => html.replace(PUT_FRONT, (all, front, cmd) => `${front} ${putSpan(cmd)}`).replace(PUT_CODE, (all, cmd) => `<code>${putSpan(cmd)}</code>`);
 const putFill = (put, collapsed) => (collapsed && put ? put.trim() : '');
 const TERM_NAMES = [
   'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
@@ -879,15 +743,6 @@ async function termPour(reader, write) {
   return liveEnd(String.fromCharCode(...rest));
 }
 
-const termFlush = term => new Promise(done => term.write(new Uint8Array(), done));
-
-function termText(term) {
-  const { normal } = term.buffer;
-  const rows = Array.from({ length: normal.length }, (_, row) => normal.getLine(row).translateToString(true));
-  while (rows.at(-1) === '') rows.pop();
-  return rows.join('\n');
-}
-
 function termOpen(kit, stage) {
   const term = new kit.Terminal({ ...stage.font, ...termLook() });
   const fit = new kit.Fit();
@@ -913,124 +768,24 @@ function termWire(post, { term, size }, lost) {
   return { keys, fit, close };
 }
 
-function termStart(post, view, stage, lost) {
-  const wire = termWire(post, view, lost);
-  stage.focus = () => {
-    wire.fit();
-    view.term.focus();
-  };
-  wire.keys.add(stage.early());
-  stage.focus();
-  return wire;
-}
-
-async function termRun(send, res, stage) {
-  const reader = res.body.getReader();
-  const post = termPost(send);
-  const lost = () => reader.cancel().catch(() => {});
-  let wire = null;
-  try {
-    const view = termOpen(await termLoad(), stage);
-    wire = termStart(post, view, stage, lost);
-    const { exit } = await termPour(reader, bytes => view.term.write(bytes));
-    if (exit === null) return 'stopped';
-    await termFlush(view.term);
-    return { exit, keyed: stage.keyed(), text: termText(view.term) };
-  } catch (e) {
-    return 'stopped';
-  } finally {
-    wire?.close();
-    stage.lift();
-    lost();
-  }
-}
-
-const termMute = box => ['keydown', 'keyup', 'click'].forEach(type =>
-  box.addEventListener(type, e => e.stopPropagation()));
-
-const TERM_BYTES = {
-  Escape: '\x1b', Tab: '\t', Enter: '\r', Backspace: '\x7f',
-  ArrowUp: '\x1b[A', ArrowDown: '\x1b[B',
-  ArrowRight: '\x1b[C', ArrowLeft: '\x1b[D'
-};
-
-function termByte({ key, ctrlKey, metaKey, altKey, isComposing }) {
-  if (metaKey || altKey || isComposing) return undefined;
-  if (ctrlKey) return key.toLowerCase() === 'c' ? '\x03' : undefined;
-  return TERM_BYTES[key];
-}
-
-function termTyped(wait, typed) {
-  return (byte = '') => {
-    typed += wait.value + byte;
-    wait.value = '';
-    return typed;
-  };
-}
-
-function termEarly(wait, before = '') {
-  const typed = termTyped(wait, before);
-  const take = e => {
-    const byte = termByte(e);
-    if (byte) e.preventDefault();
-    if (byte) typed(byte);
-  };
-  return { typed, take };
-}
-
-const termPlain = text => text.replace(/\r\n?/g, '\n');
-
-function termLine(text) {
-  const kept = [];
-  const plain = text.replace(/\x1b(\[[A-D])?|\t/g, '').replace(/\n/g, ' ');
-  for (const it of plain) it === '\x7f' ? kept.pop() : kept.push(it);
-  return kept.join('');
-}
-
-function termBox(panes) {
-  const wait = document.createElement('textarea');
-  const box = Object.assign(document.createElement('div'), { id: 'term' });
-  wait.setAttribute('aria-label', 'Terminal');
-  box.append(wait);
-  termMute(box);
-  panes.append(box);
-  return { box, wait };
-}
-
-const MODIFIERS = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'];
-
-function termStage(shell, panes, under, font, before) {
-  const { box, wait } = termBox(panes);
-  const hold = e => box.contains(e.target) || e.preventDefault();
-  const cover = inert => under.forEach(el => Object.assign(el, { inert }));
-  const { typed, take } = termEarly(wait, before);
-  let keyed = before !== '';
-  const reader = e => {
-    if (!e.metaKey && !MODIFIERS.includes(e.key)) keyed = true;
-  };
-  box.addEventListener('keydown', reader, true);
-  box.addEventListener('paste', reader, true);
-  const early = () => {
-    wait.remove();
-    return typed().replace(/\n/g, '\r');
-  };
-  const lift = () => {
-    shell.removeEventListener('mousedown', hold);
-    cover(false);
-    box.remove();
-  };
-  wait.addEventListener('keydown', take);
-  shell.addEventListener('mousedown', hold);
-  cover(true);
-  wait.focus();
-  return { box, font, early, lift, keyed: () => keyed, focus: () => wait.focus() };
-}
-
 const shellSpot = put => put.closest('pre, p, li, dd, table, blockquote') ?? put;
 
 const shellPast = (term, box, cut) => {
-  const lines = termText(term).split('\n');
-  const words = (cut ? lines.slice(0, -1) : lines).join('\n');
+  const { normal } = term.buffer;
+  const rows = Array.from({ length: normal.length }, (_, n) => normal.getLine(n));
+  let keep = rows.length;
+  while (keep && !rows[keep - 1].translateToString(true)) keep--;
+  if (cut && keep) {
+    keep--;
+    while (keep && rows[keep].isWrapped) keep--;
+  }
+  const lines = [];
+  rows.slice(0, keep).forEach(row => {
+    const text = row.translateToString(true);
+    if (row.isWrapped && lines.length) lines[lines.length - 1] += text;
+    else lines.push(text);
+  });
+  const words = lines.join('\n');
   if (!words.trim()) return;
   box.before(Object.assign(document.createElement('pre'), { className: 'tape', textContent: words }));
 };
@@ -1038,9 +793,24 @@ const shellPast = (term, box, cut) => {
 const shellNote = (box, words) =>
   box.replaceWith(Object.assign(document.createElement('p'), { className: 'say', textContent: words }));
 
+const PLAIN = 'Only plain ASCII, up to 500 characters.';
+const BUSY = 'One at a time, man.';
+const BUSY_LINE = {
+  claude: 'Claude has the shell now. Leave Claude first, then click again.',
+  program: 'A program has the shell now. Leave it first, then click again.'
+};
+const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
+
 function liveShell(send, log, lost) {
   let now = null;
+  let note = null;
+  let queue = Promise.resolve();
+  let last = null;
   const post = termPost(send);
+  const hush = () => {
+    note?.remove();
+    note = null;
+  };
   const fontOf = () => {
     const { fontFamily, fontSize } = getComputedStyle(log);
     return { fontFamily, fontSize: parseFloat(fontSize) };
@@ -1065,9 +835,53 @@ function liveShell(send, log, lost) {
     cur.term.clear();
     cur.wire.fit();
   };
-  const open = async spot => {
+  const settle = () => {
+    let quiet = null;
+    let end = null;
+    const done = new Promise(finished => {
+      end = finished;
+      setTimeout(finished, 3000);
+    });
+    const write = () => {
+      quiet ??= termQuiet(end);
+      quiet.later();
+    };
+    return { done, write };
+  };
+  const putLine = async line => {
+    try {
+      const res = await send('/put', new URLSearchParams({ line }));
+      return { status: res.status, text: res.status === 409 ? (await res.text()).trim() : '' };
+    } catch (e) {
+      return { status: 0, text: '' };
+    }
+  };
+  const noteAt = (spot, words) => {
+    hush();
+    note = Object.assign(document.createElement('p'), { className: 'say', textContent: words });
+    spot.after(note);
+  };
+  const busyWords = got => (got.text ? (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text) : BUSY);
+  const land = async (cur, job, got) => {
+    if (got.status === 204) {
+      if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
+      cur.term.focus();
+      if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
+    } else if (got.status === 409) noteAt(job.spot, busyWords(got));
+    else if (got.status === 400) noteAt(job.spot, PLAIN);
+    else fail(cur);
+  };
+  const deliver = async (job, cur, again) => {
+    const got = await putLine(job.line);
+    if (got.status !== 410) return land(cur, job, got);
+    if (again) return fail(cur);
+    shut(cur);
+    cur.box.remove();
+    return open(job, true);
+  };
+  const open = async (job, again = false) => {
     const box = Object.assign(document.createElement('div'), { className: 'live_shell' });
-    spot.after(box);
+    job.spot.after(box);
     const cur = { box, term: null, wire: null };
     let reader = null;
     let failed = false;
@@ -1080,25 +894,36 @@ function liveShell(send, log, lost) {
       const view = termOpen(await termLoad(), { font: fontOf(), box });
       cur.term = view.term;
       view.size.fit();
-      const { rows, cols } = view.term;
-      const res = await send('/run', new URLSearchParams({ rows, cols }));
+      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols }));
       if (res.status !== 200) return fail(cur);
       reader = res.body.getReader();
       cur.wire = termWire(post, view, lose);
       view.term.focus();
-      await termPour(reader, bytes => view.term.write(bytes));
-      if (failed) return fail(cur);
-      finish(cur);
+      const ready = settle();
+      let closed = false;
+      termPour(reader, bytes => {
+        view.term.write(bytes);
+        ready.write();
+      }).then(() => (failed ? fail(cur) : finish(cur)), () => fail(cur)).finally(() => (closed = true));
+      await ready.done;
+      if (job === last && !closed) await deliver(job, cur, again);
     } catch (e) {
       fail(cur);
     }
   };
-  const at = put => {
-    const spot = shellSpot(put);
+  const go = async job => {
+    if (job !== last) return;
     const cur = now;
-    if (!cur) open(spot);
-    else if (cur.wire && cur.term.buffer.active.type !== 'alternate' && cur.box.previousElementSibling !== spot) move(cur, spot);
-    now?.term?.focus();
+    if (!cur) return open(job);
+    return deliver(job, cur, false);
+  };
+  const at = (spot, line, press = false) => {
+    hush();
+    const job = { spot, line, press };
+    if (!plain(line)) return noteAt(spot, PLAIN);
+    last = job;
+    queue = queue.then(() => go(job));
+    return queue;
   };
   return { at };
 }
@@ -1145,8 +970,6 @@ try {
   let here = null;
   let past = [];
   let back = 0;
-  let noted = false;
-  let asked = null;
 
   const node = (tag, props = {}, ...kids) => {
     const el = Object.assign(document.createElement(tag), props);
@@ -1179,7 +1002,6 @@ try {
     copy.removeAttribute('id');
     copy.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
     copy.querySelectorAll('.number').forEach(x => x.remove());
-    if (reel) copy.innerHTML = livePut(copy.innerHTML);
     copy.querySelectorAll('a[href^="#"]').forEach(a => (a.dataset.run = runFor(a.hash.slice(1))));
     return copy;
   }
@@ -1200,7 +1022,7 @@ try {
     if (body[0]?.tagName !== 'H1') body.unshift(node('h1', {}, unit.id[0].toUpperCase() + unit.id.slice(1).replace(/_/g, ' ')));
     const out = node('article', {}, ...body);
     const i = files.indexOf(unit);
-    const next = reach(i + 1);
+    const next = files[i + 1];
     if (next) out.append(node('p', { className: 'more' }, '-- EOF -- ', link('next', `next: ${path(next)}`)));
     return out;
   }
@@ -1278,11 +1100,10 @@ try {
     return node('article', {}, node('h1', {}, dt.textContent), ...[...dt.nextElementSibling.children].map(clean));
   }
 
-  const reach = i => (reel && ['glossary', 'index'].includes(files[i]?.kind) ? undefined : files[i]);
 
   function step(d) {
     const i = files.indexOf(here);
-    return reach(i < 0 ? (d > 0 ? 0 : -1) : i + d);
+    return files[i < 0 ? (d > 0 ? 0 : -1) : i + d];
   }
 
   const help = () => node('dl', { className: 'help' }, ...[
@@ -1291,79 +1112,23 @@ try {
     ['man riley', 'explain a term'], ['split', 'open or close the file pane'], ['home', 'go to the start'], ['clear', 'clean the screen'], ['exit', 'take the blue pill'], ['bowl', 'mark it zero'],
   ].flatMap(([run, text]) => [node('dt', {}, link(run, run)), node('dd', {}, text)]));
 
-  const tape = document.getElementById('tapes');
-  const reel = tape ? safe(() => tapeRun(JSON.parse(tape.textContent)), null) : null;
   const meta = document.querySelector('meta[name="dude-live"]');
   const live = meta !== null;
   const said = document.querySelector('meta[name="dude-line"]')?.content ?? '';
   let lineSaid = false;
-  let spot = reel ? tapeStart(reel) : 0;
-  const SCREEN = /^(dude yolo|claude( agents)?)( |$)/;
-  const SAY = {
-    screen: "That one opens a whole screen, and I haven't got it on tape. Type it in your own terminal, man.",
-    none: "I haven't got that one on tape. Type it in your own terminal, man.",
-  };
-  const say = text => node('p', { className: 'say' }, text);
   function tell() {
     if (lineSaid || !said) return;
     lineSaid = true;
     log.append(line(said));
   }
-  const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));
-
-  function tinted(mode, text) {
-    const el = node('span', { className: mode.gone ? 'gone' : '' }, text);
-    Object.assign(el.style, tapeStyle(mode));
-    return el;
-  }
-
-  function paint(raw) {
-    const parts = raw.replace(/\r/g, '').split(/\x1b\[([\d;?]*)[ -\/]*([@-~])/);
-    const out = [];
-    let mode = {};
-    for (let i = 0; i < parts.length; i += 3) {
-      const text = parts[i].replace(/\x1b/g, '');
-      if (text) out.push(tinted(mode, text));
-      if (parts[i + 2] === 'm') mode = tapeSgr(mode, parts[i + 1]);
-    }
-    return out;
-  }
 
   const follow = out => log.lastElementChild?.contains(out) && form.scrollIntoView({ block: 'nearest' });
-
-  function show(pieces) {
-    const out = node('pre', { className: 'tape' });
-    let raw = '';
-    (async () => {
-      for (const [ms, text] of pieces) {
-        await pause(ms);
-        raw += text;
-        out.replaceChildren(...paint(raw));
-        narrow(out);
-        follow(out);
-      }
-    })();
-    return out;
-  }
-
-  function play(text) {
-    const typed = tapeWords(text);
-    if (SCREEN.test(typed)) return [say(SAY.screen)];
-    const step = reel && tapeStep(reel, spot, typed);
-    if (!step) return [say(tapeNone(live, typed, SAY.none))];
-    spot = step.place;
-    const note = tapeNote(live, noted);
-    noted = true;
-    const parts = [note && say(note), step.take.pieces.length && show(step.take.pieces)];
-    return [node('div', {}, ...parts.filter(Boolean))];
-  }
 
   function answer(text) {
     const [name, ...rest] = text.split(/\s+/);
     const word = rest.join(' ');
     const unit = find(word || name);
     if (Object.hasOwn(EGGS, name)) return [EGGS[name](word)];
-    if (reel && ['dude', 'claude'].includes(name)) return play(text);
     if (name === 'home') { here = null; cwd = ''; return [motd(), 'cover']; }
     if (name === 'help') return [help()];
     if (name === 'cd') {
@@ -1384,7 +1149,7 @@ try {
       return page ? [page, 'term_' + word.toLowerCase().replace(/[ -]/g, '_')] : [line(`No manual entry for ${word || 'nothing'}`)];
     }
     const target = name === 'next' ? step(1) : name === 'prev' ? step(-1) : unit;
-    if (['next', 'prev'].includes(name) && !target) return [reel && name === 'next' ? line("That was Part 1, man. It's your line.") : line(`${name}: no more files`)];
+    if (['next', 'prev'].includes(name) && !target) return [line(`${name}: no more files`)];
     if (name === 'cat' && !word) return [line('usage: cat file')];
     if (name === 'cat' && !target) return [line(`cat: ${word}: No such file or directory`)];
     if (name !== 'cat' && !['next', 'prev'].includes(name) && (word || !target)) return [line(`dude: command not found: ${name}`)];
@@ -1417,7 +1182,7 @@ try {
   }
 
   function draw() {
-    label.textContent = asked ? asked.question : ps();
+    label.textContent = ps();
     at.textContent = here ? `0:${here.id}*` : '0:~*';
     tree.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
     const row = here && tree.querySelector(`[data-id="${here.id}"]`);
@@ -1487,77 +1252,10 @@ try {
     lines.forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.min(i * 22, 700), fill: 'backwards' }));
   }
 
-  const LOST = 'I lost the line to your machine. Start me again with dude guide.';
-  const BUSY = 'One at a time, man.';
-  const LATE = 'Too late, man. Type it again.';
-  const QUIT = "It quit on me, man. Nothing's running.";
-  const OK_EXITS = [0, 130];
-  function ended({ exit, keyed, text }) {
-    if (keyed && OK_EXITS.includes(exit)) return [];
-    if (!text) return [say(QUIT)];
-    return [node('pre', { className: 'tape live' }, text)];
-  }
-  const MEAN = "Enter's a no in here. You have to mean it.";
-  const send = signal => (path, body) => fetch(path, { method: 'POST', body, signal, credentials: 'same-origin' });
-  const tty = liveShell(send(), log, LOST);
+  const LOST = 'I lost the line to your machine. Start me again with xvcd.';
+  const send = (path, body) => fetch(path, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Guide-Key': guideKey } });
+  const tty = liveShell(send, log, LOST);
   const inTty = e => e.target.closest('.live_shell') !== null;
-  let running = null;
-  let stage = null;
-  let early = null;
-
-  function taken() {
-    const keys = early?.typed() ?? '';
-    early = null;
-    return keys;
-  }
-
-  function land() {
-    if (!early) return;
-    taken().split('\r').forEach((text, n) => {
-      if (n) enter();
-      input.value = termLine(text);
-      look();
-    });
-  }
-
-  function heard(res) {
-    if (res.headers.get('Run')) return res;
-    if (res.status === 200) land();
-    else taken();
-    return res;
-  }
-
-  function raised() {
-    const [panes, status] = ['panes', 'status'].map(id => document.getElementById(id));
-    const { fontFamily, fontSize } = getComputedStyle(log);
-    const font = { fontFamily, fontSize: parseFloat(fontSize) };
-    const shell = document.getElementById('shell');
-    return termStage(shell, panes, [screen, tree, status], font, taken());
-  }
-
-  async function opened(post, res) {
-    stage = raised();
-    const result = await termRun(post, res, stage);
-    stage = null;
-    input.focus({ preventScroll: true });
-    return result;
-  }
-
-  function piece(entry) {
-    let out = null;
-    let raw = '';
-    return text => {
-      if (!text) return;
-      if (!out) {
-        out = node('pre', { className: 'tape live' });
-        entry.append(out);
-      }
-      raw += text;
-      out.replaceChildren(...paint(raw));
-      follow(out);
-    };
-  }
-
   const echo = (front, words) => node('p', { className: 'echo' }, node('span', {}, front), ' ' + words);
 
   function echoed(command) {
@@ -1566,71 +1264,13 @@ try {
     return entry;
   }
 
-  function ask(entry, command, { question, code }) {
-    taken();
-    clear();
-    asked = { entry, command, question, code };
-    form.classList.add('asks');
-  }
-
-  function told(words) {
-    const { entry, question } = asked;
-    entry.append(echo(question, words));
-    asked = null;
-    back = past.length;
-    form.classList.remove('asks');
-    clear();
-    draw();
-    follow(entry);
-  }
-
-  const quit = () => asked && told('');
-
-  function answered(words) {
-    const { entry, command, code } = asked;
-    told(words);
-    if (words === 'y') return ran(entry, command, code);
-    if (!words) entry.append(say(MEAN));
-    follow(entry);
-  }
-
-  async function ran(entry, command, code) {
-    running = new AbortController();
-    early = termEarly(input);
-    const { signal } = running;
-    signal.addEventListener('abort', () => (entry.append(line('^C')), follow(entry)));
-    signal.addEventListener('abort', land);
-    const put = piece(entry);
-    const cols = liveCols(log.clientWidth, parseFloat(getComputedStyle(log).fontSize) * 0.6);
-    const post = send(signal);
-    const first = (path, body) => post(path, body).then(heard);
-    const print = text => signal.aborted || put(text);
-    const open = res => opened(post, res);
-    const result = await liveRun(first, command, cols, print, open, code).catch(() => 'stopped');
-    if (signal.aborted) return;
-    if (result.question) ask(entry, command, result);
-    land();
-    running = null;
-    if (result.refused) entry.append(say(result.refused));
-    if (result === 'busy') entry.append(say(BUSY));
-    if (result === 'late') entry.append(say(LATE));
-    if (result.exit !== undefined) entry.append(...ended(result));
-    if (result === 'lost' || result === 'stopped') entry.append(say(LOST));
-    draw();
-    follow(entry);
-  }
-
   function sent(command) {
-    const entry = echoed(command);
-    if (!running) return ran(entry, command);
-    entry.append(say(BUSY));
-    follow(entry);
+    return tty.at(echoed(command), command, true);
   }
 
   const picked = () => !getSelection().isCollapsed || input.selectionStart !== input.selectionEnd;
 
   function drop() {
-    if (asked) return told(input.value + '^C');
     const entry = echoed(input.value + '^C');
     back = past.length;
     clear();
@@ -1638,15 +1278,12 @@ try {
   }
 
   function stop(e) {
-    if (!live || stage || inTty(e) || !on() || !isStop(e) || picked()) return;
+    if (!live || inTty(e) || !on() || !isStop(e) || picked()) return;
     e.preventDefault();
-    if (!running) return drop();
-    running.abort();
-    running = null;
+    drop();
   }
 
   function run(text, address = true) {
-    quit();
     const command = text.trim();
     if (command.startsWith('/')) {
       input.value = command;
@@ -1655,7 +1292,7 @@ try {
     }
     if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
-    if (command === 'clear') { log.replaceChildren(); noted = false; return draw(); }
+    if (command === 'clear') { log.replaceChildren(); return draw(); }
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
     const entry = node('div', { className: 'entry' }, echo(ps(), command));
     if (command) {
@@ -1690,7 +1327,6 @@ try {
   }
 
   function look() {
-    if (asked || early) return;
     const on = input.value.startsWith('/');
     const word = input.value.slice(1);
     if (!on && !seeking) return;
@@ -1753,7 +1389,6 @@ try {
 
   function start() {
     if (!on()) return;
-    if (stage) return stage.focus();
     log.replaceChildren();
     here = null;
     const first = runFor(location.hash.slice(1));
@@ -1764,8 +1399,7 @@ try {
   }
 
   function complete() {
-    if (asked) return;
-    if ((reel || live) && isLive(input.value)) return;
+    if (live && isLive(input.value)) return;
     const words = input.value.split(' ');
     const word = words.pop().toLowerCase();
     const pool = words.length ? units.map(path) : names.concat(units.map(path));
@@ -1777,8 +1411,6 @@ try {
 
   function enter() {
     const text = input.value;
-    if (early) return early.typed('\r');
-    if (asked) return answered(text);
     if (seeking) {
       const first = tree.querySelector('.hit');
       return first && open(first);
@@ -1795,17 +1427,10 @@ try {
     enter();
   });
 
-  input.addEventListener('paste', e => {
-    if (!early) return;
-    e.preventDefault();
-    early.typed(termPlain(e.clipboardData.getData('text/plain')));
-  });
-
   input.addEventListener('keydown', e => {
-    if (early && (!e.ctrlKey || TERM_BYTES[e.key])) return early.take(e);
     const page = screen.clientHeight * 0.9;
     if (e.key === 'Escape' && seeking) clear();
-    else if (e.key === 'Tab' && (asked || input.value) && !e.shiftKey) complete();
+    else if (e.key === 'Tab' && input.value && !e.shiftKey) complete();
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       back = Math.max(0, Math.min(past.length, back + (e.key === 'ArrowUp' ? -1 : 1)));
       input.value = past[back] ?? '';
@@ -1818,8 +1443,6 @@ try {
   });
 
   function typed(command) {
-    quit();
-    land();
     input.value = command;
     look();
     input.focus({ preventScroll: true });
@@ -1832,15 +1455,13 @@ try {
     if (inTty(e)) return;
     const put = e.target.closest('[data-put]');
     const fill = put && putFill(put.dataset.put, getSelection().isCollapsed);
-    if (fill && live) return tty.at(put);
+    if (fill && live) return tty.at(shellSpot(put), fill);
     if (fill) return typed(fill);
     const target = e.target.closest('[data-run]');
     if (target) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       if (target.dataset.run === 'grep') {
-        quit();
-        land();
         input.value = 'grep ';
         look();
         return input.focus();
@@ -1854,20 +1475,17 @@ try {
     const put = e.target.closest('[data-put]');
     if (!put || !['Enter', ' '].includes(e.key)) return;
     e.preventDefault();
-    if (live) return tty.at(put);
+    if (live) return tty.at(shellSpot(put), putFill(put.dataset.put, true));
     typed(putFill(put.dataset.put, true));
   });
 
   document.addEventListener('keydown', e => {
-    if (!on() || e.target === input || inTty(e) || stage || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!on() || e.target === input || inTty(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key.length === 1 && e.key !== ' ') input.focus({ preventScroll: true });
-  });
-  document.addEventListener('keydown', e => {
-    if (on() && stage && !e.metaKey && !e.target.closest('button')) stage.focus();
   });
   document.addEventListener('keydown', stop);
   input.addEventListener('input', look);
-  addEventListener('popstate', () => on() && !stage && run(runFor(location.hash.slice(1)), false));
+  addEventListener('popstate', () => on() && run(runFor(location.hash.slice(1)), false));
   document.addEventListener('themed', start);
   plant();
   let saved = null;

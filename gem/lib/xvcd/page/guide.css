@@ -1830,15 +1830,7 @@ body:has(#book.bound) {
 }
 
 #shell .tape { margin: 0 0 1em; color: var(--text); white-space: pre; overflow-x: auto; }
-#shell .tape .gone { text-decoration: line-through; }
-#shell .tape.live { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; }
-#prompt.asks { display: block; }
-#prompt.asks label { margin-right: 1ch; }
-#prompt.asks #command { width: 8ch; }
 #shell .say { color: var(--lit); font-style: italic; }
-#term { position: absolute; z-index: 2; inset: 0; box-sizing: content-box; padding: 1rem 5rem 1rem 1.25rem; overflow: hidden; background: #030604; }
-#term > textarea { position: absolute; opacity: 0; }
-@media (max-width: 700px) { #term { padding: 3.5rem 1rem 0.5rem; } }
 .live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; padding: 0.5rem 0.75rem; overflow: hidden; background: #030604; }
 @media (max-width: 700px) { .live_shell { margin-inline: 0; } }
 .front.dude { color: var(--link); font-weight: 700; }
