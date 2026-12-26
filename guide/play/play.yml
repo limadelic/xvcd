@@ -35,7 +35,7 @@ before:
     local: |
         ## Riley
 
-        - riley: find the rug
+        - riley: ship the demo
 
         ## Todo
 

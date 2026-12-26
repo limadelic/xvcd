@@ -462,7 +462,7 @@ To check what he really wrote, ask from inside his session, with `!` in front, s
 > ! dude local riley
 ## Riley
 
-- riley: find the rug
+- riley: ship the demo
 ```
 
 `! dude local` prints everything. It has to be in the session, because it's his local and the command needs to know whose.

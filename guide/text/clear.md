@@ -434,33 +434,37 @@ tldr
 
 ## Local
 
-It's `CLAUDE.local.md`, in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is and what goes in it.
+The local is the file `CLAUDE.local.md` in `.claude/dudes/dude/` of your project. The global is for all your dudes, and the local is for one. It keeps what this dude must not forget: a compact cuts the conversation down to a summary, but the file stays.
 
-It takes three sections. Riley is the main thing, and there's only one. Todo is for what can wait. Rules is for the ones that are only for him.
+It has three sections:
 
-You don't need to edit the file. Tell him, in the session:
+- Riley: the main thing that the dude works on. There is only one.
+- Todo: the work that comes after the riley.
+- Rules: the rules that are only for this dude.
+
+You do not have to edit the file. Tell the dude in its session what to write:
 
 ```says
-The main thing is: find the rug. Write it in your local as the riley.
+The main thing is: ship the demo. Write it in your local as the riley.
 ```
 
-He writes it down in his own words, more or less like this:
+The dude writes it in its own words, so your file can differ a little from this one:
 
 ```
 ## Riley
 
-- riley: find the rug
+- riley: ship the demo
 
 ## Todo
 
-- car: get it back
+- readme: add a picture
 
 ## Rules
 
 - tests: run them before a push
 ```
 
-To check what he really wrote, ask from inside his session, with `!` in front, so that it runs as a command and doesn't go to him as talk:
+To see what is in the file, type this in the session. The `!` at the start runs the line as a shell command, and it does not go to the dude as a message:
 
 ```
 ! dude local riley
@@ -469,10 +473,10 @@ To check what he really wrote, ask from inside his session, with `!` in front, s
 ```
 ## Riley
 
-- riley: find the rug
+- riley: ship the demo
 ```
 
-`! dude local` prints everything. It has to be in the session, because it's his local and the command needs to know whose. In a plain shell you get this:
+`! dude local` prints the whole file. The command works only in a session, because it prints the local of the dude that you are in. In a plain shell you get this:
 
 ```
 dude local
@@ -481,8 +485,6 @@ dude local
 ```
 failed: no session
 ```
-
-The local is outside the conversation, so a compact doesn't touch it.
 
 ## Eli
 
