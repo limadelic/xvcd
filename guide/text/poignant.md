@@ -109,6 +109,8 @@ We're going bowling.
 
 Specifically, we're going to a place whose sign lost its first letter and its last one, so it says OWLIN, in pink, over a parking lot. The regulars call it the Owlin. You'll go through it the way you go through any alley. First the shoes, then a drink, then somebody explains the rules at you, and then you play. That's four chapters, and we'll call it Part 1.
 
+![On a bench in the bowling alley, a friend looks up the rules in a red book, a finger on the page, while the Dude, one bowling shoe on and the other in his lap, drinks his White Russian through a straw.](pictures/socks.webp "He's on step one.")
+
 Each chapter has three topics, and each topic is one ball. Four times three is twelve. A perfect game of bowling, the thing people have framed over the bar, is twelve strikes in a row and not one ball more. I'm choosing to call that a plan.
 
 **The job.** You're going to build the Dude. He starts with nothing, not even a bathrobe. By the end he'll have a name, a meter, some manners, and help. He also had a rug once. It really tied the room together. It's gone, and he doesn't know that yet, because nobody's told him. That part's going to be up to you.
@@ -136,8 +138,6 @@ Off, he goes home. On, he's back. There's no name in there, so it's the Dude you
 **That line at the bottom.** From now on, every topic ends with some little blocks and a score. Never mind it for now. It's like the oil light in a car. I'll tell you what it means right after I've made you ignore it for a whole chapter.
 
 Bring socks.
-
-![Two feet in grey socks on a wet parking lot in pink neon light, with one big toe out through a hole.](pictures/socks.webp "Not those.")
 
 ---
 
