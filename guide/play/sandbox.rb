@@ -49,8 +49,10 @@ module Play
 
     attr_reader :status
 
-    def write(path, text)
-      file = File.join(home, path)
+    def here(path, text) = write(path, text, @dir)
+
+    def write(path, text, base = home)
+      file = File.join(base, path)
       FileUtils.mkdir_p(File.dirname(file))
       File.write(file, text)
     end

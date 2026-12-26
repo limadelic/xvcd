@@ -1,6 +1,6 @@
 module Play
   class World
-    LOCAL = 'rug/.claude/dudes/dude/CLAUDE.local.md'.freeze
+    LOCAL = '.claude/dudes/dude/CLAUDE.local.md'.freeze
     GLOBAL = '.claude/CLAUDE.md'.freeze
     SETTINGS = '.claude/settings.json'.freeze
 
@@ -24,9 +24,9 @@ module Play
 
     def file(first, _step) = global(@script.file(first))
 
-    def local(text, _step) = @sandbox.write(LOCAL, text)
+    def local(text, _step) = @sandbox.here(LOCAL, text)
 
-    def shown(_value, step) = @sandbox.write(LOCAL, "#{step.shown}\n")
+    def shown(_value, step) = @sandbox.here(LOCAL, "#{step.shown}\n")
 
     def swap(pair, _step) = global(@sandbox.read(GLOBAL).sub(*pair))
   end
