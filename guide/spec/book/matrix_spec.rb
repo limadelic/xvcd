@@ -1,14 +1,13 @@
 require_relative '../spec_helper'
-require_relative '../../book/plan'
 require_relative '../../book/version'
 
-describe Book::Version, 'as the matrix text' do
+describe Book::Version, 'as the matrix page' do
   let(:matrix) { described_class.new('matrix') }
   let(:clear) { described_class.new('clear') }
 
-  it 'has its own text and page, and the glossary of clear' do
+  it 'has its own page, and the text and glossary of clear' do
     expect([matrix.file, matrix.text, matrix.glossary]).to eq(
-      %w[matrix.html matrix.md clear_glossary.md]
+      %w[matrix.html clear.md clear_glossary.md]
     )
   end
 
@@ -18,31 +17,8 @@ describe Book::Version, 'as the matrix text' do
     )
   end
 
-  it 'has its own plan, and is the only matrix' do
-    expect([matrix.plan, matrix.matrix?]).to eq(['index_matrix.yml', true])
+  it 'has the plan of clear, and is the only matrix' do
+    expect([matrix.plan, matrix.matrix?]).to eq(['index.yml', true])
     expect([clear.plan, clear.matrix?]).to eq(['index.yml', false])
-  end
-end
-
-describe Book::Plan, 'of the matrix text' do
-  let(:sut) do
-    described_class.new(File.expand_path('../../index_matrix.yml', __dir__))
-  end
-
-  it 'has only the intro and chapters 1 to 4' do
-    expect(sut.parts.keys).to eq(['Intro', 'Part 1: Solo Dude'])
-    expect(sut.chapters.keys).to eq(
-      [
-        'Chapter 1: Bootstrap',
-        'Chapter 2: Bar',
-        'Chapter 3: Rules',
-        'Chapter 4: Abide'
-      ]
-    )
-  end
-
-  it 'has the same topic slugs as clear for its topics' do
-    full = described_class.new(File.expand_path('../../index.yml', __dir__))
-    expect(sut.topics - full.topics).to eq([])
   end
 end

@@ -38,22 +38,6 @@ module BookDocs
           - Mediator
       - End
     YML
-    'index_matrix.yml' => <<~YML,
-      - Orders:
-          - "Chapter 1: Look":
-              - Observer
-    YML
-    'text/matrix.md' => <<~MD,
-      # Orders
-
-      # Chapter 1: Look
-
-      Open your eyes.
-
-      ## Observer
-
-      One object tells many.
-    MD
     'text/clear_glossary.md' => <<~MD,
       ### route
       The way through.

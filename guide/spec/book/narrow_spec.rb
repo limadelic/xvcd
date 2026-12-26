@@ -32,7 +32,7 @@ describe 'a fixed line in a small window' do
     expect(style(400, 300, '12px')['fontSize']).to eq('')
   end
 
-  %w[clear matrix].each do |version|
+  %w[clear].each do |version|
     context "in #{version}.md" do
       let(:html) do
         file = File.expand_path("../../text/#{version}.md", __dir__)
@@ -44,10 +44,7 @@ describe 'a fixed line in a small window' do
         style(358, width, '', html.match(line)[1])
       end
 
-      shown_at = {
-        'clear' => ['Merge its New section', 547],
-        'matrix' => ['🌞 ████░░░░░ 🌛', 900]
-      }
+      shown_at = { 'clear' => ['Merge its New section', 547] }
       start, width = shown_at.fetch(version)
 
       it 'wraps the sentence in Recap in normal letters' do

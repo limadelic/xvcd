@@ -86,8 +86,9 @@ module Book
 
     def units(numbers)
       parts = source.units(numbers)
+      contents = Contents.new(parts, numbers, empty_parts: !@version.matrix?)
       [
-        Title.new(name, @edition).unit, Contents.new(parts, numbers).unit,
+        Title.new(name, @edition).unit, contents.unit,
         *parts, glossary.unit,
         Index.new(parts, glossary.terms, numbers).unit
       ]

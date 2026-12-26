@@ -1,4 +1,5 @@
 require_relative 'links'
+require_relative 'look'
 require_relative 'pages'
 require_relative 'part_list'
 require_relative 'slug'
@@ -40,8 +41,15 @@ module Book
     def pattern(topic)
       Unit.new(
         kind: 'pattern', id: topic.id, name: topic.name, left: true,
-        pages: topic.pages.map { |page| html(page) }, chapter: topic.chapter
+        pages: pages_of(topic), chapter: topic.chapter
       )
+    end
+
+    def pages_of(topic)
+      pages = topic.pages.map { |page| html(page) }
+      return pages unless pages.any?
+
+      [*pages[0...-1], pages.last + Look.tail(@plan, topic.name)]
     end
 
     def part(name, patterns, numbers)

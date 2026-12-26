@@ -43,19 +43,6 @@ describe Play::Check do
       .to include('clear.md: `failed: no session` is not in the text')
   end
 
-  it 'takes a text that is not whole yet' do
-    expect(faults('matrix.md', "```\nyou$ dude on\n```\n")).to eq [
-      'matrix.md: `dude eli global` is in quiet, but no step has it',
-      'matrix.md: `dude eli global #3` is in quiet, but no step has it'
-    ]
-  end
-
-  it 'makes web when the text makes him' do
-    faults('matrix.md', "## New\n```\ndude new\ndude ls\ndude ls\n```\n")
-    expect(sandbox.ran[1..4])
-      .to eq ['dude new', 'dude ls', 'claude --name web', 'dude ls']
-  end
-
   it 'wants every quiet step of its text' do
     clear_quiet(['dude eli global #2'])
     expect(faults('clear.md', eli(1))).to include(

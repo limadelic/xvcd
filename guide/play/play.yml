@@ -53,22 +53,12 @@ before:
   dude local new:
     shown: true
 
-own:
-  matrix.md:
-    dude new: {}
-    'dude ls #2':
-      run: claude --name web
-    dude eli global: {}
-    'dude eli global #2':
-      swap: ['- tldr', '* tldr']
-    'dude eli global #3':
-      swap: ['* tldr', '- tldr']
+own: {}
 
-part: [matrix.md]
+part: []
 
 quiet:
   clear.md: []
-  matrix.md: ['dude eli global', 'dude eli global #3']
 
 prose:
   - shows: claude agents --dangerously-skip-permissions

@@ -19,7 +19,8 @@
   });
 
   let dir = '';
-  const units = [...document.querySelectorAll('#book .contents li')].map(li => {
+  const hidden = li => li.classList.contains('part') && li.classList.contains('dim');
+  const units = [...document.querySelectorAll('#book .contents li')].filter(li => !hidden(li)).map(li => {
     const id = li.dataset.id ?? li.querySelector('a').hash.slice(1);
     const kind = li.classList.contains('part') ? 'part' : 'pattern';
     if (kind === 'part') dir = id;
@@ -62,6 +63,12 @@
     if (unit) return unit.kind === 'part' ? `ls ${unit.id}` : `cat ${path(unit)}`;
     if (id === 'back') return 'cat index.md';
     return slug(id) === 'contents' ? 'ls' : 'home';
+  }
+
+  function spoken(el) {
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('.front').forEach(x => x.remove());
+    return copy.textContent;
   }
 
   function clean(el) {
@@ -151,7 +158,7 @@
     const low = word.toLowerCase();
     const hits = files.filter(u => u.kind !== 'index').flatMap(u => u.texts
       .flatMap(t => [...t.querySelectorAll('p, li, dt, pre')])
-      .flatMap(el => el.textContent.split('\n'))
+      .flatMap(el => spoken(el).split('\n'))
       .filter(text => text.toLowerCase().includes(low))
       .map(text => [u, text.trim()]));
     if (!hits.length) return line(`grep: ${word}: no match`);

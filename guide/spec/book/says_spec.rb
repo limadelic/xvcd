@@ -51,7 +51,7 @@ describe Book::Says do
           tree(labelled) { |_name, text| text }
           link(plain)
           tree(plain) { |_name, text| text.gsub(/^```says$/, '```') }
-          says = { 'clear' => 7, 'matrix' => 0 }.fetch(version.name)
+          says = File.read("#{guide}/text/clear.md").scan(/^```says$/).size
           page = build(labelled, version)
           expect(page.scan('<pre class="says">').size).to eq says
           swapped = page.gsub('<pre class="says">', '<pre>')

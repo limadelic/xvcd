@@ -3,8 +3,6 @@ module Book
     FILES = {
       'clear' => 'index.html', 'matrix' => 'matrix.html'
     }.freeze
-    PLANS = { 'matrix' => 'index_matrix.yml' }.freeze
-    BASE = { 'matrix' => 'clear' }.freeze
 
     attr_reader :name
 
@@ -33,31 +31,27 @@ module Book
     end
 
     def text
-      "#{@name}.md"
+      'clear.md'
     end
 
     def plan
-      PLANS.fetch(@name, 'index.yml')
+      'index.yml'
     end
 
     def glossary
-      "#{base}_glossary.md"
+      'clear_glossary.md'
     end
 
     def icon(size)
-      "dude_#{base}_#{size}.png"
+      "dude_clear_#{size}.png"
     end
 
     def tab(size)
-      "head_#{base}_#{size}.png"
+      "head_clear_#{size}.png"
     end
 
     def manifest
       "#{@name}.webmanifest"
-    end
-
-    def base
-      BASE.fetch(@name, @name)
     end
   end
 end

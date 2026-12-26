@@ -12,9 +12,9 @@ describe 'the chapters of the Matrix page' do
   end
   let(:topics) { chapters.values.flatten }
   let(:matrix) do
-    Book::Plan.new(File.expand_path('../../index_matrix.yml', __dir__))
+    Book::Plan.new(File.expand_path('../../index.yml', __dir__))
   end
-  let(:text) { File.read(File.expand_path('../../text/matrix.md', __dir__)) }
+  let(:text) { File.read(File.expand_path('../../text/clear.md', __dir__)) }
   let(:shell) do
     File.read(File.expand_path('../../docs/theme/shell.js', __dir__))
   end

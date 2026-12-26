@@ -41,7 +41,7 @@ module Book
     def pictures
       texts = Version.all.map do |version|
         File.join(@root, "text", version.text)
-      end
+      end.uniq
       Pictures.new(@root).copy(@output, texts)
       Pictures.new(@root).theme(@output)
     end

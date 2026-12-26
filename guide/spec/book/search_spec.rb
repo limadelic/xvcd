@@ -49,6 +49,13 @@ describe Book::Search do
     )
   end
 
+  it 'leaves the prompts out of the lines of a page' do
+    prompt = '<span class="front dude">dude:~$ </span>'
+    third_page = "<pre><code>#{prompt}dude ls\n</code></pre>"
+    units[3] = unit('pattern', 'teller', 'Teller', [third_page])
+    expect(sut.pages.last[:lines]).to eq(['dude ls'])
+  end
+
   it 'splits a drawing in lines and drops a line with no letters' do
     expect(sut.pages[1][:lines]).to eq(['A --> B', 'C', 'Don’t ask.'])
   end

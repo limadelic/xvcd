@@ -20,14 +20,6 @@ module Book
       @numbers
     end
 
-    def ids
-      @units.flat_map { |unit| [unit.id, *terms_in(unit.pages.join)] }
-    end
-
-    def places
-      Layout.new(@units.reject { |unit| unit.pages.empty? }).ids
-    end
-
     private
 
     def place(unit)

@@ -45,8 +45,15 @@ describe Book::Theme do
 
     it 'has dark fronts on paper and bright ones in the shell' do
       expect(css).to include(
-        '.front.dude { color: var(--link);', '.front.you { color: var(--ink);',
+        '.front.dude { color: var(--link);',
         ':root[data-theme="matrix"] .front.dude { color: #00ff41; }'
+      )
+    end
+
+    it 'hides the prompts on paper and shows them in matrix only' do
+      expect(css).to include(
+        'pre .front { user-select: none; display: none; }',
+        ':root[data-theme="matrix"] pre .front { display: inline; }'
       )
     end
   end

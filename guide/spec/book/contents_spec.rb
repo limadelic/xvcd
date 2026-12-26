@@ -49,6 +49,34 @@ describe Book::Contents do
     expect(pages.map { |page| page.scan('<li ').size }).to eq([19, 1])
   end
 
+  def empty_part
+    Book::Unit.new(
+      kind: 'part', id: 'two', name: 'Part 2', left: true, pages: []
+    )
+  end
+
+  it 'lists a part with no topics as a dim row, hidden by the matrix css' do
+    html = described_class.new([empty_part], numbers).unit.pages.first
+    expect(html).to include('<li class="part dim" data-id="two">')
+  end
+
+  it 'leaves a part with no topics out when empty parts are off' do
+    units = [empty_part, unit('part', 'orders', 'Orders')]
+    html = described_class.new(units, numbers, empty_parts: false)
+      .unit.pages.first
+    expect(html).not_to include('data-id="two"', 'Part 2')
+    expect(html).to include('href="#orders"')
+  end
+
+  it 'keeps a pattern with no topics when empty parts are off' do
+    empty = Book::Unit.new(
+      kind: 'pattern', id: 'visitor', name: 'Visitor', left: true, pages: []
+    )
+    html = described_class.new([empty], numbers, empty_parts: false)
+      .unit.pages.first
+    expect(html).to include('<li class="pattern dim" data-id="visitor">')
+  end
+
   it 'does not list the title' do
     expect(html).not_to include('href="#title"')
   end
