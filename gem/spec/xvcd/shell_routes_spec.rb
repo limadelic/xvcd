@@ -3,6 +3,7 @@ require 'tmpdir'
 require 'timeout'
 require 'xvcd/server'
 require_relative '../support/made_up_pages'
+require_relative '../support/stand_ins'
 
 RSpec.describe Xvcd::Server, 'shell routes' do
   include MadeUpPages
@@ -83,6 +84,23 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     File.write(path, STAND_IN)
     File.chmod(0o755, path)
     ENV['SHELL'] = path
+  end
+
+  def flushing_shell
+    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+  end
+
+  def tickets
+    prompt = server.prompt.instance_variable_get(:@shell)
+    prompt.instance_variable_get(:@tickets)
+  end
+
+  def read_match(box, pattern)
+    Timeout.timeout(5) do
+      text = +''
+      text << box.pop.to_s until text.match?(pattern)
+      text[pattern, 1]
+    end
   end
 
   def stream(headers)
@@ -217,7 +235,38 @@ RSpec.describe Xvcd::Server, 'shell routes' do
   it 'answers /keys with no content and types the keys' do
     box = shell.attach
     expect(ask('POST', '/keys', shared, 'keys=echo+KEYS-OK').code).to eq '204'
-    expect(drain(box)).to include 'KEYS-OK'
+    expect(collect(box, 'KEYS-OK')).to include 'KEYS-OK'
+  end
+
+  it 'types /keys at once into a silent shell that flushes its input' do
+    flushing_shell
+    box = shell.attach
+    type_line("echo KEYS-$((1+2))\r")
+    expect(read_match(box, /(KEYS-3)/)).to eq 'KEYS-3'
+  end
+
+  it 'types /put at once into a silent shell that flushes its input' do
+    flushing_shell
+    box = shell.attach
+    line = 'line=echo+PUT-$((1%2B2))'
+    expect(ask('POST', '/put', shared, line).code).to eq '204'
+    type_line("\r")
+    expect(read_match(box, /(PUT-3)/)).to eq 'PUT-3'
+  end
+
+  it 'writes 20 /keys in the order they came during a slow start' do
+    slow_shell
+    box = shell.attach
+    threads = (0...20).map do |i|
+      Thread.new { type_line("echo ORDER-$((100+#{i}))\r") }.tap do
+        Timeout.timeout(5) { sleep 0.01 until tickets == i + 1 }
+      end
+    end
+    text = collect(box, "ORDER-119\r\n")
+    spots = (0...20).map { text.index("ORDER-#{100 + _1}\r\n") }
+    threads.each(&:join)
+    expect(spots).to all(be_a(Integer))
+    expect(spots).to eq spots.sort
   end
 
   it 'answers /keys with bad request when no keys come' do

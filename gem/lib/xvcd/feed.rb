@@ -5,12 +5,22 @@ module Xvcd
     WAIT = 5
 
     def type(text)
+      turn = locked { @tickets += 1 }
+      await(turn)
       push(text.b, now + WAIT)
+    ensure
+      locked { @served += 1 } if turn
     end
 
     def resize(size) = locked { running { set(size) } }
 
     private
+
+    def await(turn)
+      sleep Run::STEP until locked { @served == turn - 1 } || @ending
+      ready
+      raise Reject, 410 if @ending
+    end
 
     def running
       raise Reject, 410 if reap

@@ -17,7 +17,7 @@ module Xvcd
     LIMIT = 64
 
     def initialize(folder, size, idle: 60)
-      @idle, @text = idle, ''.b
+      @idle, @text, @born, @tickets, @served = idle, ''.b, now, 0, 0
       super([folder], size, {})
       set(size)
       @reader = Thread.new { relay }

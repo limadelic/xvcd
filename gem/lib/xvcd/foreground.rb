@@ -1,7 +1,7 @@
 module Xvcd
   module Foreground
     QUIET = 0.1
-    WAIT = 5
+    START = 5
 
     def busy? = foreground != @pid
 
@@ -10,8 +10,8 @@ module Xvcd
     def ready
       return true if @ready
 
-      limit = now + WAIT
-      sleep Run::STEP until (@ready = quiet?) || now > limit
+      limit = @born + START
+      sleep Run::STEP until (@ready = quiet?) || now > limit || @ending
       @ready
     end
 

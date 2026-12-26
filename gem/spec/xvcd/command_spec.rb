@@ -131,7 +131,7 @@ RSpec.describe 'the xvcd command' do
 
   def run_shell(url, cookie, out)
     post(url, cookie, '/run', 'rows=24&cols=80') { out << _1 }
-  rescue EOFError, IOError
+  rescue EOFError, IOError, Errno::ECONNRESET
     nil
   end
 
@@ -151,7 +151,7 @@ RSpec.describe 'the xvcd command' do
   def refused?(url)
     TCPSocket.new(url.host, url.port).close
     false
-  rescue Errno::ECONNREFUSED
+  rescue Errno::ECONNREFUSED, Errno::ECONNRESET
     true
   end
 

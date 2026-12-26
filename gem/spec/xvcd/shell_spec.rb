@@ -1,6 +1,7 @@
 require 'timeout'
 require 'tmpdir'
 require 'xvcd/shell'
+require_relative '../support/stand_ins'
 
 RSpec.describe Xvcd::Shell do
   around do |example|
@@ -98,5 +99,36 @@ RSpec.describe Xvcd::Shell do
     shell.attach
     shell.stop
     expect(shell.live?).to be false
+  end
+
+  it 'types keys at once into a silent shell that flushes its input' do
+    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    shell = start
+    box = shell.attach
+    shell.type("echo AT-ONCE-$((1+2))\n")
+    expect(read_match(box, /(AT-ONCE-3)/)).to eq 'AT-ONCE-3'
+  end
+
+  it 'ends a key that waits for a silent shell when the shell stops' do
+    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    shell = start
+    waiting = Thread.new { shell.type("x\n") rescue :ended }
+    Timeout.timeout(5) do
+      sleep 0.02 until shell.instance_variable_get(:@tickets) == 1
+    end
+    shell.stop
+    expect(waiting.join(1)).not_to be_nil
+    expect(waiting.value).to eq :ended
+  end
+
+  it 'gives keys to a start file that holds the terminal, at the limit' do
+    stub_const('Xvcd::Foreground::START', 0.5)
+    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'program', StandIns::PROGRAM)
+    shell = start
+    box = shell.attach
+    began = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    shell.type("PROGRAM-KEY\n")
+    expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - began).to be < 2
+    expect(read_match(box, /(PROGRAM-KEY)/)).to eq 'PROGRAM-KEY'
   end
 end

@@ -10,6 +10,23 @@ module StandIns
 
   OPENERS = %w[open xdg-open]
 
+  FLUSHING = <<~RUBY
+    #!#{RbConfig.ruby}
+    require 'io/console'
+    sleep 1
+    STDIN.iflush
+    exec '/bin/sh', *ARGV
+  RUBY
+
+  PROGRAM = "#!/bin/sh\nexec cat\n"
+
+  def self.stand_in(folder, name, body)
+    file = File.join(folder, name)
+    File.write(file, body)
+    File.chmod(0o755, file)
+    file
+  end
+
   def self.open_in(folder)
     OPENERS.each { write_opener(folder, _1) }
     folder
