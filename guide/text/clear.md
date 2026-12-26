@@ -140,7 +140,9 @@ Press Esc now. The next commands are for the shell.
 
 ## New dude
 
-In the shell, in the same project folder:
+A dude is a Claude Code session with a name and files of its own. It runs in the background, and it keeps its conversation when you turn it off and on again. Use one for work that goes on for longer than a single conversation.
+
+In the shell, in your project folder:
 
 ```
 dude new
@@ -150,9 +152,13 @@ dude new
 made: dude
 ```
 
-That's him, and he's already running in the background. He lives in the folder you were in when you made him, but `dude on`, `dude off` and `dude ls` work from any folder. He also has two small files now, in `.claude/dudes/dude/` of your project, away from the conversation. One says `You are dude.` The other is for his notes, and it's nearly empty. When the conversation gets squeezed, the files don't, so he always knows at least who he is.
+You gave no name, so this one is called `dude`. It is running now, in the folder where you made it.
 
-This one only lists, it doesn't change anything:
+A dude starts with the permission prompts turned off, the same as a session from `dude yolo`. What that topic says about containers, your files and your keys is true here too.
+
+The command also makes two files in `.claude/dudes/dude/` in your project. `CLAUDE.md` says who it is: `You are dude.` `CLAUDE.local.md` is for what it must remember, such as its current work and its rules. Claude gets both when the dude is made. They are files, so what is in them stays when a long conversation is cut down to a summary.
+
+To see what you have:
 
 ```
 dude ls
@@ -163,15 +169,15 @@ dude ls
   web
 ```
 
-The list shows your Claude sessions too, so web's on it. That doesn't make him a dude. He has no files, only the conversation.
+The list shows your Claude sessions too. `web` is the session you named in the agent view. It has no files, so it isn't a dude.
 
-To talk to the dude, go back to the view with `dude yolo`, find his row, and press Enter. Tell him something he can't guess:
+To talk to the dude, run `dude yolo`, move to its row and press Enter. Tell it something it can't know:
 
 ```says
-somebody ruined my rug and I want it replaced
+the release is on Friday
 ```
 
-Leave with the left arrow, close the view with Esc, and in the shell:
+Go back with the left arrow, close the view with Esc, and turn the dude off in the shell:
 
 ```
 dude off
@@ -181,7 +187,7 @@ dude off
 off: dude
 ```
 
-He's stopped now. When you want him back:
+This stops the session and keeps the conversation. If the dude is in the middle of some work, you get `failed: dude: busy` and nothing stops. Wait until it is done and run the command again. To start it again:
 
 ```
 dude on
@@ -191,9 +197,9 @@ dude on
 on: dude
 ```
 
-Go back in with `dude yolo`, open his row again and ask him what you lost.
+Open its row again and ask when the release is. It knows, because it is the same conversation.
 
-Make api:
+You can make more than one, each with its own name and color:
 
 ```
 dude new api color blue
@@ -203,7 +209,9 @@ dude new api color blue
 made: api
 ```
 
-Nobody owns a color here. Commands for api need his name: `dude api off` turns him off, and `dude api on` wakes him up. `dude off api` works too, if that's how it comes out. If you got the name wrong, change it:
+The colors are red, blue, green, yellow, purple, orange, pink and cyan. A command with no name is for the dude called `dude`. For any other, say the name: `dude api off` and `dude api on`. `dude off api` works too.
+
+To change a name:
 
 ```
 dude api mv backend
@@ -213,7 +221,7 @@ dude api mv backend
 api is backend now
 ```
 
-It's the same dude, with the same conversation and the same color.
+The conversation and the color stay, and the two files move to the folder with the new name. Change it back:
 
 ```
 dude backend mv api
@@ -223,7 +231,7 @@ dude backend mv api
 backend is api now
 ```
 
-And when you're done with somebody, there's `rm`. Try it on the dude himself, and don't stop halfway, because the command after it brings him back:
+When you don't need a dude any more, remove it:
 
 ```
 dude rm
@@ -233,7 +241,7 @@ dude rm
 removed: dude
 ```
 
-There was no name in that one, so it was the dude himself. Run `dude ls` and you'll still see him, struck through. This brings him back:
+There was no name, so this removed `dude`. It turns the dude off and marks it as removed: `dude ls` shows the name struck through. The files and the conversation are kept, so you can bring it back:
 
 ```
 dude -rm
@@ -243,7 +251,7 @@ dude -rm
 back: dude
 ```
 
-With a name, like `dude rm api`, it's api who goes, and `dude api rm` is the same. Careful with the short one.
+`dude rm api` and `dude api rm` both remove `api`. Check the name before you press Enter, because the command doesn't ask. Keep `dude` for the next chapters.
 
 # Chapter 2: Bar
 
@@ -646,7 +654,7 @@ And when it's done, quickly, before he gets around to it:
 ```
 ## New
 
-- somebody ruined my rug and I want it replaced
+- the release is on Friday
 - ...
 - wash the car
 ```
