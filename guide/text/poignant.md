@@ -989,7 +989,7 @@ Other nights he sends somebody grand, with cufflinks, to fetch one peanut. It's 
 send the minion with model haiku
 ```
 
-He can still get at his own matchbook, and he's still got the pad. And the egg timer in the kitchen? Same hook.
+He's still got his matchbook, and the pad. And the egg timer in the kitchen? Same hook.
 
 The hooks are for every dude you've got, and the frogs they send. So Walter gets stopped too, and he'd like to speak to whoever's in charge of the floor. A plain Claude, in off the street, gets left alone. If the Dude's awake when you turn them on, he's got them in a moment, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
