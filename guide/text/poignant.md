@@ -42,6 +42,8 @@ I'm the human, by the way. That's the whole name, there's no photo on the back. 
 
 So who is he?
 
+![A man in a bathrobe rides a shopping cart down a sunny aisle with a milk carton in front of his face, two old ladies cheer, and a clerk tumbles out of the way.](pictures/robe.webp "He's in no hurry. The cart is.")
+
 He's Claude Code with a name, a memory, and the habit of coming back. That's the clear answer. You can give it at parties, depending on the parties.
 
 The longer one is that he's two things in one bathrobe. Some of what a programmer does is mush: read this, figure out what they meant, find a nicer way to say it. A machine that talks is good at mush. The rest isn't mush at all. Start this, stop that, count those, always do B after A. If you leave that part to a machine that talks, it'll do B after A nine times, and the tenth time it'll tell you a wonderful story about B.
@@ -72,8 +74,6 @@ $ gem uninstall duder
 Two tenants move out of the same apartment, and in the morning you open the door.
 
 The first one's today's gem, 0.2.6. He left his key on the counter, and the key's the `dude` command, and it's the only thing that's gone. The dudes are still on the couch, with their files. If you've turned the bar on, it's still glowing away in the empty kitchen, so run `dude bar off` first, while there's somebody around to reach the switch.
-
-![An empty bathrobe sits upright on an old couch in an empty apartment.](pictures/robe.webp "Nobody told the robe.")
 
 The second one's the next release, and I'll explain those words in a minute. He packs a box: his own things, and the dudes you never wrote anything for. Your settings, your rules and your conversations he leaves where they are. He deletes none of it, either. The box goes to a temp folder, and he prints the path on his way out.
 
@@ -109,6 +109,8 @@ We're going bowling.
 
 Specifically, we're going to a place whose sign lost its first letter and its last one, so it says OWLIN, in pink, over a parking lot. The regulars call it the Owlin. You'll go through it the way you go through any alley. First the shoes, then a drink, then somebody explains the rules at you, and then you play. That's four chapters, and we'll call it Part 1.
 
+![A man in a bathrobe reads from a red book on top of the bar, and below him his friends wear shoes on their hands, one has a ball bag on her head, and they bowl a cabbage.](pictures/socks.webp "Step one went fine.")
+
 Each chapter has three topics, and each topic is one ball. Four times three is twelve. A perfect game of bowling, the thing people have framed over the bar, is twelve strikes in a row and not one ball more. I'm choosing to call that a plan.
 
 **The job.** You're going to build the Dude. He starts with nothing, not even a bathrobe. By the end he'll have a name, a meter, some manners, and help. He also had a rug once. It really tied the room together. It's gone, and he doesn't know that yet, because nobody's told him. That part's going to be up to you.
@@ -136,8 +138,6 @@ Off, he goes home. On, he's back. There's no name in there, so it's the Dude you
 **That line at the bottom.** From now on, every topic ends with some little blocks and a score. Never mind it for now. It's like the oil light in a car. I'll tell you what it means right after I've made you ignore it for a whole chapter.
 
 Bring socks.
-
-![Two feet in grey socks on a wet parking lot in pink neon light, with one big toe out through a hole.](pictures/socks.webp "Not those.")
 
 ---
 
