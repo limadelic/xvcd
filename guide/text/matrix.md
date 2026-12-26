@@ -730,17 +730,35 @@ hooks are on
 
 They live in `~/.claude/settings.json`. Open it once, to see that there's no magic. There's a moment, and there's a command:
 
-- Before he runs a command or changes a file, and before a minion uses a tool, `dude minion`. It holds the minion to its ten minutes too.
+- Before a dude or his minion uses a tool, `dude minion`. It holds him to the minion, and the minion to its ten minutes.
 - Before the compact, `dude recap`.
 - After the compact, `dude recap` again, and this time it tells him to merge New.
 
-The first one is the shortcut from before, with teeth. When he tries to run a command or change a file himself, he's stopped, and he's told:
+The first one is the shortcut from before, with teeth. He's the brain, the minion does the legwork, and this holds him to it. When he tries to run a command, change a file, search your code, or look something up on the web, he's stopped, and he's told:
 
 ```
 send the minion
 ```
 
-So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. The hook holds every dude you have, Donny too, and the minions they send. A plain `claude` it leaves alone.
+When it's one of your files he wants to read, he's told a bit more:
+
+```
+send the minion, and ask for only what you need
+```
+
+So he sends one. If he sends the big model on a small errand, he's stopped again:
+
+```
+send the minion with model haiku
+```
+
+And if he wants to stand at the door until it's back:
+
+```
+send the minion in the background
+```
+
+He doesn't get one quick look at your code for himself. It's never something big, you know. It's one look, and then one more, and that's how you get thirty files in a glass. His own local he can still read and write himself. The hook holds every dude you have, Donny too, and the minions they send. A plain `claude` it leaves alone.
 
 It's not a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 

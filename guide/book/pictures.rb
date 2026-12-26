@@ -4,6 +4,10 @@ require_relative 'webp'
 module Book
   class Pictures
     LINE = /^!\[[^\]\n]*\]\(([^)\s]+)(?: "[^"\n]*")?\)$/
+    THEME = %w[
+      switch cover cover_face back_face face_clear
+      author_classic cover_matrix
+    ].freeze
 
     def initialize(root)
       @root = root
@@ -13,6 +17,11 @@ module Book
       texts.each do |file|
         found(file).each { |name, line| take(output, name, file, line) }
       end
+    end
+
+    def theme(output)
+      FileUtils.mkdir_p(File.join(output, 'pictures'))
+      THEME.each { |name| copy_theme(output, name) }
     end
 
     def size(name)
@@ -40,6 +49,15 @@ module Book
 
     def path(name)
       File.join(@root, name)
+    end
+
+    def copy_theme(output, name)
+      file = theme_path(name)
+      FileUtils.cp(file, File.join(output, 'pictures')) if File.exist?(file)
+    end
+
+    def theme_path(name)
+      File.join(@root, 'docs', 'theme', "#{name}.webp")
     end
   end
 end

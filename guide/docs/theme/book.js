@@ -11,6 +11,8 @@
   let down = null;
   let touch = null;
 
+  const rootStyle = () => getComputedStyle(document.documentElement);
+  const rail = () => parseFloat(rootStyle().getPropertyValue('--rail'));
   const isLeft = i => pages[i].classList.contains('left');
   const isRight = i => pages[i].classList.contains('right');
 
@@ -188,7 +190,7 @@
       }
       return;
     }
-    if (!inBook) return;
+    if (!inBook || e.clientX < rail()) return;
     turn(e.clientX < innerWidth / 2 ? -1 : 1);
   });
 

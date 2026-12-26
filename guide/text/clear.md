@@ -234,6 +234,10 @@ That's most of what you'll ever do with him. The rest of a dude's life is worth 
 dude new walter color blue
 ```
 
+```
+made: walter
+```
+
 Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. `dude off walter` works too, if that's how it comes out. If you got the name wrong, change it:
 
 ```
@@ -682,17 +686,37 @@ hooks are on
 
 They live in `~/.claude/settings.json`, and it's worth opening it once to see that there's no magic. There's a moment, and there's a command:
 
-- Before he runs a command or changes a file, and before a minion uses a tool, `dude minion`. It holds the minion to its ten minutes too.
+- Before he or a minion uses a tool, `dude minion`. It holds the minion to its ten minutes too.
 - Before the compact, `dude recap`.
 - After the compact, `dude recap` again, and this time it tells him to merge New.
 
-The first one is the shortcut from before, with teeth. When he tries to run a command or change a file himself, he's stopped, and he's told:
+The first one is the shortcut from before, with teeth. When he tries to run a command, change a file or look something up himself, he's stopped, and he's told:
 
 ```
 send the minion
 ```
 
-So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. The hook is for every dude you have, Donny too, and for their minions. If you open a plain `claude` some night, it stays out of your way.
+So he sends one. He's the brain and the minion does the legwork. That was the deal, and the hook holds him to it. Even when he only wants a quick look at one file, he's told:
+
+```
+send the minion, and ask for only what you need
+```
+
+He's like a good programmer in the first week as a lead. It's right there, it'd only take a minute, and somebody has to hold his sleeve.
+
+It's strict about how he sends one, too. If he picks the big model for the errand, he's told:
+
+```
+send the minion with model haiku
+```
+
+And if he wants to stand there and wait until it's back:
+
+```
+send the minion in the background
+```
+
+His own local is still his, to read and to write in, because he thinks with that. The hook is for every dude you have, Donny too, and for their minions. If you open a plain `claude` some night, it stays out of your way.
 
 Don't take it for a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 

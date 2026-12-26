@@ -11,8 +11,9 @@ module Book
     private
 
     def button(name)
+      label = name.capitalize
       %(<button type="button" data-pick="#{name}") +
-        %( aria-label="#{name.capitalize}"></button>)
+        %( aria-label="#{label}" title="#{label}"></button>)
     end
   end
 end
