@@ -3,22 +3,23 @@ require_relative '../../play/check'
 
 describe Play::Check do
   let(:out) { '' }
+  let(:codes) { {} }
 
   let(:sandbox) do
     Class.new do
       attr_reader :ran
 
-      def initialize(out) = @out = out
+      def initialize(out, codes) = (@out, @codes = out, codes)
 
       def run(command, **)
         (@ran ||= []) << command
-        [@out, 0]
+        [@out, @codes.fetch(command, 0)]
       end
 
       def write(*) = nil
 
       def read(*) = '- tldr'
-    end.new(out)
+    end.new(out, codes)
   end
 
   def faults(name, text)
@@ -56,9 +57,10 @@ describe Play::Check do
     )
   end
 
-  it 'passes a quiet step that prints nothing' do
+  it 'runs and passes a quiet step that prints nothing' do
     expect(faults('clear.md', eli(2)))
       .not_to include(a_string_including('clear.md:4'))
+    expect(sandbox.ran[1, 2]).to eq ['dude eli global'] * 2
   end
 
   context 'when a quiet step prints' do
@@ -68,6 +70,16 @@ describe Play::Check do
       expect(faults('clear.md', eli(2))).to include(
         "clear.md:4 Eli: `dude eli global` differs\n" \
         "  book: (nothing)\n  gem:\n    ~/.claude/CLAUDE.md:7 x"
+      )
+    end
+  end
+
+  context 'when a quiet step prints nothing and exits 1' do
+    let(:codes) { { 'dude eli global' => 1 } }
+
+    it 'fails the step with its exit code' do
+      expect(faults('clear.md', eli(2))).to include(
+        a_string_including("clear.md:4 Eli: `dude eli global` exits 1")
       )
     end
   end

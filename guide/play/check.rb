@@ -76,7 +76,7 @@ module Play
 
     def judge(step, quiet, out, code)
       return early(step, out) if early?(step)
-      return silent(out) if quiet
+      return silent(out) if quiet && code.zero?
       return differ(step.shown, out) if step.shown
 
       "exits #{code}\n#{indent(out)}" unless code.zero?
