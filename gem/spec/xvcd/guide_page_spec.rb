@@ -346,6 +346,215 @@ RSpec.describe 'the page script of the guide' do
     end
   end
 
+  describe 'the live box after a reload' do
+    def dom
+      File.read(File.expand_path('../support/guide_dom.js', __dir__))
+    end
+
+    def page_with(steps)
+      page = File.read(
+        File.expand_path(
+          '../../lib/xvcd/page/guide.js',
+          __dir__
+        )
+      )
+      page.sub(/\}\);\s*\z/) { "{\n#{steps}\n}\n});" }
+    end
+
+    def prelude(seed, nav, answer, hash)
+      <<~JS
+        const kept = #{seed.to_json};
+        location.hash = '#{hash}';
+        globalThis.sessionStorage = {
+          getItem: key => kept[key] ?? null,
+          setItem: (key, value) => (kept[key] = value),
+          removeItem: key => delete kept[key]
+        };
+        globalThis.performance = { now: () => 0, getEntriesByType: () => [{ type: '#{nav}' }] };
+        const feed = [];
+        const sent = [];
+        let answer = #{answer};
+        let breakRead = null;
+        const reader = { read: () => (feed.length ? Promise.resolve(feed.shift()) : new Promise((_, no) => (breakRead = no))), cancel: async () => {} };
+        class FakeTerm {
+          constructor() { this.cols = 80; this.rows = 24; this.buffer = { normal: { length: 0, getLine: () => null } }; }
+          loadAddon() {}
+          attachCustomKeyEventHandler() {}
+          open(box) { this.area = new Element('textarea'); box.append(this.area); }
+          write() {}
+          focus() { document.activeElement = this.area; }
+          clear() {}
+          dispose() {}
+          onData(run) { this.data = run; }
+        }
+        class FakeFit { fit() {} }
+        globalThis.Terminal = FakeTerm;
+        globalThis.FitAddon = { FitAddon: FakeFit };
+        document.head = { append: el => setTimeout(() => el.onload?.(), 0) };
+        globalThis.fetch = async (path, init) => {
+          sent.push(path === '/run' ? `${path} ${init.body}` : path);
+          return { status: path === '/run' ? answer : 204, body: { getReader: () => reader }, text: async () => '' };
+        };
+        const bytesOf = words => new TextEncoder().encode(words);
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        const lineOf = put => Object.assign(new Element('p'), { dataset: { put } });
+        const topics = document.querySelectorAll('#book > .page[id] > .text');
+        topics[0].append(lineOf('dude ls'), lineOf('dude cat'));
+        topics[1].append(lineOf('dude cat'));
+      JS
+    end
+
+    def visit(seed, body, nav: 'navigate', answer: 200, hash: '#one')
+      parts = [dom, prelude(seed, nav, answer, hash), page_with(report(body))]
+      script = parts.join("\n")
+      JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
+    end
+
+    def pause = "await wait(300);\n"
+
+    def typed(line)
+      <<~JS
+        document.getElementById('command').value = '#{line}';
+        document.getElementById('prompt').fire('submit');
+      JS
+    end
+
+    def opened(line)
+      "feed.push({ value: bytesOf('hi') });\n#{typed(line)}"
+    end
+
+    def clicked(line)
+      <<~JS
+        const put = lineOf('#{line}');
+        document.getElementById('log').append(put);
+        document.getElementById('shell').fire('click', { target: { closest: sel => (sel === '[data-put]' ? put : null) }, stopPropagation() {} });
+      JS
+    end
+
+    def broken
+      <<~JS
+        #{pause}breakRead?.(new TypeError('stream broke'));
+        await wait(100);
+        return { kept };
+      JS
+    end
+
+    def reloaded(before, check, at: '#one', nav: 'reload', answer: 200)
+      first = visit({}, before + broken)
+      visit(first['kept'], check, nav: nav, answer: answer, hash: at)
+    end
+
+    def boxes
+      "document.getElementById('log').querySelectorAll('.live_shell').length"
+    end
+
+    def notes = 'Object.keys(kept).length'
+
+    def note = 'JSON.parse(kept.dude_box)'
+
+    let(:living) { ['/run rows=24&cols=80&living=1'] }
+
+    it 'comes back after a reload with the box open, unfocused' do
+      check = <<~JS
+        #{pause}return { boxes: #{boxes}, sent,
+          typed: document.activeElement?.tagName === 'TEXTAREA' };
+      JS
+      expect(reloaded(opened('dude ls'), check)).to eq(
+        'boxes' => 1, 'sent' => living, 'typed' => false
+      )
+    end
+
+    it 'does not come back after a plain visit' do
+      check = "#{pause}return { boxes: #{boxes}, sent };"
+      expect(reloaded(opened('dude ls'), check, nav: 'navigate')).to eq(
+        'boxes' => 0, 'sent' => []
+      )
+    end
+
+    it 'comes back after the line it stood at' do
+      check = <<~JS
+        #{pause}const log = document.getElementById('log');
+        const box = log.querySelectorAll('.live_shell')[0];
+        const kids = box?.parent?.children ?? [];
+        return { boxes: #{boxes}, after: kids[kids.indexOf(box) - 1]?.dataset.put };
+      JS
+      expect(reloaded(opened('dude ls'), check)).to eq(
+        'boxes' => 1, 'after' => 'dude ls'
+      )
+    end
+
+    it 'comes back at the end of the topic when its line is gone' do
+      check = <<~JS
+        #{pause}const log = document.getElementById('log');
+        const box = log.querySelectorAll('.live_shell')[0];
+        return { boxes: log.querySelectorAll('.live_shell').length, end: log.children.at(-1) === box };
+      JS
+      expect(reloaded(opened('dude top'), check)).to eq(
+        'boxes' => 1, 'end' => true
+      )
+    end
+
+    it 'comes back under the second line clicked, once' do
+      before = opened('dude ls') + pause + clicked('dude cat')
+      check = "#{pause}return { boxes: #{boxes}, note: #{note} };"
+      expect(reloaded(before, check)).to eq(
+        'boxes' => 1, 'note' => { 'topic' => '#one', 'line' => 'dude cat' }
+      )
+    end
+
+    it 'comes back under the line of the topic it is in now' do
+      turn = "location.hash = '#two';\n"
+      before = opened('dude ls') + pause + turn + clicked('dude cat')
+      check = "#{pause}return { boxes: #{boxes}, note: #{note} };"
+      expect(reloaded(before, check, at: '#two')).to eq(
+        'boxes' => 1, 'note' => { 'topic' => '#two', 'line' => 'dude cat' }
+      )
+    end
+
+    it 'says the lost line after a reload when the server is gone' do
+      check = <<~JS
+        #{pause}return { boxes: #{boxes}, lost: #{count('I lost the line to your machine')} };
+      JS
+      expect(reloaded(opened('dude ls'), check, answer: 503)).to eq(
+        'boxes' => 0, 'lost' => 1
+      )
+    end
+
+    it 'does not come back after the box ended, and keeps no note' do
+      ended = <<~'JS'
+        feed.push({ value: bytesOf('hi\x1b]777;exit=0\x07') }, { done: true });
+      JS
+      check = "#{pause}return { boxes: #{boxes}, sent, kept: #{notes} };"
+      expect(reloaded(ended + opened('dude ls'), check)).to eq(
+        'boxes' => 0, 'sent' => [], 'kept' => 0
+      )
+    end
+
+    it 'keeps no note once another tab takes the shell' do
+      taken = <<~'JS'
+        feed.push({ value: bytesOf('hi\x1b]777;taken\x07') }, { done: true });
+      JS
+      check = "#{pause}return { boxes: #{boxes}, sent, kept: #{notes} };"
+      expect(reloaded(opened('dude ls') + taken, check)).to eq(
+        'boxes' => 0, 'sent' => [], 'kept' => 0
+      )
+    end
+
+    it 'takes no box and no note when the shell has ended' do
+      check = "#{pause}return { boxes: #{boxes}, sent, kept: #{notes} };"
+      expect(reloaded(opened('dude ls'), check, answer: 204)).to eq(
+        'boxes' => 0, 'sent' => living, 'kept' => 0
+      )
+    end
+
+    it 'does not come back after the screen was cleared' do
+      check = "#{pause}return { boxes: #{boxes}, sent };"
+      expect(reloaded(opened('dude ls') + pause + typed('clear'), check)).to eq(
+        'boxes' => 0, 'sent' => []
+      )
+    end
+  end
+
   def frame
     File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
   end
