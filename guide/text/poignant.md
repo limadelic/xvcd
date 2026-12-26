@@ -243,8 +243,6 @@ Ctrl+S puts the rows by folder. Think of a folder as a lane: there's one, and Do
 
 Don't press Esc yet. It closes the *view*, and that's all. You've gone out for some air, and the sessions carry on without you.
 
-![A small dark figure waves from the one lit lane of a closed bowling alley, seen through the window at night.](pictures/wave.webp "Go on, wave back.")
-
 There's a card taped to the wall:
 
 | Key | What it does |
@@ -259,6 +257,8 @@ There's a card taped to the wall:
 And under it, in ballpoint, the house rule. Two sessions in the same folder can edit the same file at the same time, and neither one knows. That's two people on one lane, both watching the pins. Donny's got his to himself tonight.
 
 There's a lot more to this screen, and it'll make a lot more sense when there's a crowd in it. Tonight you're only here to see that the lights work.
+
+![In a warm neon alley at night, the Dude lies back with a White Russian and his feet up on the ball return, a friend next to him smiles, and two more friends bowl, each on a lane of their own.](pictures/wave.webp "He's supervising.")
 
 ```
 🧠 ██▓░░░░░░   🎳 X X
