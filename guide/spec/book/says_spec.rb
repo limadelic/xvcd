@@ -30,28 +30,33 @@ describe Book::Says do
     end
   end
 
-  def bare(dir)
+  def link(dir)
     (Dir.children(guide) - ['text'])
       .each { |name| File.symlink("#{guide}/#{name}", "#{dir}/#{name}") }
-    plain("#{dir}/text")
   end
 
-  def plain(texts)
-    Dir.mkdir(texts)
+  def tree(dir)
+    Dir.mkdir("#{dir}/text")
     Dir.children("#{guide}/text").each do |name|
       text = File.read("#{guide}/text/#{name}")
-      File.write("#{texts}/#{name}", text.gsub(/^```says$/, '```'))
+      File.write("#{dir}/text/#{name}", yield(name, text))
     end
   end
 
   Book::Version.all.each do |version|
     it "shows the label nowhere in #{version.file}, search included" do
-      Dir.mktmpdir do |dir|
-        bare(dir)
-        page = build(guide, version)
-        expect(page.scan('<pre class="says">').size).to eq 5
-        expect(page.gsub('<pre class="says">', '<pre>') == build(dir, version))
-          .to be true
+      Dir.mktmpdir do |labelled|
+        Dir.mktmpdir do |plain|
+          link(labelled)
+          tree(labelled) { |_name, text| text }
+          link(plain)
+          tree(plain) { |_name, text| text.gsub(/^```says$/, '```') }
+          says = { 'clear' => 5, 'matrix' => 0 }.fetch(version.name)
+          page = build(labelled, version)
+          expect(page.scan('<pre class="says">').size).to eq says
+          swapped = page.gsub('<pre class="says">', '<pre>')
+          expect(swapped == build(plain, version)).to be true
+        end
       end
     end
   end

@@ -44,8 +44,14 @@ describe 'a fixed line in a small window' do
         style(358, width, '', html.match(line)[1])
       end
 
+      shown_at = {
+        'clear' => ['Merge its New section', 547],
+        'matrix' => ['🌞 ████░░░░░ 🌛', 900]
+      }
+      start, width = shown_at.fetch(version)
+
       it 'wraps the sentence in Recap in normal letters' do
-        expect(shown('Merge its New section', 547)).to eq(
+        expect(shown(start, width)).to eq(
           'fontSize' => '', 'whiteSpace' => ''
         )
       end
