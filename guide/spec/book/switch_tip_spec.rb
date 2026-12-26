@@ -4,7 +4,7 @@ require_relative '../../book/build'
 describe 'the tips of the two switches' do
   let(:root) { File.expand_path('../..', __dir__) }
   let(:shown) do
-    { 'clear' => 'clear', 'poignant' => 'poignant', 'matrix' => 'clear' }
+    { 'clear' => 'clear', 'matrix' => 'clear' }
   end
   let(:pages) do
     Book::Version.all.to_h do |version|

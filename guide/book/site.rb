@@ -9,6 +9,7 @@ require_relative 'version'
 module Book
   class Site
     TOUCH = %w[apple-touch-icon.png apple-touch-icon-precomposed.png].freeze
+    OLD = { 'poignant.html' => 'index.html' }.freeze
 
     def initialize(root:, output:, edition:)
       @root = root
@@ -20,11 +21,16 @@ module Book
       FileUtils.mkdir_p(File.join(@output, 'guide'))
       icons
       pictures
-      Version.all.each { |version| [manifest(version), forward(version)] }
+      forwards
       Version.all.map { |version| page(version) }
     end
 
     private
+
+    def forwards
+      Version.all.each { |version| [manifest(version), forward(version)] }
+      OLD.each { |file, target| retired(file, target) }
+    end
 
     def icons
       FileUtils.cp(Dir[File.join(@root, 'app', '*.{png,ico}')], @output)
@@ -53,8 +59,18 @@ module Book
     end
 
     def forward(version)
-      html = Forward.new(name, version).html
-      File.write(File.join(@output, 'guide', version.file), html)
+      target = version.default? ? '../' : "../#{version.file}"
+      leads(File.join('guide', version.file), target)
+    end
+
+    def retired(file, target)
+      leads(file, target, 'clear')
+      leads(File.join('guide', file), "../#{target}", 'clear')
+    end
+
+    def leads(file, target, saved = nil)
+      html = Forward.new(name, target, saved).html
+      File.write(File.join(@output, file), html)
     end
 
     def name

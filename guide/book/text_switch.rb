@@ -40,7 +40,7 @@ module Book
 
       <<~HTML
         <script>
-        try { if (localStorage.getItem('book_text') === 'poignant') location.replace('poignant.html' + location.search + location.hash); else if (localStorage.getItem('book_text') === 'matrix') location.replace('matrix.html' + location.search + location.hash) } catch (e) {}
+        try { if (localStorage.getItem('book_text') === 'poignant') localStorage.setItem('book_text', 'clear'); else if (localStorage.getItem('book_text') === 'matrix') location.replace('matrix.html' + location.search + location.hash) } catch (e) {}
         </script>
       HTML
     end

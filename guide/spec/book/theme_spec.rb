@@ -34,9 +34,7 @@ describe Book::Theme do
   it 'puts the theme js in each version, and the tape js in the matrix' do
     js = Book::Version.all.map { |version| sut.js(version) }
     expect(js).to all(include('var theme = 1;'))
-    expect(js.map { |text| text.include?('var tape') }).to eq(
-      [false, false, true]
-    )
+    expect(js.map { |text| text.include?('var tape') }).to eq([false, true])
   end
 
   context 'with the real css' do

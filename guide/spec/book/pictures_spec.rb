@@ -5,7 +5,7 @@ require_relative '../../book/pictures'
 describe Book::Pictures do
   let(:root) { Dir.mktmpdir('guide') }
   let(:output) { Dir.mktmpdir('site') }
-  let(:text) { File.join(root, 'text', 'poignant.md') }
+  let(:text) { File.join(root, 'text', 'matrix.md') }
   let(:sut) { described_class.new(root) }
 
   before do
@@ -33,7 +33,7 @@ describe Book::Pictures do
   it 'stops at a named picture with no file, with its file and line' do
     write_text("Intro\n\n![A.](pictures/gone.webp)\n")
     expect { sut.copy(output, [text]) }.to raise_error(
-      'no picture pictures/gone.webp in text/poignant.md:3'
+      'no picture pictures/gone.webp in text/matrix.md:3'
     )
   end
 

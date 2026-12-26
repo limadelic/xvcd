@@ -11,25 +11,21 @@ describe Book::TextSwitch do
     end
   end
   let(:clear) { described_class.new(Book::Version.new('clear'), faces) }
-  let(:poignant) { described_class.new(Book::Version.new('poignant'), faces) }
   let(:matrix) { described_class.new(Book::Version.new('matrix'), faces) }
 
   it 'is one button with the face of the text it is in' do
-    expect(poignant.html.scan('<button').size).to eq(1)
-    expect(poignant.html).to include('<img src="data:poignant" alt="">')
+    expect(matrix.html.scan('<button').size).to eq(1)
+    expect(matrix.html).to include('<img src="data:matrix" alt="">')
   end
 
   it 'names the text it is in and the next one, in the old form' do
-    expect(poignant.html).to include(
-      'aria-label="This is the poignant text. Switch to the matrix one."'
+    expect(matrix.html).to include(
+      'aria-label="This is the matrix text. Switch to the clear one."'
     )
   end
 
   it 'goes to the next text, and from matrix back to clear' do
     expect(clear.html).to include(
-      'data-text="poignant" data-file="poignant.html"'
-    )
-    expect(poignant.html).to include(
       'data-text="matrix" data-file="matrix.html"'
     )
     expect(matrix.html).to include('data-text="clear" data-file="index.html"')
@@ -49,14 +45,13 @@ describe Book::TextSwitch do
 
   it 'sends the reader of clear to the text they saved, with no loop' do
     expect(clear.guard).to include(
-      "getItem('book_text')", "location.replace('poignant.html'",
-      "location.replace('matrix.html'"
+      "getItem('book_text')", "location.replace('matrix.html'"
     )
-    expect(clear.guard).not_to include('setItem')
+    expect(clear.guard).not_to include("location.replace('index.html'")
   end
 
-  it 'has no guard in poignant or matrix' do
-    expect([poignant.guard, matrix.guard]).to eq(['', ''])
+  it 'has no guard in matrix' do
+    expect(matrix.guard).to eq('')
   end
 
   it 'gives the shell no way of its own to change the text' do

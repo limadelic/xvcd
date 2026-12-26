@@ -1,8 +1,7 @@
 module Book
   class Version
     FILES = {
-      'clear' => 'index.html', 'poignant' => 'poignant.html',
-      'matrix' => 'matrix.html'
+      'clear' => 'index.html', 'matrix' => 'matrix.html'
     }.freeze
     PLANS = { 'matrix' => 'index_matrix.yml' }.freeze
     BASE = { 'matrix' => 'clear' }.freeze

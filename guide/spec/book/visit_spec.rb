@@ -43,8 +43,8 @@ describe 'a visit with the two buttons' do
     JSON.parse(out, symbolize_names: true)
   end
 
-  files = %w[index.html poignant.html matrix.html]
-  after = files.zip(files.rotate, %w[poignant matrix clear])
+  files = %w[index.html matrix.html]
+  after = files.zip(files.rotate, %w[matrix clear])
 
   files.each do |file|
     it "changes only the theme on a theme click in #{file}" do
@@ -91,8 +91,7 @@ describe 'a visit with the two buttons' do
   end
 
   {
-    'index.html' => 'classic', 'poignant.html' => 'classic',
-    'matrix.html' => 'matrix'
+    'index.html' => 'classic', 'matrix.html' => 'matrix'
   }.each do |file, theme|
     it "shows #{file} in #{theme} when nothing is saved" do
       expect(visit(file)).to eq(
@@ -101,33 +100,30 @@ describe 'a visit with the two buttons' do
     end
 
     it "keeps the #{theme} of #{file} through all the versions" do
-      moves = 'it.tale(); it.tale(); it.tale();'
+      moves = 'it.tale(); it.tale();'
       expect(visit(file, moves)).to include(page: file, first: theme)
       expect(visit(file, 'it.tale()')).to include(first: theme)
     end
   end
 
   it 'goes to the place before a topic the next version has not got' do
-    shown = visit('poignant.html#mediator', 'it.tale()')
+    shown = visit('index.html#mediator', 'it.tale()')
     expect(shown[:page]).to eq('matrix.html#observer')
   end
 
   it 'goes to the place before a topic with no page' do
     shown = visit('index.html#visitor', 'it.tale()')
-    expect(shown[:page]).to eq('poignant.html#observer')
+    expect(shown[:page]).to eq('matrix.html#observer')
   end
 
   it 'keeps the topic from its second page' do
     shown = visit('index.html#observer_2', 'it.tale()')
-    expect(shown[:page]).to eq('poignant.html#observer')
+    expect(shown[:page]).to eq('matrix.html#observer')
   end
 
   it 'sends index.html to the saved version, with its place and no loop' do
-    { 'poignant' => 'poignant.html', 'matrix' => 'matrix.html' }
-      .each do |text, file|
-        shown = visit('index.html#observer', saved: { book_text: text })
-        expect(shown[:page]).to eq("#{file}#observer")
-      end
+    shown = visit('index.html#observer', saved: { book_text: 'matrix' })
+    expect(shown[:page]).to eq('matrix.html#observer')
     expect(visit('index.html?classic', saved: { book_text: 'matrix' })).to(
       include(page: 'matrix.html', first: 'classic')
     )
@@ -136,7 +132,7 @@ describe 'a visit with the two buttons' do
   it 'still opens each page and turns when nothing can be saved' do
     expect(visit('matrix.html', blocked: true)).to include(first: 'matrix')
     expect(visit('index.html', 'it.tale()', blocked: true)).to include(
-      page: 'poignant.html'
+      page: 'matrix.html'
     )
   end
 end

@@ -94,15 +94,7 @@ module BookDocs
 
   def self.write(root)
     FILES.each { |path, text| write_file(File.join(root, path), text) }
-    poignant(File.join(root, 'text'))
     root
-  end
-
-  def self.poignant(text)
-    %w[.md _glossary.md].each do |tail|
-      clear = File.join(text, "clear#{tail}")
-      FileUtils.cp(clear, File.join(text, "poignant#{tail}"))
-    end
   end
 
   def self.add(root, part, topics)

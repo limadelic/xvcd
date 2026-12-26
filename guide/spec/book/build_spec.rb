@@ -325,15 +325,14 @@ describe Book::Build do
 
   it 'puts the guard and the switch of the texts in the page' do
     expect(html).to include(
-      "location.replace('poignant.html'", "location.replace('matrix.html'",
-      'id="tale"'
+      "location.replace('matrix.html'", 'id="tale"'
     )
   end
 
   it 'gives the button the file and the places of the next text' do
     expect(html).to include(
-      'data-text="poignant" data-file="poignant.html" ' \
-      'data-topics="cover title contents orders observer flow mediator ' \
+      'data-text="matrix" data-file="matrix.html" ' \
+      'data-topics="cover title contents orders observer ' \
       'glossary term_agent term_route index back"'
     )
   end

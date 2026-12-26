@@ -32,7 +32,7 @@ describe 'a fixed line in a small window' do
     expect(style(400, 300, '12px')['fontSize']).to eq('')
   end
 
-  %w[clear poignant matrix].each do |version|
+  %w[clear matrix].each do |version|
     context "in #{version}.md" do
       let(:html) do
         file = File.expand_path("../../text/#{version}.md", __dir__)

@@ -11,9 +11,9 @@ Do the destinations Open to Dude switch one time for each run, in this order. Th
 | 1 | https://xvcd.org/ | removed | 1440x900 |
 | 2 | https://xvcd.org/ | removed | 820x1180 |
 | 3 | https://xvcd.org/ | removed | 1180x820 |
-| 4 | https://xvcd.org/poignant.html | poignant | 1440x900 |
-| 5 | https://xvcd.org/poignant.html | poignant | 820x1180 |
-| 6 | https://xvcd.org/poignant.html | poignant | 1180x820 |
+| 4 | https://xvcd.org/matrix.html | matrix | 1440x900 |
+| 5 | https://xvcd.org/matrix.html | matrix | 820x1180 |
+| 6 | https://xvcd.org/matrix.html | matrix | 1180x820 |
 
 - A failed check does not end the voyage: record it, take a picture, and go to the next check.
 - A step that cannot run ends only its destination: its checks are "not run", with the reason.

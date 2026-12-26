@@ -5,7 +5,7 @@ describe Book::Site, 'the theme pictures' do
   let(:root) { File.expand_path('../..', __dir__) }
   let(:output) { File.join(Dir.mktmpdir('site'), 'book') }
   let(:html) do
-    %w[index.html matrix.html poignant.html].map do |name|
+    %w[index.html matrix.html].map do |name|
       File.binread(File.join(output, name))
     end
   end
