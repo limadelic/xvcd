@@ -103,6 +103,16 @@ This book describes duder 0.2.6. What is marked (next release) is not in that ve
 gem list duder
 ```
 
+You can also read this book with a command line beside it (next release). In the shell, go to your project folder and type `dude guide`. The guide opens in your browser. The shell shows its address and how to close it: press Ctrl-C there. The first start needs the internet, because it gets the book. Later, with no connection, it opens the last copy that it saved.
+
+The commands run on your own computer, in the folder where you typed `dude guide`:
+
+- Commands that only show something run at once, for example `dude ls` and `dude eli global`.
+- `dude new` and `dude yolo` ask first. Type `y` to go on or `n` to stop.
+- The other commands that change something, for example `dude on`, `dude off` and `dude bar on`, do not run there yet. Type them in your own terminal. The same goes for each command that does not start with `dude`, such as `git init`.
+
+When a command does not run in the guide, the guide says so, and nothing changes.
+
 # Part 1: Solo Dude
 
 # Chapter 1: Bootstrap
