@@ -18,8 +18,6 @@ That was a good month. Then the honeymoon ended, and if you've worked with one o
 
 So I cursed. I cursed at a text box, alone, with feeling, and I was ashamed of myself. And since I couldn't fix the bird and I couldn't fix me, I changed the bird's name. I told it to be the Dude, from *The Big Lebowski*, because who can get mad at the Dude, man?
 
-![A person in a bathrobe, cut off at the shoulders, shows the way to a door that is painted on a brick wall.](pictures/door.webp "After you.")
-
 ```
 days without cursing: 7
 ```
@@ -37,6 +35,8 @@ Since then I've been moving pieces of myself into him. Every time I catch myself
 I used to end on that question, because I didn't have the answer. I've got one now. It's in Chapter 4. I can't show it to you here, because you haven't typed it yet.
 
 I'm the human, by the way. That's the whole name, there's no photo on the back. It isn't a very exclusive title. You've got it too, and at the rate things are going, I'd hang on to it.
+
+![A conga line with a mountain of bacon on a silver tray dances through a bowling alley, and a newcomer in a yellow bicycle helmet is caught in it, still holding a map.](pictures/door.webp "You only came in to ask for directions.")
 
 ## The dude
 
@@ -273,6 +273,8 @@ $ dude new
 made: dude
 ```
 
+![A bowler stands like a king, with a bathrobe for a cape and a trophy upside down over his eyes for a crown. His friends cheer, and one of them bows so low that his red hair hides his face.](pictures/stool.webp "Long live whatshisname.")
+
 There isn't any lightning. Look who's here, though. You can look all you like, `dude ls` only lists:
 
 ```
@@ -363,8 +365,6 @@ removed: dude
 ```
 
 There wasn't a name in that, so that was the Dude himself. `dude ls` still shows him, with a line through him. For Walter you'd have to say so, `dude rm walter` or `dude walter rm`, she'll take it either way around. Donny's looking at the line.
-
-![An empty red bar stool with a bathrobe belt over its back, and a half full glass on the bar with a napkin on top.](pictures/stool.webp "He'll be back.")
 
 So she turns the pencil over:
 
@@ -765,7 +765,7 @@ Here's what else gets a word out of him:
 
 I admire the greater-than sign. *Two hundred and eight is greater than two hundred.* You could take Smokey's foot, Walter's entire position and forty minutes of shouting, and put it all in that one character. It's over the line. There's nothing to discuss, and nobody has to get anything out of a bag.
 
-![The tip of a red and cream bowling shoe is just on the black foul line, and a man on a low stool leans down to look at it.](pictures/line.webp "Over.")
+![A referee lies flat on the lane with a magnifying glass at the huge red sock of a bowler who balances on one leg, one toe right at the foul line, and the rest of the team lies on the floor to watch.](pictures/line.webp "It's a toe.")
 
 (The Music one and the missing one both go away in the next release: you'll be able to call a section whatever you like, and none of them will be required. Walter's appealing.)
 
