@@ -9,11 +9,8 @@ describe Book::Switch do
     expect(html.scan('<button').size).to eq(2)
   end
 
-  it 'names each button with a label and a title' do
-    expect(html).to include(
-      'aria-label="Classic" title="Classic"',
-      'aria-label="Matrix" title="Matrix"'
-    )
+  it 'names each button with a label' do
+    expect(html).to include('aria-label="Classic"', 'aria-label="Matrix"')
   end
 
   it 'is on every page, on the cover and past it' do
