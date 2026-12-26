@@ -37,11 +37,6 @@ describe Book::TextSwitch do
     expect(clear.html).to include('data-topics="observer"')
   end
 
-  it 'keeps the small name of the open text for hover and focus' do
-    expect(clear.html).to include('data-tip="clear"')
-    expect(matrix.html).to include('data-tip="matrix"')
-  end
-
   it 'has no menu, no list and no frame' do
     expect(clear.html).not_to include(
       'faces', 'aria-expanded', 'aria-controls', 'aria-current',

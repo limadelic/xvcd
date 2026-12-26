@@ -47,7 +47,7 @@ module Book
 
     def button
       %(<button id="tale" type="button" aria-label="#{label}" ) +
-        %(data-tip="#{@version.name}" data-text="#{nxt.version.name}" ) +
+        %(data-text="#{nxt.version.name}" ) +
         %(data-file="#{nxt.version.file}" ) +
         %(data-topics="#{nxt.topics.join(' ')}">) +
         %(<img src="#{here.image}" alt=""></button>)
