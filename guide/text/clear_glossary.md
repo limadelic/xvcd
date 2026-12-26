@@ -1,78 +1,80 @@
 ### Abide
-To last all night by not doing it all yourself. As a shortcut, it sends a minion for the legwork. [[Minion]]
+A shortcut in your global. It tells the dude to send a minion to read, search and run commands. [[Minion]]
 
 ### Agent view
-The Claude Code screen where every session is a row, and you can see which one needs you. [[Agent view]]
+The Claude Code screen that lists your sessions, one in each row, and shows which one needs you. [[Agent view]]
 
 ### Bar
-The line at the bottom of his session: how full he is, what you've used, who did the work. [[Brain]]
+The line at the bottom of the dude's session. It shows the context, your usage and the models. [[Brain]]
 
 ### Brain
-His context: everything he has in his head right now. It has a size, and the bar shows it. [[Brain]]
+The part of the bar that shows how full the context of the dude is. [[Brain]]
 
 ### CLAUDE.md
-The file in `~/.claude` that Claude Code reads at the start of every session. Your rules go here. [[Global]]
+The name of a rules file that Claude Code reads at the start. The one in `~/.claude` is your global. [[Global]]
 
 ### Compact
-When his head is full, the talk becomes a summary and he goes on from that. Exact words get lost. [[Brain]]
+When the context is full, or when you type `/compact`, a summary takes the place of the conversation. Exact words get lost. [[Brain]]
+
+### Context
+What the dude has in mind now: the conversation, the files that it read and its rules. It has a limit. [[Brain]]
 
 ### Dude
-Two things: Claude Code with a name and notes, and `dude`, the command that gives him all that. [[The dude]]
+A Claude Code session with a name, notes and rules. `dude` is also the command that makes it. [[The dude]]
 
 ### Eli
-He checks the shape of your global and prints one line for each fault. He never changes the file. [[Eli]]
+The check of your global: `dude eli global` prints one line for each fault. It never changes the file. [[Eli]]
 
 ### Extreme vibe coding
-The XP practices, all the time, with a partner who doesn't get tired. [[Extreme vibe coding]]
+The practices of Extreme Programming, used when Claude Code writes the code. [[Extreme vibe coding]]
 
 ### Gem
-A Ruby package. This one's called `duder`, and it gives you the `dude` command. [[The dude]]
+A Ruby package. The gem `duder` installs the `dude` command. [[The dude]]
 
 ### Global
-The rules that every dude reads, in one file. `dude global` prints it. Keep it short. [[Global]]
+The file with the rules that every dude reads. `dude global` prints it. [[Global]]
 
 ### Haiku
-The small, quick model, shown as a frog on the bar. Good for errands. It's also a short poem. [[Models]]
+The small, fast Claude model. The bar shows it as a frog. A minion uses it. [[Models]]
 
 ### Hook
-A command that Claude Code itself runs at a certain moment, every time. Nobody has to remember. [[Hooks]]
+A command that Claude Code runs by itself at a fixed moment, every time. [[Hooks]]
 
 ### Local
-One dude's own notes file, with his riley, todo and rules. A compact doesn't touch it. [[Local]]
+The notes file of one dude, with its riley, todo and rules. It stays after a compact. [[Local]]
 
 ### Minion
-A helper with its own empty context. It takes an errand, brings back the answer, and it's gone. [[Minion]]
+A subagent that does one small job for the dude with its own context, and returns only the answer. [[Minion]]
 
 ### Next release
-The mark on things that are written and working, but not in the version you just installed. [[The guide]]
+The mark on what is written and works, but is not in the version that you install today. [[The guide]]
 
 ### Recap
-It puts what you typed in his local, word for word, just before a compact. A hook runs it. [[Recap]]
+The command that a hook runs before a compact. It saves what you typed in the local, word for word (next release). [[Recap]]
 
 ### Riley
-The main thing he's working on. There's only one, and it's a line in his local. [[Local]]
+The main thing that the dude works on. There is only one, and it is a line in the local. [[Local]]
 
 ### Session
-One conversation with Claude. You can name it, color it, leave it and come back. [[Agent view]]
+One conversation with Claude Code. You can name it, leave it and come back to it. [[Agent view]]
 
 ### Shell
-The plain terminal. Commands go here, unless the book says to tell him something. [[The guide]]
+Your terminal. A command in this book goes there, if the text does not say something else. [[The guide]]
 
 ### Shortcut
-A word you type for a whole sentence, like `tldr`. The line in your global says what he does. [[Global]]
+One word that you type in place of a whole sentence, like `tldr`. Your global says what it means. [[Global]]
 
 ### Subagent
-A second Claude, with its own model, that he sends on an errand. It reports back to him. [[Models]]
+A second Claude with its own context and model. The dude gives it a job, and it reports back. [[Models]]
 
 ### Sun and moon
-Your usage. On a subscription, the sun is five hours and the moon seven days. Color is pace. [[Sun and moon]]
+Your usage. On a subscription, the sun is for five hours and the moon for seven days. The color shows the pace. [[Sun and moon]]
 
 ### Todo
-The section of his local for what can wait. New ideas go here, so the riley stays alone. [[Local]]
+The section of the local for the other work, after the riley. [[Local]]
 
 ### XP
-Extreme Programming: take the practices that work and do them all the time. [[Extreme vibe coding]]
+Extreme Programming, a way to write software with tests, small steps and frequent feedback. [[Extreme vibe coding]]
 
 ### Yolo
-`dude yolo` starts Claude with no permission questions. Use a container, or at least commit first. [[Yolo]]
-
+`dude yolo` starts Claude with no permission questions. Use it in a container, or make a commit first. [[Yolo]]

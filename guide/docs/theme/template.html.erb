@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"<%= theme_attr %>>
 <head>
-<%= guard %><meta charset="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= title %></title>
 <link rel="icon" type="image/png" sizes="32x32" href="<%= version.tab(32) %>">
@@ -22,7 +22,7 @@ if (theme === 'classic') delete document.documentElement.dataset.theme
 </style>
 </head>
 <body>
-<%= text_switch %><%= main %>
+<%= main %>
 <script>
 <%= js %>
 </script>

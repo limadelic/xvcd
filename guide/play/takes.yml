@@ -1,0 +1,16 @@
+"0 dude ls": no dude yet, the list is empty
+"11 dude ls": api is new, the list grows
+"12 dude ls": api is switched off and on, the list has api, dude and web
+"13 dude ls": api is moved to backend, the list has backend
+"14 dude ls": backend is moved back to api
+"15 dude ls": dude is removed and struck out, the list has api and web
+"16 dude ls": dude is back, the list has api
+"17 dude ls": the bar is on, the list has api
+"22 dude ls": the list has api, the book prints it once
+"24 dude ls": the list has api, the book prints it once
+"25 dude ls": the list has api, the book prints it once
+"27 dude ls": the list has api, the book prints it once
+"35 dude ls": the list has api, the book prints it once
+"32 dude eli global": the take is empty because the global file has no fault yet
+"34 dude eli global": the take is empty until the global file has its swap
+"35 dude eli global": the take is empty until the global file has its swap

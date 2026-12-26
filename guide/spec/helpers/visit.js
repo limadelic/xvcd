@@ -29,7 +29,6 @@ function reader(pages, saved = {}, blocked = false) {
     if (++it.visits > 9) throw new Error('loop');
     let next = null;
     const root = { dataset: attributes(html.match(/<html[^>]*>/)[0]) };
-    const tale = control(attributes(html.match(/<button id="tale"[^>]*>/)[0]));
     const themes = [...html.matchAll(/<button[^>]* data-pick="[^>]*>/g)].map(([tag]) => control(attributes(tag)));
     const location = {
       search: search ?? '', hash: hash ?? '', pathname: file,
@@ -41,7 +40,7 @@ function reader(pages, saved = {}, blocked = false) {
       history: { replaceState: () => (location.search = '') },
       document: {
         documentElement: root, dispatchEvent() {},
-        getElementById: () => tale, querySelectorAll: () => themes
+        getElementById: () => null, querySelectorAll: () => themes
       }
     };
     vm.createContext(world);
@@ -51,7 +50,6 @@ function reader(pages, saved = {}, blocked = false) {
     it.first = root.dataset.theme ?? 'classic';
     if (next === null) scripts(body).forEach(code => vm.runInContext(code, world));
     const follow = () => next && it.open(next);
-    it.tale = () => (tale.click(), follow());
     it.theme = () => themes.find(b => b.dataset.pick !== (root.dataset.theme ?? 'classic')).click();
     follow();
   };

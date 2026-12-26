@@ -1,5 +1,6 @@
 require 'cgi'
 require 'json'
+require_relative 'prompt'
 
 module Book
   class Search
@@ -43,7 +44,7 @@ module Book
     end
 
     def lines(body)
-      text = body.sub(%r{<h1>.*?</h1>}m, '')
+      text = Prompt.strip(body).sub(%r{<h1>.*?</h1>}m, '')
       text = text.gsub(%r{<pre[^>]*>.*?</pre>}m) { |pre| pre.gsub("\n", BREAK) }
       text = text.gsub(BLOCK, BREAK).gsub(/<[^>]+>/, '')
       parts = CGI.unescapeHTML(text).split(BREAK)

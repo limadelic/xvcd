@@ -49,8 +49,10 @@ module Play
 
     attr_reader :status
 
-    def write(path, text)
-      file = File.join(home, path)
+    def here(path, text) = write(path, text, @dir)
+
+    def write(path, text, base = home)
+      file = File.join(base, path)
       FileUtils.mkdir_p(File.dirname(file))
       File.write(file, text)
     end
@@ -72,8 +74,18 @@ module Play
     def tmp = File.join(@root, 'tmp')
 
     def move(command)
-      @dir = File.expand_path(command.delete_prefix('cd '), @dir)
+      dir = File.expand_path(target(command), @dir)
+      raise "not in the sandbox: #{dir}" unless inside?(dir)
+
+      @dir = dir
       ['', Dir.exist?(@dir) ? 0 : 1]
+    end
+
+    def target(command) = command.delete_prefix('cd ').sub(/\A~(?=\/|\z)/, home)
+
+    def inside?(dir)
+      real = File.exist?(dir) ? File.realpath(dir) : dir
+      real == @root || real.start_with?("#{@root}/")
     end
 
     def answer(command) = command.include?('uninstall') ? "y\n" : ''

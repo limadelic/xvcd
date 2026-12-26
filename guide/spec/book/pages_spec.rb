@@ -58,6 +58,12 @@ describe Book::Pages do
     )
   end
 
+  it 'puts a prompt before a command in a plain code block' do
+    expect(sut.html("```\ndude ls\n```")).to include(
+      '<span class="front dude">dude:~$ </span>dude ls'
+    )
+  end
+
   it 'writes a picture line as a figure with its size and caption' do
     line = '![An empty bathrobe.](pictures/robe.webp "Nobody told the robe.")'
     html = sut.html(line, pictures)

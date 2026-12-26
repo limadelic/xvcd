@@ -22,12 +22,14 @@ next:
   - dude bar
   - dude bar brain
   - dude bar brain off
+  - dude bar brain on
   - dude hooks on
+  - dude hooks off
   - dude minion
 
 before:
   dude new:
-    run: claude --name donny
+    run: claude --name web
   dude global:
     file: '# Core rules'
     swap: ['* tldr', '- tldr']
@@ -35,7 +37,7 @@ before:
     local: |
         ## Riley
 
-        - riley: find the rug
+        - riley: ship the demo
 
         ## Todo
 
@@ -43,7 +45,7 @@ before:
 
         ## Rules
 
-        - drink: white russian
+        - tests: run them before a push
   dude eli global:
     swap: ['- tldr', '* tldr']
   'dude eli global #2':
@@ -51,21 +53,12 @@ before:
   dude local new:
     shown: true
 
-own:
-  poignant.md:
-    dude global:
-      file: '# Core rules'
-  matrix.md:
-    dude new: {}
-    'dude ls #2':
-      run: claude --name donny
-    dude eli global: {}
-    'dude eli global #2':
-      swap: ['- tldr', '* tldr']
-    'dude eli global #3':
-      swap: ['* tldr', '- tldr']
+own: {}
 
-part: [matrix.md]
+part: []
+
+quiet:
+  clear.md: []
 
 prose:
   - shows: claude agents --dangerously-skip-permissions

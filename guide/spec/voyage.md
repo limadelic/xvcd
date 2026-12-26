@@ -4,16 +4,16 @@ The browser test of https://xvcd.org. Kano runs it, one browser action per step.
 
 ## Runs
 
-Do the destinations Open to Dude switch one time for each run, in this order. Then do Close the browser one time.
+Do the destinations Open to Loop one time for each run, in this order. Then do Close the browser one time.
 
-| run | page | book_text | size |
-|---|---|---|---|
-| 1 | https://xvcd.org/ | removed | 1440x900 |
-| 2 | https://xvcd.org/ | removed | 820x1180 |
-| 3 | https://xvcd.org/ | removed | 1180x820 |
-| 4 | https://xvcd.org/poignant.html | poignant | 1440x900 |
-| 5 | https://xvcd.org/poignant.html | poignant | 820x1180 |
-| 6 | https://xvcd.org/poignant.html | poignant | 1180x820 |
+| run | page | size |
+|---|---|---|
+| 1 | https://xvcd.org/ | 1440x900 |
+| 2 | https://xvcd.org/ | 820x1180 |
+| 3 | https://xvcd.org/ | 1180x820 |
+| 4 | https://xvcd.org/matrix.html | 1440x900 |
+| 5 | https://xvcd.org/matrix.html | 820x1180 |
+| 6 | https://xvcd.org/matrix.html | 1180x820 |
 
 - A failed check does not end the voyage: record it, take a picture, and go to the next check.
 - A step that cannot run ends only its destination: its checks are "not run", with the reason.
@@ -35,15 +35,12 @@ drawer_links:
 contents_links:
   strategy: selector
   value: "#contents a, #contents_2 a"
-dude_switch:
-  strategy: selector
-  value: "#tale"
 ```
 
 ## Destination: Open
 - Use one window and one tab, at $size.
 - Record the console and the failed requests from here to the end of the run.
-- Open $page, set localStorage book_text to $book_text, remove book_theme, and load $page again.
+- Open $page, remove book_theme, and load $page again.
 - Check: the front cover shows, and the URL is still $page.
 - Take a picture.
 
@@ -74,16 +71,9 @@ dude_switch:
 - Press ArrowRight.
 - Check: the front cover shows.
 
-## Destination: Dude switch
-- Do these steps from #cover, #yolo, #brain, #minion and #brain_3.
-- Open $page with that hash, click dude_switch, and record the URL.
-- Check: the other version opens at the same chapter. From #brain_3, #brain_3 and #brain are both correct.
-- Click dude_switch again.
-- Check: the first version opens at the same chapter.
+## Destination: Close the browser
 - Report the console errors and the failed requests of the run.
 - Check: there are none.
-
-## Destination: Close the browser
 - Close the browser that this voyage opened, and no other browser.
 - Check: its window and its process are gone.
 

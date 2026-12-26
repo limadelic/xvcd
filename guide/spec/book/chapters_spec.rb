@@ -12,9 +12,9 @@ describe 'the chapters of the Matrix page' do
   end
   let(:topics) { chapters.values.flatten }
   let(:matrix) do
-    Book::Plan.new(File.expand_path('../../index_matrix.yml', __dir__))
+    Book::Plan.new(File.expand_path('../../index.yml', __dir__))
   end
-  let(:text) { File.read(File.expand_path('../../text/matrix.md', __dir__)) }
+  let(:text) { File.read(File.expand_path('../../text/clear.md', __dir__)) }
   let(:shell) do
     File.read(File.expand_path('../../docs/theme/shell.js', __dir__))
   end
@@ -53,7 +53,9 @@ describe 'the chapters of the Matrix page' do
   end
 
   it 'ends the book on the Matrix page' do
-    expect(shell).to include("That was Part 1, man. It's your line.")
+    expect(shell).to include(
+      'This is the end of Part 1. Type home to go to the start.'
+    )
     expect(shell).not_to include("The rest isn't in here yet")
   end
 end

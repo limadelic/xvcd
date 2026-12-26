@@ -12,7 +12,7 @@ RSpec.describe Book::Make do
       end
 
       def call
-        %w[index.html poignant.html]
+        %w[index.html matrix.html]
       end
     end
   end
@@ -31,7 +31,7 @@ RSpec.describe Book::Make do
 
   it 'builds the site with its edition and prints the paths' do
     expect { described_class.new('/root', site: site, edition: edition).call }
-      .to output("index.html\npoignant.html\n").to_stdout
+      .to output("index.html\nmatrix.html\n").to_stdout
     expect(site.args).to eq(
       root: '/root', output: '/root/site', edition: '2026-01-02'
     )

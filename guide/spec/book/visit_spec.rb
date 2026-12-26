@@ -43,8 +43,7 @@ describe 'a visit with the two buttons' do
     JSON.parse(out, symbolize_names: true)
   end
 
-  files = %w[index.html poignant.html matrix.html]
-  after = files.zip(files.rotate, %w[poignant matrix clear])
+  files = %w[index.html matrix.html]
 
   files.each do |file|
     it "changes only the theme on a theme click in #{file}" do
@@ -76,67 +75,43 @@ describe 'a visit with the two buttons' do
     end
   end
 
-  after.each do |file, following, text|
-    it "goes from #{file} to #{following} in the same theme" do
-      %w[classic matrix].each do |theme|
-        shown = visit(
-          "#{file}#observer", 'it.tale()', saved: { book_theme: theme }
-        )
-        expect(shown).to eq(
-          page: "#{following}#observer", theme: theme, first: theme,
-          saved: { book_theme: theme, book_text: text }
-        )
-      end
-    end
-  end
-
   {
-    'index.html' => 'classic', 'poignant.html' => 'classic',
-    'matrix.html' => 'matrix'
+    'index.html' => 'classic', 'matrix.html' => 'matrix'
   }.each do |file, theme|
     it "shows #{file} in #{theme} when nothing is saved" do
       expect(visit(file)).to eq(
         page: file, theme: theme, first: theme, saved: {}
       )
     end
+  end
 
-    it "keeps the #{theme} of #{file} through all the versions" do
-      moves = 'it.tale(); it.tale(); it.tale();'
-      expect(visit(file, moves)).to include(page: file, first: theme)
-      expect(visit(file, 'it.tale()')).to include(first: theme)
+  it 'opens index.html in matrix when the saved theme is matrix' do
+    expect(visit('index.html', saved: { book_theme: 'matrix' })).to include(
+      page: 'index.html', first: 'matrix'
+    )
+  end
+
+  %w[classic clear poignant light dark].each do |saved|
+    it "opens index.html in classic when the saved theme is #{saved}" do
+      expect(visit('index.html', saved: { book_theme: saved })).to include(
+        first: 'classic'
+      )
     end
   end
 
-  it 'goes to the place before a topic the next version has not got' do
-    shown = visit('poignant.html#mediator', 'it.tale()')
-    expect(shown[:page]).to eq('matrix.html#observer')
-  end
-
-  it 'goes to the place before a topic with no page' do
-    shown = visit('index.html#visitor', 'it.tale()')
-    expect(shown[:page]).to eq('poignant.html#observer')
-  end
-
-  it 'keeps the topic from its second page' do
-    shown = visit('index.html#observer_2', 'it.tale()')
-    expect(shown[:page]).to eq('poignant.html#observer')
-  end
-
-  it 'sends index.html to the saved version, with its place and no loop' do
-    { 'poignant' => 'poignant.html', 'matrix' => 'matrix.html' }
-      .each do |text, file|
-        shown = visit('index.html#observer', saved: { book_text: text })
-        expect(shown[:page]).to eq("#{file}#observer")
-      end
-    expect(visit('index.html?classic', saved: { book_text: 'matrix' })).to(
-      include(page: 'matrix.html', first: 'classic')
+  it 'goes to matrix on a click on the theme switch, and saves it' do
+    expect(visit('index.html', 'it.theme()')).to include(
+      theme: 'matrix', saved: { book_theme: 'matrix' }
     )
+  end
+
+  it 'changes nothing for an old book_text' do
+    shown = visit('index.html#observer', saved: { book_text: 'matrix' })
+    expect(shown).to include(page: 'index.html#observer', first: 'classic')
+    expect(shown[:saved]).to eq(book_text: 'matrix')
   end
 
   it 'still opens each page and turns when nothing can be saved' do
     expect(visit('matrix.html', blocked: true)).to include(first: 'matrix')
-    expect(visit('index.html', 'it.tale()', blocked: true)).to include(
-      page: 'poignant.html'
-    )
   end
 end

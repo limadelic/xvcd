@@ -6,9 +6,7 @@ module BookDocs
     'docs/title.md' => "# The Dude’s Guide\n\nto Extreme Vibe Coding\n",
     'docs/theme/template.html.erb' => <<~HTML,
       <title><%= title %></title>
-      <%= guard %>
       <style><%= css %></style>
-      <%= text_switch %>
       <%= main %>
       <script><%= js %></script>
     HTML
@@ -40,22 +38,6 @@ module BookDocs
           - Mediator
       - End
     YML
-    'index_matrix.yml' => <<~YML,
-      - Orders:
-          - "Chapter 1: Look":
-              - Observer
-    YML
-    'text/matrix.md' => <<~MD,
-      # Orders
-
-      # Chapter 1: Look
-
-      Open your eyes.
-
-      ## Observer
-
-      One object tells many.
-    MD
     'text/clear_glossary.md' => <<~MD,
       ### route
       The way through.
@@ -94,15 +76,7 @@ module BookDocs
 
   def self.write(root)
     FILES.each { |path, text| write_file(File.join(root, path), text) }
-    poignant(File.join(root, 'text'))
     root
-  end
-
-  def self.poignant(text)
-    %w[.md _glossary.md].each do |tail|
-      clear = File.join(text, "clear#{tail}")
-      FileUtils.cp(clear, File.join(text, "poignant#{tail}"))
-    end
   end
 
   def self.add(root, part, topics)

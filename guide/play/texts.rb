@@ -2,7 +2,7 @@ require_relative 'check'
 
 module Play
   class Texts
-    NAMES = %w[clear poignant matrix].freeze
+    NAMES = %w[clear].freeze
 
     def initialize(root, check: Check)
       @root = root

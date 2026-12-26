@@ -5,7 +5,7 @@ module Book
   class Pictures
     LINE = /^!\[[^\]\n]*\]\(([^)\s]+)(?: "[^"\n]*")?\)$/
     THEME = %w[
-      switch cover cover_face back_face face_clear
+      switch cover cover_face back_face
       author_classic cover_matrix
     ].freeze
 

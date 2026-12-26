@@ -7,9 +7,10 @@ module Book
     KINDS = %w[part pattern].freeze
     ROWS = 20
 
-    def initialize(units, numbers)
+    def initialize(units, numbers, empty_parts: true)
       @units = units
       @numbers = numbers
+      @empty_parts = empty_parts
     end
 
     def unit
@@ -37,7 +38,15 @@ module Book
     end
 
     def listed
-      @units.select { |unit| KINDS.include?(unit.kind) }
+      @units.select { |unit| shown?(unit) }
+    end
+
+    def shown?(unit)
+      KINDS.include?(unit.kind) && !hidden_part?(unit)
+    end
+
+    def hidden_part?(unit)
+      !@empty_parts && unit.kind == 'part' && unit.pages.empty?
     end
   end
 end

@@ -115,6 +115,23 @@ describe Book::Build do
     expect(ids).not_to include('visitor')
   end
 
+  it 'leaves a part with no topics off the matrix contents only' do
+    index = File.join(root, 'index.yml')
+    File.write(index, File.read(index).sub('- End', "- Empty: []\n- End"))
+    build
+    expect(html).to include('<li class="part dim" data-id="empty">')
+    expect(matrix_html).not_to include('class="part dim"')
+  end
+
+  def matrix_html
+    out = File.join(Dir.mktmpdir('site'), 'matrix.html')
+    described_class.new(
+      root: root, version: Book::Version.new('matrix'), output: out,
+      edition: edition
+    ).call
+    File.read(out)
+  end
+
   it 'inlines the book css and js in the template' do
     expect(html).to include('p { color: red }', 'var book = 1;')
   end
@@ -323,25 +340,6 @@ describe Book::Build do
     expect(matrix).to be < html.index('p { color: blue }')
   end
 
-  it 'puts the guard and the switch of the texts in the page' do
-    expect(html).to include(
-      "location.replace('poignant.html'", "location.replace('matrix.html'",
-      'id="tale"'
-    )
-  end
-
-  it 'gives the button the file and the places of the next text' do
-    expect(html).to include(
-      'data-text="poignant" data-file="poignant.html" ' \
-      'data-topics="cover title contents orders observer flow mediator ' \
-      'glossary term_agent term_route index back"'
-    )
-  end
-
-  it 'puts the tape js in the matrix text only' do
-    expect(html).not_to include('var tape = 1;')
-  end
-
   context 'with the real template' do
     before do
       file = File.expand_path('../../docs/theme/template.html.erb', __dir__)
@@ -371,8 +369,6 @@ describe Book::Build, 'when it builds' do
     )
   end
 
-  before { allow(sut).to receive(:places_of).and_return([[], []]) }
-
   it 'reads the glossary once' do
     expect(Book::Glossary).to receive(:new).once.and_call_original
     sut.call
@@ -401,16 +397,11 @@ describe Book::Build, 'with the fronts of a code block' do
     File.read(output)
   end
 
-  before do
-    File.write(File.join(root, 'text', 'matrix.md'), text)
-    File.write(File.join(root, 'text', 'clear.md'), text)
-  end
+  before { File.write(File.join(root, 'text', 'clear.md'), text) }
 
   it 'marks the fronts in the matrix text only' do
     expect(build('matrix')).to include(front, '.front { color: red }')
-    expect(build('clear')).not_to include(
-      '<span class="front', '.front { color'
-    )
+    expect(build('clear')).not_to include('<span class="front')
   end
 end
 
@@ -465,29 +456,15 @@ describe Book::Build, 'as the matrix text' do
     expect(html).to include('<nav class="themes"', 'var theme = 1;')
   end
 
-  it 'has only its own topics' do
-    expect(html).to include('<a href="#observer">')
-    expect(html).not_to include('Mediator')
+  it 'has the topics of clear' do
+    expect(html).to include('<a href="#observer">', '<a href="#mediator">')
   end
 
-  it 'has the tape js and the text switch' do
-    expect(html).to include('var tape = 1;', 'id="tale"')
+  it 'has the tape js' do
+    expect(html).to include('var tape = 1;')
   end
 
   it 'has the glossary of clear' do
     expect(html).to include('A hired hand.')
-  end
-
-  it 'shows a link to a topic it has not got as plain text' do
-    BookDocs.write_file(
-      File.join(root, 'text', 'clear_glossary.md'),
-      "### route\nSee [[Mediator]].\n"
-    )
-    described_class.new(
-      root: root, version: Book::Version.new('matrix'), output: output,
-      edition: '2026-12-25'
-    ).call
-    expect(html).to include('See Mediator.')
-    expect(html).not_to include('[[Mediator]]')
   end
 end
