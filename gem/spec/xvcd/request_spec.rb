@@ -35,6 +35,11 @@ RSpec.describe Xvcd::Request do
       .to raise_error(Xvcd::Reject) { |e| expect(e.status).to eq 431 }
   end
 
+  it 'refuses a head that is not UTF-8 with bad request and no stderr' do
+    text = "GET /\xff HTTP/1.1\r\nX-A: \xfe\xfd\r\n\r\n".b
+    expect { expect(status_of(text)).to eq 400 }.not_to output.to_stderr
+  end
+
   it 'refuses a head that never ends' do
     expect { request('GET / HTTP/1.1') }
       .to raise_error(Xvcd::Reject) { |e| expect(e.status).to eq 400 }

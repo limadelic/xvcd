@@ -33,6 +33,11 @@ RSpec.describe Xvcd::Server do
     expect(url.port).to be_positive
   end
 
+  it 'gives the url a token in the query and a key in the fragment' do
+    form = %r{\Ahttp://127\.0\.0\.1:\d+/\?token=\S{43}#key=\S{43}\z}
+    expect(server.url).to match(form)
+  end
+
   it 'gives the page to the token once, with a cookie' do
     enter = ask('GET', "/?#{url.query}")
     expect(enter.code).to eq '302'
@@ -64,8 +69,12 @@ RSpec.describe Xvcd::Server do
     expect(ask('POST', '/run').code).to eq '403'
   end
 
-  it 'answers a POST that passes the checks with 404' do
-    expect(ask('POST', '/run', origin).code).to eq '404'
+  it 'refuses a POST that passes the checks but has no cookie' do
+    expect(ask('POST', '/run', origin).code).to eq '403'
+  end
+
+  it 'refuses a PUT with not allowed' do
+    expect(ask('PUT', '/run', origin).code).to eq '405'
   end
 
   it 'answers the icon with no content' do

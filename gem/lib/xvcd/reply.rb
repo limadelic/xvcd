@@ -27,6 +27,18 @@ module Xvcd
 
     def done = @io.write(head(204))
 
+    def stream(headers = {})
+      chunked = { 'Transfer-Encoding' => 'chunked' }
+      @io.write(head(200, chunked.merge(headers)))
+      yield self
+      @io.write("0\r\n\r\n")
+    end
+
+    def <<(text)
+      @io.write(text.bytesize.to_s(16), "\r\n", text, "\r\n")
+      self
+    end
+
     private
 
     def head(status, headers = {})

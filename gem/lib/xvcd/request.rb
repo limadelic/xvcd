@@ -6,6 +6,8 @@ module Xvcd
   class Request
     HEAD = 16_384
     LINES = 100
+    BODY = 4096
+    BODIES = { '/keys' => 65_536 }
     WAIT = 10
 
     attr_reader :verb, :path
@@ -21,6 +23,8 @@ module Xvcd
 
     def query = decode(@query.to_s)
 
+    def form = @form ||= decode(body)
+
     private
 
     def target(line)
@@ -31,18 +35,24 @@ module Xvcd
     end
 
     def head
-      text = +''
+      text = +''.b
       text << line(HEAD - text.bytesize) until text.end_with?("\r\n\r\n")
-      lines = text.lines.map(&:strip).reject(&:empty?)
+      lines = utf8(text).lines.map(&:strip).reject(&:empty?)
       raise Reject, 431 if lines.size > LINES
 
       lines
     end
 
+    def utf8(text)
+      text.force_encoding(Encoding::UTF_8).tap do |utf|
+        raise Reject, 400 unless utf.valid_encoding?
+      end
+    end
+
     def line(room)
       raise Reject, 431 unless room.positive?
 
-      @io.gets("\n", room) || raise(Reject, 400)
+      (@io.gets("\n", room) || raise(Reject, 400)).b
     end
 
     def fields(lines)
@@ -57,6 +67,22 @@ module Xvcd
       raise Reject, 400 if list.uniq! || list.include?('transfer-encoding')
 
       list
+    end
+
+    def body
+      size = length_of
+      text = wait { @io.read(size) }
+      raise Reject, 400 unless text.to_s.bytesize == size
+
+      text
+    end
+
+    def length_of
+      size = Integer(self['content-length'], 10, exception: false)
+      raise Reject, 411 unless size
+      raise Reject, 413 unless size.between?(0, BODIES.fetch(path, BODY))
+
+      size
     end
 
     def wait

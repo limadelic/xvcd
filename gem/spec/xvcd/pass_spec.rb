@@ -20,6 +20,14 @@ RSpec.describe Xvcd::Pass do
     expect(pass.swap(nil)).to be_nil
   end
 
+  it 'makes a key apart from the token and keeps only that key' do
+    expect(pass.key.size).to be >= 43
+    expect(pass.key).not_to eq pass.token
+    expect(pass.keyed?(pass.key)).to be true
+    expect(pass.keyed?(pass.token)).to be false
+    expect(pass.keyed?(nil)).to be false
+  end
+
   it 'holds only the cookie that was swapped' do
     cookie = pass.swap(pass.token)[/\A[^;]+/]
     expect(pass.holds?(cookie)).to be true

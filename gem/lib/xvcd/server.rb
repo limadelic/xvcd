@@ -1,27 +1,32 @@
 require 'socket'
 require_relative 'look'
 require_relative 'pass'
+require_relative 'prompt'
 require_relative 'reject'
 require_relative 'reply'
 require_relative 'request'
+require_relative 'steer'
 
 module Xvcd
   class Server
     include Look
+    include Steer
 
     HOST = '127.0.0.1'
     PAGE = '/matrix.html'
     ICON = '/favicon.ico'
 
-    def initialize(pages, parts, address: HOST, port: 0)
-      @pages = pages
-      @parts = parts
+    def initialize(pages, parts, address: HOST, port: 0, idle: 60)
+      @pages, @parts = pages, parts
+      @prompt = Prompt.new(idle: idle)
       @door = TCPServer.new(address, port)
       @host = "#{HOST}:#{@door.addr[1]}"
       @pass = Pass.new(@door.addr[1])
     end
 
-    def url = "http://#{@host}/?token=#{@pass.token}"
+    attr_reader :prompt
+
+    def url = "http://#{@host}/?token=#{@pass.token}#key=#{@pass.key}"
 
     def call
       loop { Thread.new(accept) { |io| serve(io) } }
@@ -29,6 +34,7 @@ module Xvcd
 
     def stop
       @door.close
+      prompt.close
     end
 
     private
@@ -50,17 +56,18 @@ module Xvcd
     end
 
     def speak(io, reply)
-      answer(Request.new(io), reply)
+      answer(Request.new(io), io, reply)
     rescue Reject => e
       reply.send(e.status, e.message, e.headers)
     end
 
-    def answer(request, reply)
+    def answer(request, io, reply)
       check(request)
       return reply.done if request.verb == 'GET' && request.path == ICON
       return get(request, reply) if request.verb == 'GET'
+      raise Reject, 405 unless request.verb == 'POST'
 
-      raise Reject, request.verb == 'POST' ? 404 : 405
+      post(request, io, reply)
     end
 
     def check(request)
