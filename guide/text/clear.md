@@ -234,6 +234,10 @@ That's most of what you'll ever do with him. The rest of a dude's life is worth 
 dude new walter color blue
 ```
 
+```
+made: walter
+```
+
 Yes, Donny is blue too. Nobody owns a color here. Commands for Walter need his name: `dude walter off` turns him off, and `dude walter on` wakes him up. `dude off walter` works too, if that's how it comes out. If you got the name wrong, change it:
 
 ```
