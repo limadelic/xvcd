@@ -399,7 +399,9 @@ Say the sun above is at 45 percent. Its color depends on when you look:
 
 So a long green bar is fine, and a short red bar is a warning. The moon works in the same way over seven days.
 
-If your company pays by the token on an enterprise plan, the sun is what you spent today and the moon is what you spent this month. If no limit is known, you see dollars and no blocks (next release).
+At 100 percent the bar is full, and nothing is left until the limit starts again. The color can still be yellow then, or red: it shows the pace, not what is left.
+
+If your company pays by the token on an enterprise plan, the sun is for what you spent today and the moon is for what you spent this month. The blocks show how much that is of a budget. For the moon, the budget is the monthly limit. For the sun, it is what was left of that limit at the start of the day, divided by the days left in the month, today included. duder 0.2.6 counts with a fixed limit of 175 dollars a month. The next version takes the limit of your plan, and if no limit is known, you see dollars and no blocks (next release).
 
 The bar only shows the usage. It does not slow the dude down, and it does not stop it at red. To use less, choose a smaller model in the session. From small to large, they are Haiku, Sonnet, Opus and Fable:
 
