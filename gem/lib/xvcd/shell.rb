@@ -42,11 +42,11 @@ module Xvcd
     def live? = locked { reap }.nil?
 
     def stop
+      @ending = true
       pids = live? ? ttys : []
-      limit = now + grace
       pids.each { send_to('HUP', _1) }
       super
-      kill_left(pids, limit)
+      kill_left(pids)
     end
 
     private
@@ -69,7 +69,7 @@ module Xvcd
       return unless @box.equal?(box)
 
       @box = nil
-      lapse
+      lapse unless @ending
     end
 
     def relay
@@ -107,7 +107,8 @@ module Xvcd
       `ps -t #{tty} -o pid=`.split.map(&:to_i)
     end
 
-    def kill_left(pids, limit)
+    def kill_left(pids)
+      limit = now + grace
       sleep STEP while now < limit && pids.any? { alive?(_1) }
       pids.select { alive?(_1) }.each { send_to('KILL', _1) }
     end

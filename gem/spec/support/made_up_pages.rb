@@ -1,6 +1,14 @@
 require 'tmpdir'
 
 module MadeUpPages
+  BOOK = <<~HTML
+    <!doctype html>
+    <html><head><title>The Dude&#39;s Guide</title></head>
+    <body>
+    <main id="book"><p>Hello dude</p></main>
+    <script type="application/json" id="search_index">[]</script>
+    </body></html>
+  HTML
   FILES = {
     'frame.html' => <<~HTML,
       <!doctype html>
