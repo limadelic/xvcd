@@ -692,6 +692,8 @@ You do not type `dude recap` yourself. A hook runs it, and the next topic turns 
 
 A hook is a command that Claude Code runs by itself at a fixed moment, for example before each use of a tool. A line in CLAUDE.md is a request: Claude follows it most of the time, but not always. A hook runs every time. Use a hook for what must never be forgotten.
 
+All steps of this topic need the next release: with duder 0.2.6 you can read them, but not do them yet.
+
 One command turns on the three hooks of this chapter (next release). In the shell:
 
 ```
