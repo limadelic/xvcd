@@ -183,6 +183,14 @@ describe 'the upright tablet rules in the built pages' do
     expect(rule?(rules, '#shell article.topic', 'font-size: 18px')).to be true
   end
 
+  it 'shows the matrix figure from 1180 wide, not from 1179' do
+    ghost = '#ghost:not([hidden])'
+    wide = rules_at(matrix, 1180, 820)
+    narrow = rules_at(matrix, 1179, 820)
+    expect(rule?(wide, ghost, 'position: absolute')).to be true
+    expect(rule?(narrow, ghost, 'position: absolute')).to be false
+  end
+
   it 'marks a cat topic as a topic article' do
     js = File.read(File.join(root, 'docs/theme/shell.js'))
     expect(js).to include("node('article', { className: 'topic' }")
