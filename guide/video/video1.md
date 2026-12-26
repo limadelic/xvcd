@@ -579,7 +579,7 @@ With 0.2.6, skip steps 1 to 6. There are no hooks in it, so `/compact` squeezes 
 
    The conversation becomes a summary.
 
-6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If New is still full later, say something to him, then look again: New is empty and the car is in his Todo.
+6. Be quick. It's all you typed to him tonight, oldest first, and the car comes last. If New is still there later, say something to him, then look again: New is gone and the car is in his Todo.
 
    (needs a gem later than 0.2.6)
 

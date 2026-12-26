@@ -650,10 +650,10 @@ It works in two steps:
 2. Just after the compact, the dude is told where its local is and what to do with the new section:
 
 ```says
-Merge its New section into Todo and Rules, then empty it.
+Merge its New section into Todo and Rules, then remove the New section and its heading.
 ```
 
-After your next message, the dude puts each one where it belongs, and New is empty again until the next compact.
+After your next message, the dude puts each one where it belongs and removes the New section. The next compact makes a new one.
 
 You do not type `dude recap` yourself. A hook runs it, and the next topic turns the hooks on.
 
@@ -737,7 +737,7 @@ When the compact is done, look at the new section:
 - add a picture to the readme
 ```
 
-Your messages are there as you typed them. Send the dude another message, so that it does the merge, and look again: New is empty, and the picture is in Todo.
+Your messages are there as you typed them. Send the dude another message, so that it does the merge. Then the same command says that there is no section named new, and the picture is in Todo.
 
 To turn the three hooks off, use this in the shell. Hooks that you made yourself stay:
 
