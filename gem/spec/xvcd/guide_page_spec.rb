@@ -346,6 +346,165 @@ RSpec.describe 'the page script of the guide' do
     end
   end
 
+  describe 'the live box after a reload' do
+    let(:revive) do
+      <<~'JS'
+        const kept = {};
+        globalThis.sessionStorage = {
+          getItem: key => kept[key] ?? null,
+          setItem: (key, value) => (kept[key] = value),
+          removeItem: key => delete kept[key]
+        };
+        let navigation = 'navigate';
+        globalThis.performance = { now: () => 0, getEntriesByType: () => [{ type: navigation }] };
+        const feed = [];
+        const sent = [];
+        let answer = 200;
+        const reader = { read: () => (feed.length ? Promise.resolve(feed.shift()) : new Promise(() => {})), cancel: async () => {} };
+        class FakeTerm {
+          constructor() {
+            this.cols = 80; this.rows = 24;
+            this.buffer = { normal: { length: 0, getLine: () => null } };
+          }
+          loadAddon() {}
+          attachCustomKeyEventHandler() {}
+          open(box) { this.area = new Element('textarea'); box.append(this.area); }
+          write() {}
+          focus() { document.activeElement = this.area; }
+          clear() {}
+          dispose() {}
+          onData(run) { this.data = run; }
+        }
+        class FakeFit { fit() {} }
+        termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
+        globalThis.fetch = async (path, init) => {
+          sent.push(path === '/run' ? `${path} ${init.body}` : path);
+          return { status: path === '/run' ? answer : 204, body: { getReader: () => reader }, text: async () => '' };
+        };
+        const bytesOf = words => new TextEncoder().encode(words);
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        document.querySelectorAll('#book > .page[id] > .text')[0]
+          .append(Object.assign(new Element('p'), { dataset: { put: 'dude ls' } }));
+      JS
+    end
+    let(:ended) do
+      "feed.push({ value: bytesOf('hi\\x1b]777;exit=0\\x07') }, " \
+        '{ done: true });'
+    end
+
+    def boxes
+      "document.getElementById('log').querySelectorAll('.live_shell').length"
+    end
+
+    def notes = 'Object.keys(kept).length'
+
+    def opened(line)
+      <<~JS
+        feed.push({ value: bytesOf('hi') });
+        document.getElementById('command').value = '#{line}';
+        document.getElementById('prompt').fire('submit');
+      JS
+    end
+
+    def revisit(check, navigation: 'reload', code: 200)
+      <<~JS
+        await wait(300);
+        sent.length = 0;
+        answer = #{code};
+        navigation = '#{navigation}';
+        document.getElementById('log').replaceChildren();
+        document.activeElement = null;
+        document.dispatchEvent(new Event('themed'));
+        await wait(50);
+        #{check}
+      JS
+    end
+
+    let(:living) { ['/run rows=24&cols=80&living=1'] }
+
+    it 'comes back after a reload with the box open, unfocused' do
+      check = <<~JS
+        return { boxes: #{boxes}, sent,
+          typed: document.activeElement?.tagName === 'TEXTAREA' };
+      JS
+      steps = [revive, opened('dude ls')]
+      expect(play(*steps, report(revisit(check)))).to eq(
+        'boxes' => 1, 'sent' => living, 'typed' => false
+      )
+    end
+
+    it 'does not come back after a plain visit' do
+      check = "return { boxes: #{boxes}, sent };"
+      steps = [revive, opened('dude ls')]
+      expect(play(*steps, report(revisit(check, navigation: 'navigate'))))
+        .to eq('boxes' => 0, 'sent' => [])
+    end
+
+    it 'comes back after the line it stood at' do
+      check = <<~JS
+        const box = document.getElementById('log').querySelectorAll('.live_shell')[0];
+        const kids = box.parent.children;
+        return { boxes: document.getElementById('log').querySelectorAll('.live_shell').length,
+          after: kids[kids.indexOf(box) - 1].dataset.put };
+      JS
+      steps = [revive, opened('dude ls')]
+      expect(play(*steps, report(revisit(check)))).to eq(
+        'boxes' => 1, 'after' => 'dude ls'
+      )
+    end
+
+    it 'comes back at the end of the topic when its line is gone' do
+      check = <<~JS
+        const log = document.getElementById('log');
+        const box = log.querySelectorAll('.live_shell')[0];
+        return { boxes: log.querySelectorAll('.live_shell').length, end: log.children.at(-1) === box };
+      JS
+      steps = [revive, opened('dude cat')]
+      expect(play(*steps, report(revisit(check)))).to eq(
+        'boxes' => 1, 'end' => true
+      )
+    end
+
+    it 'does not come back after the box ended, and keeps no note' do
+      check = "return { boxes: #{boxes}, sent, kept: #{notes} };"
+      steps = [revive, ended, opened('dude ls')]
+      expect(play(*steps, report(revisit(check)))).to eq(
+        'boxes' => 0, 'sent' => [], 'kept' => 0
+      )
+    end
+
+    it 'keeps no note once another tab takes the shell' do
+      taken = "feed.push({ value: bytesOf('hi\\x1b]777;taken\\x07') }, " \
+        '{ done: true });'
+      check = "return { boxes: #{boxes}, sent, kept: #{notes} };"
+      steps = [revive, opened('dude ls'), taken]
+      expect(play(*steps, report(revisit(check)))).to eq(
+        'boxes' => 0, 'sent' => [], 'kept' => 0
+      )
+    end
+
+    it 'takes no box and no note when the shell has ended' do
+      check = "return { boxes: #{boxes}, sent, kept: #{notes} };"
+      steps = [revive, opened('dude ls')]
+      expect(play(*steps, report(revisit(check, code: 204)))).to eq(
+        'boxes' => 0, 'sent' => living, 'kept' => 0
+      )
+    end
+
+    it 'does not come back after the screen was cleared' do
+      clear = <<~JS
+        await wait(300);
+        document.getElementById('command').value = 'clear';
+        document.getElementById('prompt').fire('submit');
+      JS
+      check = "return { boxes: #{boxes}, sent };"
+      steps = [revive, opened('dude ls')]
+      expect(play(*steps, report(clear + revisit(check)))).to eq(
+        'boxes' => 0, 'sent' => []
+      )
+    end
+  end
+
   def frame
     File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
   end
