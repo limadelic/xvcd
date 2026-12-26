@@ -17,6 +17,7 @@ jobs:
   gem:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         ruby: ["4.0", "3.3"]
     defaults:
@@ -30,4 +31,31 @@ jobs:
           bundler-cache: true
           working-directory: gem
       - run: bundle exec rake
+        env:
+          SPEC_OPTS: "--format progress --format json --out ${{ runner.temp }}/rspec.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rspec-gem-${{ matrix.ruby }}
+          path: ${{ runner.temp }}/rspec.json
       - run: gem build xvcd.gemspec
+
+  badges:
+    needs: gem
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: badges-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - run: ruby .github/badges/write.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
