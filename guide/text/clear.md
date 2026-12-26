@@ -251,11 +251,13 @@ dude -rm
 back: dude
 ```
 
+The dude is on again, with its conversation, so you do not need `dude on`.
+
 `dude rm api` and `dude api rm` both remove `api`. Check the name before you press Enter, because the command doesn't ask. Keep `dude` for the next chapters.
 
 # Chapter 2: Bar
 
-This chapter turns on one line at the bottom of his session. Turn it on now because Chapter 4 needs it.
+This chapter turns on the bar, one line at the bottom of the dude's session. Turn it on now, because Chapter 4 needs it.
 
 ## Brain
 
