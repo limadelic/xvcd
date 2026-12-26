@@ -58,10 +58,12 @@ describe Book::Theme do
     end
 
     it 'puts the phone condition in place of its name, css and js' do
-      expect(css).to include(
-        '@media (max-width: 700px) {', '@media (min-width: 701px) {'
-      )
-      expect(sut.js).to include("matchMedia('(max-width: 700px)')")
+      phone = '(max-width: 700px), (max-width: 1024px) and ' \
+              '(orientation: portrait)'
+      wide = '(min-width: 1025px), (min-width: 701px) and ' \
+             '(orientation: landscape)'
+      expect(css).to include("@media #{phone} {", "@media #{wide} {")
+      expect(sut.js).to include("matchMedia('#{phone}')")
       expect(css + sut.js).not_to include('--phone')
     end
   end

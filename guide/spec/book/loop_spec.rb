@@ -54,4 +54,28 @@ describe 'the loop of the book' do
       ['#cover', 'back 0 -90']
     )
   end
+
+  let(:flips) do
+    <<~JS
+      let phoneNow = PHONE;
+      const flips = [];
+      globalThis.matchMedia = query => (query.includes('width') ? {
+        get matches() { return phoneNow; },
+        addEventListener: (_, run) => flips.push(run)
+      } : { matches: false, addEventListener() {} });
+    JS
+  end
+
+  def tablet(from, phones)
+    head = "const START = '##{from}', PHONE = true;"
+    code = [head, read('../helpers/reader.js'), flips, script]
+    code += phones.map { |on| "phoneNow = #{on}; flips.forEach(r => r());" }
+    code << 'console.log(JSON.stringify(location.hash))'
+    JSON.parse(Open3.capture2('node', '-', stdin_data: code.join("\n")).first)
+  end
+
+  it 'keeps the topic when the tablet is turned and back' do
+    expect(tablet('two', [false, true])).to eq('#two')
+    expect(tablet('back', [false, true])).to eq('#back')
+  end
 end

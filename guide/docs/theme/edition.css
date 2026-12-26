@@ -10,10 +10,10 @@
 :is(#book.bound, #book, #shell) :is(.text, article) pre.score:not(:last-child) { margin-bottom: 1.6em; }
 #drawer .sign { font-size: 20px; line-height: 1; filter: grayscale(1); }
 .chapter.opening { margin: 0 0 1em; font-size: 1.9em; line-height: 1.2; }
-@media not (--phone) {
+@media (min-width: 701px) {
   #shell { padding-left: var(--rail); }
 }
-@media screen and (--phone) {
+@media screen and (max-width: 700px) {
   #status { margin-left: var(--rail); }
 }
 :is(.text, article) figure { margin: 0 auto 0.9em; text-align: center; }

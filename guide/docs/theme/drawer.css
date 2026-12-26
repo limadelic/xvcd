@@ -246,7 +246,7 @@
   }
 }
 
-@media not (--phone) {
+@media (--wide) {
   body:has(#drawer.open) {
     --side: min(20rem, 30vw);
   }
@@ -278,7 +278,7 @@
   }
 }
 
-@media not (--phone) and (prefers-reduced-motion: no-preference) {
+@media (--wide) and (prefers-reduced-motion: no-preference) {
   body {
     transition: --side 0.7s ease-in-out;
   }

@@ -1,1 +1,4 @@
-@custom-media --phone (max-width: 700px);
+@custom-media --phone (max-width: 700px), (max-width: 1024px) and (orientation: portrait);
+@custom-media --wide (min-width: 1025px), (min-width: 701px) and (orientation: landscape);
+@custom-media --narrow (max-width: 700px);
+@custom-media --tablet (min-width: 701px) and (max-width: 1024px) and (orientation: portrait);

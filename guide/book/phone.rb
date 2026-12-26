@@ -1,20 +1,21 @@
 module Book
   class Phone
+    NAME = /(?:screen and )?(?<!var)\(--(\w+)\)((?: and \([^()]*\))*)/
+
     def initialize(definition)
-      @condition = definition[/@custom-media --phone (.+);/, 1]
+      @names = definition.scan(/@custom-media --(\w+) (.+?);/).to_h
     end
 
     def expand(text)
-      text.gsub('not (--phone)') { wide }.gsub('(--phone)', @condition)
+      text.gsub(NAME) { spread(Regexp.last_match) }
     end
 
     private
 
-    def wide
-      max = @condition[/\A\(max-width: (\d+)px\)\z/, 1]
-      raise 'not-phone needs one max-width' unless max
-
-      "(min-width: #{max.to_i + 1}px)"
+    def spread(match)
+      head = match[0][/\Ascreen and /].to_s
+      parts = @names.fetch(match[1]).split(', ')
+      parts.map { |part| "#{head}#{part}#{match[2]}" }.join(', ')
     end
   end
 end
