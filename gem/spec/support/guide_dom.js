@@ -49,10 +49,15 @@ class Element {
   getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, width: 0, height: 0 }; }
   removeAttribute() {}
   setAttribute() {}
-  focus() {}
+  focus() { document.activeElement = this; }
   after() {}
   before() {}
-  replaceWith() {}
+  replaceWith(next) {
+    if (!this.parent) return;
+    this.parent.children = this.parent.children.map(kid => (kid === this ? next : kid));
+    next.parent = this.parent;
+    this.parent = null;
+  }
   setSelectionRange() {}
   click() {}
   blur() {}
@@ -80,6 +85,7 @@ const lists = {
 const docListeners = {};
 globalThis.document = {
   documentElement: { dataset: { theme: 'matrix' } },
+  activeElement: null,
   getElementById: id => (id === 'tapes' ? null : (byId[id] ??= new Element())),
   querySelector: sel => (sel.includes('dude-live') ? Object.assign(new Element('meta')) : sel.includes('dude-line') ? Object.assign(new Element('meta'), { content: 'Hi dude' }) : new Element()),
   querySelectorAll: sel => lists[sel] ?? [],

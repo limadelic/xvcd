@@ -181,6 +181,109 @@ RSpec.describe 'the page script of the guide' do
     expect(play(*steps, report(body))).to eq('answered' => 1)
   end
 
+  describe 'the live box when its stream ends' do
+    let(:mark) { '\x1b]777;exit=0\x07' }
+    let(:lost) { count('I lost the line to your machine') }
+    let(:stub) do
+      <<~'JS'
+        const made = [];
+        class FakeTerm {
+          constructor() {
+            this.cols = 80; this.rows = 24;
+            this.buffer = { normal: { length: 0, getLine: () => null } };
+            made.push(this);
+          }
+          loadAddon() {}
+          attachCustomKeyEventHandler() {}
+          open(box) { this.area = new Element('textarea'); box.append(this.area); }
+          write() {}
+          focus() { document.activeElement = this.area; }
+          clear() {}
+          dispose() {}
+          onData(run) { this.data = run; }
+        }
+        class FakeFit { fit() {} }
+        termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
+        const parts = [];
+        const reader = {
+          read: () => {
+            const part = parts.shift();
+            part.move?.();
+            return part.error ? Promise.reject(part.error) : Promise.resolve(part);
+          },
+          cancel: async () => {}
+        };
+        const sent = [];
+        globalThis.fetch = async (path, init) => {
+          if (path === '/keys') sent.push(init.body.toString());
+          return {
+            status: path === '/run' ? 200 : 204,
+            body: { getReader: () => reader },
+            text: async () => ''
+          };
+        };
+        const bytesOf = words => new TextEncoder().encode(words);
+        const theLog = document.getElementById('log');
+        const back = () => document.getElementById('command').focus();
+        const theTty = liveShell((path, body) => fetch(path, { method: 'POST', body }), theLog, LOST, back);
+        const theSpot = { after: node => theLog.append(node) };
+      JS
+    end
+
+    def ends(*parts, after: '')
+      feeds = parts.map { "parts.push(#{_1});" }
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        #{after}
+        await new Promise(done => setTimeout(done, 20));
+        return { lost: #{lost}, keys: sent };
+      JS
+      play(stub, *feeds, "theTty.at(theSpot, 'dude ls');", report(body))
+    end
+
+    def text(words) = "{ value: bytesOf('#{words}') }"
+
+    it 'says the line once when the stream breaks, and takes no more keys' do
+      typed = "made.at(-1).data('x');"
+      parts = [text('hello'), "{ error: new Error('broken') }"]
+      expect(ends(*parts, after: typed)).to eq('lost' => 1, 'keys' => [])
+    end
+
+    it 'says the line once when the stream ends with no end mark' do
+      expect(ends(text('hello'), '{ done: true }')).to eq(
+        'lost' => 1, 'keys' => []
+      )
+    end
+
+    it 'says no line when the shell exits and ends with the end mark' do
+      expect(ends(text("hello#{mark}"), '{ done: true }')).to eq(
+        'lost' => 0, 'keys' => []
+      )
+    end
+
+    it 'gives the focus to the prompt when the box ends with the focus in it' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return { prompt: document.activeElement === document.getElementById('command') };
+      JS
+      feeds = ["parts.push(#{text('hello')});", 'parts.push({ done: true });']
+      steps = [stub, *feeds, "theTty.at(theSpot, 'dude ls');"]
+      expect(play(*steps, report(body))).to eq('prompt' => true)
+    end
+
+    it 'leaves the focus alone when the box ends with the focus outside it' do
+      body = <<~JS
+        await new Promise(done => setTimeout(done, 20));
+        return { prompt: document.activeElement === theLog };
+      JS
+      done = 'parts.push({ done: true, move: () => ' \
+             '{ document.activeElement = theLog; } });'
+      feeds = ["parts.push(#{text('hello')});", done]
+      steps = [stub, *feeds, "theTty.at(theSpot, 'dude ls');"]
+      expect(play(*steps, report(body))).to eq('prompt' => true)
+    end
+  end
+
   def frame
     File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
   end

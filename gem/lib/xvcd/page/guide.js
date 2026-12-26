@@ -909,7 +909,7 @@ const BUSY_LINE = {
 const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
 const LOST = 'I lost the line to your machine. Start me again with xvcd.';
 
-function liveShell(send, log, lost) {
+function liveShell(send, log, lost, back) {
   let now = null;
   let note = null;
   let queue = Promise.resolve();
@@ -928,11 +928,16 @@ function liveShell(send, log, lost) {
     if (cur.wire) cur.wire.close();
     else cur.term?.dispose();
   };
+  const leave = cur => {
+    if (cur.box.contains(document.activeElement)) back();
+  };
   const fail = cur => {
+    leave(cur);
     shut(cur);
     shellNote(cur.box, lost);
   };
   const finish = cur => {
+    leave(cur);
     shellPast(cur.term, cur.box, false);
     shut(cur);
     cur.box.remove();
@@ -992,11 +997,7 @@ function liveShell(send, log, lost) {
     job.spot.after(box);
     const cur = { box, term: null, wire: null };
     let reader = null;
-    let failed = false;
-    const lose = () => {
-      failed = true;
-      reader?.cancel().catch(() => {});
-    };
+    const lose = () => reader?.cancel().catch(() => {});
     now = cur;
     try {
       const view = termOpen(await termLoad(), { font: fontOf(), box });
@@ -1012,7 +1013,7 @@ function liveShell(send, log, lost) {
       termPour(reader, bytes => {
         view.term.write(bytes);
         ready.write();
-      }).then(() => (failed ? fail(cur) : finish(cur)), () => fail(cur)).finally(() => (closed = true));
+      }).then(end => (end.exit === null ? fail(cur) : finish(cur)), () => fail(cur)).finally(() => (closed = true));
       await ready.done;
       if (job === last && !closed) await deliver(job, cur, again);
     } catch (e) {
@@ -1041,7 +1042,7 @@ function liveGuest(page) {
   const said = document.querySelector('meta[name="dude-line"]')?.content ?? '';
   const { log, input, form, screen } = page;
   const post = (path, body) => fetch(path, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Guide-Key': guideKey } });
-  const tty = liveShell(post, log, LOST);
+  const tty = liveShell(post, log, LOST, () => input.focus({ preventScroll: true }));
   const inTty = e => e.target.closest('.live_shell') !== null;
   const picked = () => !getSelection().isCollapsed || input.selectionStart !== input.selectionEnd;
   const echoed = command => {

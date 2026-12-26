@@ -1,3 +1,4 @@
+require_relative 'box'
 require_relative 'feed'
 require_relative 'foreground'
 require_relative 'replay'
@@ -24,7 +25,7 @@ module Xvcd
       locked { lapse }
     end
 
-    def attach = locked { swap(SizedQueue.new(LIMIT)) }
+    def attach = locked { swap(Box.new(LIMIT)) }
 
     def detach(box)
       return unless box
@@ -34,7 +35,7 @@ module Xvcd
     end
 
     def command(_size, words)
-      ['sh', '-c', SPAWN, 'sh', *words, shell, '-il']
+      ['sh', '-c', SPAWN, 'sh', *words, ENV['SHELL'] || '/bin/sh', '-il']
     end
 
     def environment = TERMINAL.merge(GUIDE)
@@ -58,7 +59,7 @@ module Xvcd
     end
 
     def replace(box)
-      @box&.close
+      @box&.close(mark)
       @box = box
       @quiet = nil
       box << @text unless @text.empty?
@@ -77,13 +78,20 @@ module Xvcd
         emit(text)
       end
       wait_end
-      locked { @box&.close }
+      locked { @box&.close(@ending ? nil : mark) }
     end
 
+    def mark = "\e]777;exit=#{reap&.exitstatus || 0}\a"
+
     def emit(text)
-      locked { @heard = now; keep(text); @box }&.push(text)
+      locked { hear(text) }&.push(text)
     rescue ClosedQueueError
       nil
+    end
+
+    def hear(text)
+      keep(text)
+      @box
     end
 
     def lapse
@@ -126,7 +134,5 @@ module Xvcd
     end
 
     def set(size) = @keys.winsize = size
-
-    def shell = ENV['SHELL'] || '/bin/sh'
   end
 end

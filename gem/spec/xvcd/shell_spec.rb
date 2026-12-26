@@ -37,6 +37,14 @@ RSpec.describe Xvcd::Shell do
     text
   end
 
+  def until_mark(box, mark)
+    Timeout.timeout(5) do
+      text = +''
+      text << box.pop.to_s until text.end_with?(mark)
+      text
+    end
+  end
+
   def gone?(pid)
     Process.kill(0, pid)
     false
@@ -102,7 +110,8 @@ RSpec.describe Xvcd::Shell do
   end
 
   it 'types keys at once into a silent shell that flushes its input' do
-    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    stand = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    ENV['SHELL'] = stand
     shell = start
     box = shell.attach
     shell.type("echo AT-ONCE-$((1+2))\n")
@@ -110,7 +119,8 @@ RSpec.describe Xvcd::Shell do
   end
 
   it 'ends a key that waits for a silent shell when the shell stops' do
-    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    stand = StandIns.stand_in(ENV['HOME'], 'flushing', StandIns::FLUSHING)
+    ENV['SHELL'] = stand
     shell = start
     waiting = Thread.new { shell.type("x\n") rescue :ended }
     Timeout.timeout(5) do
@@ -130,5 +140,52 @@ RSpec.describe Xvcd::Shell do
     shell.type("PROGRAM-KEY\n")
     expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - began).to be < 2
     expect(read_match(box, /(PROGRAM-KEY)/)).to eq 'PROGRAM-KEY'
+  end
+
+  it 'ends the box with the exit mark when the shell exits by itself' do
+    shell = start
+    box = shell.attach
+    shell.type("exit 3\n")
+    expect(read_match(box, /(\e\]777;exit=3\a)/)).to eq "\e]777;exit=3\a"
+  end
+
+  it 'ends the box with no exit mark when the server stops it' do
+    shell = start
+    box = shell.attach
+    shell.stop
+    Timeout.timeout(5) { sleep 0.05 until box.closed? }
+    expect(drain(box)).not_to include '777;exit'
+  end
+
+  it 'ends the box it leaves with the exit mark when a new box takes over' do
+    shell = start
+    first = shell.attach
+    shell.attach
+    expect(drain(first)).to include "\e]777;exit=0\a"
+  end
+
+  it 'ends a full box with the mark after its text when the shell exits' do
+    shell = start
+    box = shell.attach
+    64.times { shell.send(:emit, "chunk\n") }
+    shell.type("exit 3\n")
+    text = until_mark(box, "\e]777;exit=3\a")
+    expect(text.scan('chunk').size).to eq 64
+  end
+
+  it 'ends a full box with the mark after its text when a new box takes over' do
+    shell = start
+    first = shell.attach
+    64.times { shell.send(:emit, "chunk\n") }
+    shell.attach
+    text = until_mark(first, "\e]777;exit=0\a")
+    expect(text.scan('chunk').size).to eq 64
+  end
+
+  it 'ends a box with no mark when it is closed with no last word' do
+    shell = start
+    box = shell.attach
+    shell.detach(box)
+    expect(drain(box)).not_to include '777'
   end
 end
