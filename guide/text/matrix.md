@@ -323,8 +323,6 @@ Go back in with `dude yolo`, open his row and say something to him. Look at the 
 🧠 ██▓▓▓░░░░ 🌞 ████░░░░░ 🌛 ██░░░░░░░ 🐸⁸🎭²
 ```
 
-I've got a green line down there too. Mine tells you where you are in the book. His tells you how he is.
-
 Take the first piece only. The brain is his context, everything he has in his head right now, and it has a size. What isn't in there he doesn't know, or he has to go and read it again. It's a glass:
 
 - **Solid blocks:** the ice. It's in there when they hand you the glass: Claude's own instructions, its tools, and your rules, once you have some.
