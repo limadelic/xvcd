@@ -259,7 +259,11 @@ This chapter turns on one line at the bottom of his session. Turn it on now beca
 
 ## Brain
 
-In the shell:
+The brain is the context of a dude: everything Claude has in front of it in this conversation. It has a fixed size. What is not in it, Claude does not know, or has to read again.
+
+The dude bar is a line at the bottom of the session. Its first piece shows how full the brain is. Look at it in a long conversation, and before you start a new job in an old one.
+
+Turn the bar on in the shell:
 
 ```
 dude bar on
@@ -269,30 +273,38 @@ dude bar on
 bar is on
 ```
 
-If you already had a status line of your own, he says `another status line is there` and leaves it as it was. To use his you'd have to take yours out first, it's `statusLine` in `~/.claude/settings.json`, and that's up to you.
+If you already have a status line of your own, you get `another status line is there` and nothing changes. To use the dude bar, take out `statusLine` in `~/.claude/settings.json` and run the command again.
 
-Go back in with `dude yolo`, open his row and say something to him. At the bottom there's a line like this one:
+Open the session of the dude and send a message. The bar is at the bottom:
 
 ```
 🧠 ██▓▓▓░░░░ 🌞 ████░░░░░ 🌛 ██░░░░░░░ 🐸⁸🎭²
 ```
 
-Take the first piece only. The brain is his context, which is everything he has in his head right now, and it has a size. Whatever isn't in there, he doesn't know, or he has to go and read it again.
+After the brain come the sun and the moon, then the models; each has its own topic. The brain has nine blocks:
 
-The solid blocks are already in there: Claude's own instructions, its tools, and your rules, once you have some. The shaded blocks are every question you asked, every answer he gave, and every file he read. The light blocks are room.
+- Solid: what was there when the session started, such as Claude's own instructions, its tools and your rules.
+- Shaded: the conversation, which is your messages, the answers and the files that were read.
+- Light: free space.
 
-He starts green. Past a third he goes yellow, and past two thirds he goes red. The brain in that line at the bottom has five of nine blocks taken, so he's yellow.
+The color tells you how much is used. Green is up to a third, yellow is up to two thirds, and red is more than that. In the line above five of nine blocks are used, so the brain is yellow.
 
-When full, Claude does a compact. The whole talk becomes a summary, and he goes on from the summary. You can also ask for it yourself, by typing `/compact` in his session, and it's nicer to do it between two jobs than to have it happen in the middle of one.
+When Claude runs out of space, it does a compact: it replaces the conversation with a summary and goes on from there. Details that are not in the summary are gone from the brain. When the brain is red, finish the job you are on and do the compact yourself before the next one, so that it does not happen in the middle of a job. Type this in the session:
 
-You can have the same thing without going into the session (next release). The first of these prints the line in the shell, and the second prints one piece of it:
+```
+/compact
+```
+
+You can also see the bar without opening the session (next release). The first command prints the whole line in the shell, and the second prints only the brain:
 
 ```
 dude bar
 dude bar brain
 ```
 
-If he hasn't had a bar yet, it says `no bar yet for dude`. You can also take a piece away:
+If the dude has not shown a bar yet, you get `no bar yet for dude` (next release).
+
+You can take the brain out of the bar and put it back (next release):
 
 ```
 dude bar brain off
@@ -302,7 +314,13 @@ dude bar brain off
 brain is off
 ```
 
-Put the brain back with `dude bar brain on`.
+```
+dude bar brain on
+```
+
+```
+brain is on
+```
 
 ## Sun and moon
 
