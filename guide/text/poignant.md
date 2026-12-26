@@ -850,6 +850,14 @@ So this gets taped up over the pad:
 
 Could you give it to a stranger with a bus ticket? Anything on the left, you could. Anything on the right needs somebody who's been here all evening. If you can't say in one line what should come back, it's not a slip yet. So take baby steps, and if a slip comes back wrong, don't write a longer slip. Tear it in half.
 
+Sometimes a good slip goes bad back there, and you can't tell from your stool, because a frog that's lost sounds exactly like a frog that's busy. So in the next release there's an egg timer in the kitchen window, set for ten minutes. If the frog's got something on the stove when it rings, it can finish that. But the next time it reaches for anything, it hears this:
+
+```
+time is up: report what is done and what is left, then stop
+```
+
+"Send it back in," says Walter. "Same slip. *Underline* it." No, Walter. It'd get lost behind the same shelf. What's left is your next slip, half torn already, so take one small corner of it, send that, and see where you are when it comes back. It feels slow. So does waiting for a lost frog.
+
 And the Dude will forget. I've got to be honest with you about that. The line's on the board, he's read it, and an hour later there he is on his hands and knees in forty files, with the pad right there on the bar, because it was only a *quick* look. He means well. So does everybody who owns a treadmill.
 
 In the next release there's a hook for that, and it's the last ball of the night. If he goes to run a command or change a file himself, it stops him halfway off the stool, with three words:
@@ -957,11 +965,11 @@ That puts three of them in Claude Code's settings, and by now you know what each
 
 | When | What runs | So that |
 |---|---|---|
-| before a command or a change | `dude minion dude` | somebody else throws |
+| before a command or a change | `dude minion` | somebody else throws |
 | before the compact | `dude recap` | your words go in the matchbook |
 | after the compact | `dude recap` | he knows to read them |
 
-They're for the Dude, by name. Walter doesn't get stopped. Walter does everything himself and tells everyone about it. If the Dude's awake when you turn them on, he's got them in about half a minute, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
+The hooks are for every dude you've got, and the frogs they send. So Walter gets stopped too, and he'd like to speak to whoever's in charge of the floor. A plain Claude, in off the street, gets left alone. If the Dude's awake when you turn them on, he's got them in a moment, with no restart. You won't see a thing. And if you want them gone, `dude hooks off` takes those three out, and leaves any others you've got where they are.
 
 So that's the last piece. Look at what's sitting on that stool, you built that. He's got a name that he can't lose. He's got a meter, and rules, and somebody who checks the rules. He's got one thing that matters, in his pocket. He's got help, and a floor under him that remembers. A few hours ago he was three words in a file.
 

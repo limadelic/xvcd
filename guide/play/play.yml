@@ -23,6 +23,7 @@ next:
   - dude bar brain
   - dude bar brain off
   - dude hooks on
+  - dude minion
 
 before:
   dude new:

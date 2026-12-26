@@ -630,7 +630,17 @@ Sending one is easy. The errand is where it goes wrong. "Find every place where 
 
 So cut the work small. If you can't say in one sentence what should come back, it's not an errand yet, it's still a problem, and the problem is for the two of you.
 
-That's what the big model is for, by the way. He sits there with a clear head and decides what to ask for next.
+You'll still get one wrong now and then, and you won't notice, because a minion that's lost looks the same as a minion that's busy. You go and get a drink, you come back, and it's still out there, twenty minutes into a five minute errand, walking through the whole building. So a minion gets ten minutes for a job (next release). After that, the next time it reaches for anything, it's told:
+
+```
+time is up: report what is done and what is left, then stop
+```
+
+That's a hook, and the hooks are at the end of this chapter.
+
+Don't send the next one out with the same errand. It'll get lost in the same place. Take what's left and cut a smaller piece off it. XP people called it baby steps: a step so small that it's hard to get wrong, then look where you are, then the next one. And when a step didn't work, you didn't push harder, you took a smaller one. I've seen whole teams nod at that and go back to the big step the same afternoon. A minion doesn't mind.
+
+Picking the next step is what the big model is for, by the way. He sits there with a clear head and decides what to ask for next.
 
 ## Recap
 
@@ -672,7 +682,7 @@ hooks are on
 
 They live in `~/.claude/settings.json`, and it's worth opening it once to see that there's no magic. There's a moment, and there's a command:
 
-- Before he runs a command or changes a file, `dude minion dude`.
+- Before he runs a command or changes a file, and before a minion uses a tool, `dude minion`. It holds the minion to its ten minutes too.
 - Before the compact, `dude recap`.
 - After the compact, `dude recap` again, and this time it tells him to merge New.
 
@@ -682,11 +692,11 @@ The first one is the shortcut from before, with teeth. When he tries to run a co
 send the minion
 ```
 
-So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. And it's only for him, the dude called dude, that's the name at the end of the command. Donny can go on doing everything himself.
+So he sends one. He can still read a file on his own, because sometimes he has to look at the thing to think about it. He can write in his own local too, and nowhere else. The hook is for every dude you have, Donny too, and for their minions. If you open a plain `claude` some night, it stays out of your way.
 
 Don't take it for a safety belt. The minion runs the commands now, and nobody's asking you about those either. This hook looks after his brain. For your files you still have what you had in Chapter 1: a container, or a commit and some nerve.
 
-He doesn't need a restart this time. In about half a minute he has them, and nothing on the screen tells you, so count to thirty and try it.
+He doesn't need a restart this time. In a moment he has them, and nothing on the screen tells you, so wait a little and try it.
 
 That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` still squeezes the talk, but nothing saves your words first. Once they're on, tell him, in his session:
 

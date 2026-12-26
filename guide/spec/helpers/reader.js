@@ -11,21 +11,25 @@ const list = names => {
   };
 };
 let spins = [];
-const page = (id, ...kinds) => {
-  const it = { id, classList: list(['page', ...kinds]), querySelector: () => null, closest: () => null };
-  it.contains = el => el === it;
+const page = (id, kinds, terms = []) => {
+  const text = {};
+  const it = { id, terms, classList: list(['page', ...kinds]), closest: () => null };
+  it.querySelector = query => (query === '.text' ? text : null);
+  it.contains = el => el === it || terms.includes(el?.id);
   it.animate = frames => {
     if (frames[0].transform) spins.push(`${id} ${frames.map(f => f.transform.match(/\((-?\d+)deg/)[1]).join(' ')}`);
     return { cancel() {}, finished: new Promise(() => {}) };
   };
   return it;
 };
-const pages = [
-  page('cover', 'cover'), page('one', 'left'), page('two', 'right'), page('back', 'back')
-];
+const pages = (globalThis.PAGES ?? [
+  ['cover', ['cover']], ['one', ['left']], ['two', ['right']], ['back', ['back']]
+]).map(leaf => page(...leaf));
+const term = id => pages.some(p => p.terms.includes(id)) ? { id, offsetTop: 0 } : undefined;
+const spot = () => [location.hash, pages.filter(p => p.classList.contains('open')).flatMap(p => [p.id, ...p.terms])];
 const book = { classList: list([]), querySelectorAll: () => pages, contains: el => pages.includes(el), addEventListener: listen };
 globalThis.document = {
-  getElementById: id => (id === 'book' ? book : pages.find(p => p.id === id)),
+  getElementById: id => (id === 'book' ? book : pages.find(p => p.id === id) ?? term(id)),
   documentElement: { dataset: {} }, addEventListener: listen, dispatchEvent() {}
 };
 globalThis.matchMedia = query => ({ matches: PHONE && query.includes('width'), addEventListener() {} });

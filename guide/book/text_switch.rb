@@ -1,22 +1,28 @@
 module Book
   class TextSwitch
-    Face = Struct.new(:version, :image, :topics)
+    Face = Struct.new(:version, :image, :topics, :ids)
 
     SCRIPT = <<~'JS'
       (() => {
         const tale = document.getElementById('tale');
-        const { text, file, topics } = tale.dataset;
+        const { text, file, topics, here } = tale.dataset;
+        const ids = here.split(' ');
+        const open = new Set(topics.split(' '));
         const keys = [' ', 'Enter'];
         const theme = () => document.documentElement.dataset.theme;
-        const topic = () => location.hash.slice(1).replace(/_\d+$/, '');
-        const at = id => (topics.split(' ').includes(id) ? '#' + id : '');
+        const unit = id => (ids.includes(id) ? id : id.replace(/_\d+$/, ''));
+        const at = hash => {
+          const past = ids.slice(0, ids.indexOf(unit(hash.slice(1))) + 1);
+          const place = past.filter(id => open.has(id)).pop();
+          return place ? '#' + place : '';
+        };
         const save = (key, value) => {
           try { localStorage.setItem(key, value) } catch (e) {}
         };
         const go = () => {
           save('book_text', text);
           save('book_theme', theme() || 'classic');
-          location.href = file + location.search + at(topic());
+          location.href = file + location.search + at(location.hash);
         };
         const stop = e => keys.includes(e.key) && e.stopPropagation();
         tale.addEventListener('keydown', stop);
@@ -46,11 +52,15 @@ module Book
     private
 
     def button
-      %(<button id="tale" type="button" aria-label="#{label}" ) +
-        %(data-text="#{nxt.version.name}" ) +
-        %(data-file="#{nxt.version.file}" ) +
-        %(data-topics="#{nxt.topics.join(' ')}">) +
+      %(<button id="tale" type="button" aria-label="#{label}" #{data}>) +
         %(<img src="#{here.image}" alt=""></button>)
+    end
+
+    def data
+      {
+        text: nxt.version.name, file: nxt.version.file,
+        topics: nxt.topics.join(' '), here: here.ids.join(' ')
+      }.map { |key, value| %(data-#{key}="#{value}") }.join(' ')
     end
 
     def label

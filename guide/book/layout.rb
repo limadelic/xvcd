@@ -20,6 +20,14 @@ module Book
       @numbers
     end
 
+    def ids
+      @units.flat_map { |unit| [unit.id, *terms_in(unit.pages.join)] }
+    end
+
+    def places
+      Layout.new(@units.reject { |unit| unit.pages.empty? }).ids
+    end
+
     private
 
     def place(unit)
@@ -39,7 +47,11 @@ module Book
     end
 
     def terms(body, number)
-      body.scan(/<dt id="([^"]+)"/) { |(id)| @numbers[id] = number }
+      terms_in(body).each { |id| @numbers[id] = number }
+    end
+
+    def terms_in(body)
+      body.scan(/<dt id="([^"]+)"/).flatten
     end
 
     def blank

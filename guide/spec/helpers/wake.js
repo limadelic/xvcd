@@ -33,7 +33,7 @@ const shell = element({
   append() {}
 });
 const tale = element({
-  dataset: { text: 'clear', file: 'index.html', topics: 'observer' },
+  dataset: { text: 'clear', file: 'index.html', topics: 'observer', here: 'observer' },
   closest: sel => (sel.includes('#tale') ? tale : null)
 });
 const other = element();

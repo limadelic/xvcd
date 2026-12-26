@@ -58,8 +58,9 @@
 
   function runFor(id) {
     if (terms.has(id)) return `man ${id.slice(5)}`;
-    const unit = units.find(u => u.id === slug(id));
+    const unit = units.find(u => u.id === id) ?? units.find(u => u.id === slug(id));
     if (unit) return unit.kind === 'part' ? `ls ${unit.id}` : `cat ${path(unit)}`;
+    if (id === 'back') return 'cat index.md';
     return slug(id) === 'contents' ? 'ls' : 'home';
   }
 
