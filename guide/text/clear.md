@@ -630,11 +630,9 @@ You never type `dude recap` yourself. Something else has to run it.
 
 ## Hooks
 
-A line in CLAUDE.md is a request. He'll follow it nearly always, and there's no setting that makes nearly always into always, because he's weighing it against everything else. A hook is a different kind of thing. Claude Code itself runs a command at a certain moment, every time, and nobody has to remember or agree.
+A hook is a command that Claude Code runs by itself at a fixed moment, for example before each use of a tool. A line in CLAUDE.md is a request: Claude follows it most of the time, but not always. A hook runs every time. Use a hook for what must never be forgotten.
 
-Whatever has to happen every time goes in code. Keep the model for the things that need somebody to think.
-
-One command puts in three hooks (next release):
+One command turns on the three hooks of this chapter (next release). In the shell:
 
 ```
 dude hooks on
@@ -644,55 +642,59 @@ dude hooks on
 hooks are on
 ```
 
-They live in `~/.claude/settings.json`, and it's worth opening it once.
+They are written in `~/.claude/settings.json`:
 
-- Before he or a minion uses a tool, `dude minion`. It holds the minion to its ten minutes too.
-- Before the compact, `dude recap`.
-- After the compact, `dude recap` again, and this time it tells him to merge New.
+- Before a dude or its minion uses a tool, `dude minion` runs. It makes the dude send a minion, and it holds the minion to its ten minutes.
+- Before a compact, `dude recap` runs and saves your words.
+- After a compact, `dude recap` runs again and tells the dude to merge them.
 
-The first one is the shortcut from before. When he tries to run a command, change a file or look something up himself, he's stopped, and he's told:
+The first hook does the work of the `abide` shortcut, without the word. When the dude tries to run a command, change a file, search or go to the web itself, the hook stops it, and the dude reads:
 
 ```
 send the minion
 ```
 
-Even when he only wants a quick look at one file, he's told:
+When it tries to read a file itself:
 
 ```
 send the minion, and ask for only what you need
 ```
 
-It's strict about how he sends one, too. If he picks the big model for the errand, he's told:
+When it sends the minion without the model haiku:
 
 ```
 send the minion with model haiku
 ```
 
-And if he wants to wait until it's back:
+When it wants to wait for the minion:
 
 ```
 send the minion in the background
 ```
 
-His own local is still his, to read and to write in. The hook is for every dude you have, and for their minions. If you open a plain `claude`, it stays out of your way.
-
-The minion runs the commands now, and nobody's asking you about those either. For your files you still have what you had in Chapter 1: a container, or a commit.
-
-He doesn't need a restart this time. In a moment he has them, and nothing on the screen tells you, so wait a little and try it.
-
-That's for the day the hooks arrive, so read this last part now and type it then. Without them, `/compact` still squeezes the talk, but nothing saves your words first. Once they're on, tell him, in his session:
+When it sends a fork of itself and not a minion:
 
 ```
-wash the car
+send a haiku minion, not a fork
 ```
 
-Let him answer whatever he answers. Then type:
+These lines are for the dude. You have nothing to do when you see one. The dude can still read and write its own local. The hook is for all your dudes and their minions, and not for a plain `claude` session.
+
+A dude that is already running gets the hooks after a few seconds. If nothing changes, stop it and start it again.
+
+To see recap work, type this in the session of the dude:
+
+```says
+add a picture to the readme
+```
+
+Wait for the answer, and then type:
 
 ```
 /compact
 ```
 
-And when it's done, quickly, before he gets around to it:
+When the compact is done, look at the new section:
 
 ```
 ! dude local new
@@ -703,7 +705,17 @@ And when it's done, quickly, before he gets around to it:
 
 - the release is on Friday
 - ...
-- wash the car
+- add a picture to the readme
 ```
 
-There it is, the way you typed it. He may wait for your next message before he empties New, so say something to him, then ask again. Now it's empty, and the car's in his Todo. If you ever want the hooks out, `dude hooks off` takes out those three and leaves any that you put in yourself.
+Your messages are there as you typed them. Send the dude another message, so that it does the merge, and look again: New is empty, and the picture is in Todo.
+
+To turn the three hooks off, use this in the shell. Hooks that you made yourself stay:
+
+```
+dude hooks off
+```
+
+```
+hooks are off
+```
