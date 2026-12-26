@@ -11,8 +11,13 @@
   let down = null;
   let touch = null;
 
-  const rootStyle = () => getComputedStyle(document.documentElement);
-  const rail = () => parseFloat(rootStyle().getPropertyValue('--rail'));
+  const controls = 'a, button, input, select, textarea, label, #drawer, #tale, .themes, #status';
+  const inside = (box, x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+  const onPaper = (x, y) => pages.some(p => p.classList.contains('open') && inside(p.getBoundingClientRect(), x, y));
+  const spine = () => {
+    const boxes = pages.filter(p => p.classList.contains('open')).map(p => p.getBoundingClientRect());
+    return (Math.min(...boxes.map(b => b.left)) + Math.max(...boxes.map(b => b.right))) / 2;
+  };
   const isLeft = i => pages[i].classList.contains('left');
   const isRight = i => pages[i].classList.contains('right');
 
@@ -190,13 +195,13 @@
       }
       return;
     }
-    if (!inBook || e.clientX < rail()) return;
-    turn(e.clientX < innerWidth / 2 ? -1 : 1);
+    if (!inBook || e.target.closest(controls) || !onPaper(e.clientX, e.clientY)) return;
+    turn(e.clientX < spine() ? -1 : 1);
   });
 
   book.addEventListener('touchstart', e => {
     const t = e.changedTouches[0];
-    touch = { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') };
+    touch = onPaper(t.clientX, t.clientY) && !e.target.closest(controls) ? { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') } : null;
   }, { passive: true });
 
   book.addEventListener('touchend', e => {

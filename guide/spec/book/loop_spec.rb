@@ -16,7 +16,7 @@ describe 'the loop of the book' do
     JSON.parse(Open3.capture2('node', '-', stdin_data: code.join("\n")).first)
   end
 
-  ['click(900)', "key('ArrowRight')", 'swipe(-200)'].each do |move|
+  ['click(600)', "key('ArrowRight')", 'swipe(-200)'].each do |move|
     it "goes from the back cover to the front with #{move}" do
       expect(turn('back', move).first).to eq('#cover')
     end
@@ -26,7 +26,7 @@ describe 'the loop of the book' do
     end
   end
 
-  ['click(100)', "key('ArrowLeft')", 'swipe(200)'].each do |move|
+  ['click(400)', "key('ArrowLeft')", 'swipe(200)'].each do |move|
     it "goes from the front cover to the back with #{move}" do
       expect(turn('cover', move).first).to eq('#back')
     end
@@ -37,13 +37,13 @@ describe 'the loop of the book' do
   end
 
   it 'lifts the back cover to the reader and lands on the front' do
-    expect(turn('back', 'click(900)').drop(1)).to eq(
+    expect(turn('back', 'click(600)').drop(1)).to eq(
       ['back 0 90 90 180', 'cover -180 -90 -90 0']
     )
   end
 
   it 'lifts the front cover to the reader and lands on the back' do
-    expect(turn('cover', 'click(100)').drop(1)).to eq(
+    expect(turn('cover', 'click(400)').drop(1)).to eq(
       ['cover 0 -90 -90 -180', 'back 180 90 90 0']
     )
   end
