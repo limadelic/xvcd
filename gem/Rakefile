@@ -1,0 +1,13 @@
+require 'rspec/core/rake_task'
+
+require 'cucumber/rake/task'
+
+RSpec::Core::RakeTask.new(:spec)
+Cucumber::Rake::Task.new(:cukes)
+
+desc 'Lint the gem'
+task :cop do
+  sh 'bundle exec rubocop'
+end
+
+task default: [:spec, :cukes, :cop]

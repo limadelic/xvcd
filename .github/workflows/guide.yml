@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, wip]
     paths: ['guide/**', '.github/workflows/guide.yml']
+  pull_request:
 
 permissions:
   contents: read
@@ -28,15 +29,43 @@ jobs:
           bundler-cache: true
           working-directory: guide
       - run: bundle exec rake
+        env:
+          SPEC_OPTS: "--format progress --format json --out ${{ runner.temp }}/rspec.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rspec-guide
+          path: ${{ runner.temp }}/rspec.json
+      - run: bundle exec rspec ../.github/badges/spec
       - run: bundle exec rake play
       - if: github.ref == 'refs/heads/wip'
         uses: actions/upload-pages-artifact@v3
         with:
           path: guide/site
 
+  badges:
+    needs: book
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: badges-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - run: ruby .github/badges/write.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
   deploy:
     needs: book
-    if: github.ref == 'refs/heads/wip'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/wip'
     runs-on: ubuntu-latest
     permissions:
       pages: write
