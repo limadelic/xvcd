@@ -1,3 +1,5 @@
+require_relative 'status_line'
+
 module Play
   class World
     LOCAL = '.claude/dudes/dude/CLAUDE.local.md'.freeze
@@ -29,5 +31,7 @@ module Play
     def shown(_value, step) = @sandbox.here(LOCAL, "#{step.shown}\n")
 
     def swap(pair, _step) = global(@sandbox.read(GLOBAL).sub(*pair))
+
+    def status_line(name, _step) = StatusLine.new(@sandbox, name).run
   end
 end

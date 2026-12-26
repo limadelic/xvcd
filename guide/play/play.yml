@@ -34,6 +34,10 @@ next:
 before:
   dude new:
     run: claude --name web
+  dude bar:
+    status_line: dude
+  dude bar brain:
+    status_line: dude
   dude global:
     file: '# Core rules'
     swap: ['* tldr', '- tldr']
