@@ -95,11 +95,11 @@ The bird doesn't have a dentist.
 
 So that's extreme vibe coding. It's the same knobs, with the governor off. You take each XP practice and ask what it turns into when there's an AI in it from the first minute to the last. You don't adapt it, and you don't water it down until it's fit for a meeting. I'm not inventing anything here. I'm taking the most demanding thing I know about making software and doing it with a partner who doesn't get tired, or doesn't get tired *the way we do*, and hold that thought until we get to the bar.
 
+![Five friends on a mustard sofa fly high over a sunny street, a laptop and three bowling pins fly with them, and a flying sandal hides the face of the man in the middle.](pictures/coin.webp "Who's got the brakes?")
+
 The Dude isn't extreme vibe coding, any more than Rails is Ruby. He's to it what Rails is to Ruby, a layer of strong opinions on top, so that one way of working gets practical. Everything he does goes back to something those programmers did, and he hasn't got a knob for anything else. That's a limit, and it's why he's worth having. What you're after is work that comes out right on Monday too, with the customer looking, on principle and not on cherries.
 
 He's a partner, too, that's the part the slot machine guy is missing. A slot machine has no opinion of you. A pair has opinions, a pair pushes back, and over time the two of you end up with a way of working that neither one had before. You wouldn't put a coin in him. You'd get him a drink.
-
-![A finger from a bathrobe sleeve pushes a coin back across a bar to a hand in a suit.](pictures/coin.webp "No.")
 
 They tell me programming is dead. Well, I was a natural-born programmer, and I feel fine. I like the new name. Vibe coder. You can laugh, it's a funny name. Now put *extreme* in front of it, tie your shoes, and see who's laughing.
 
@@ -418,7 +418,7 @@ Picture his spot at the bar, and say nobody ever clears it. Every glass stays, a
 
 So he's very attentive, and he's running out of counter.
 
-![A bar counter covered with used glasses, napkins and peanut shells, and a hand from a bathrobe holds one more glass over the only gap.](pictures/counter.webp "Put it anywhere.")
+![A mountain of glasses, nachos, trophies and shoes tips over on a bar, three laughing friends hold it up, and the barman reaches over the top with one more olive.](pictures/counter.webp "Room for one more?")
 
 That counter is called the context, and the brain shows you how much of it is taken:
 
@@ -479,7 +479,7 @@ At half past eight, they're **yellow**. You're ahead of the clock, but not by do
 
 At ten, they're **green**. You're going no faster than the clock, and the barman's polishing a glass and telling somebody about his sister's boat. It's the same four blocks. Nothing moved but the clock.
 
-![A barman holds a bottle with one drop over an empty glass, and behind the bar are two slates, one with a sun and one with a moon.](pictures/moon.webp "You sure, man?")
+![The Dude, seen from behind in his bathrobe, pulls a big red lever, and one half of the alley is a beach party in the sun, the other half a pillow fight in blue and pink neon.](pictures/moon.webp "He only touched the switch.")
 
 So you order again, and at half past eleven it's eight blocks of the nine, and green, by a hair. That's a night well spent. The moon reads the same way, with the week for an evening.
 
@@ -521,7 +521,7 @@ But the room's empty, and the chairs are still out in the van. Somebody's got to
 
 The first time most people look, the bill says `🎭¹⁰`. That's the actor with the masks, the greatest tragic actor of the age, bringing in folding chairs one at a time and giving each its due. You won't hear a complaint. But look at the moon. It's filling up, and it's filling up with chairs.
 
-![An actor in a long red velvet robe, seen from behind with a tragic mask on the back, carries one folding chair to the stage, and four more chairs lean on the wall.](pictures/chairs.webp "Four more.")
+![A team photo: a giant with a tiny marble, a tiny grandmother with a huge ball over her head, and a man in a tuxedo who rocks a melon like a baby.](pictures/chairs.webp "Pick one.")
 
 Nobody chose this. The actor was in the room, and nobody asked the frog. And a lot of the work is chairs, like finding which file has the word *carpet* in it. So tell the Dude:
 
@@ -590,7 +590,7 @@ So you're up the ladder with the box of letters, and Walter's holding the ladder
 
 You put up one: run the tests before a commit. Why that one? Because you've said it twice this week, and there's going to be a third time, and that's when you get the ladder. A rule's a thing you got tired of saying. It's why my board's no use to you. It's a map of where *I* got hit.
 
-![An arm reaches from a ladder and puts one white dash on a huge empty letter board over dark bowling lanes.](pictures/board.webp "That's one.")
+![A barman with a tray, and a policeman, a nun, two grandmothers and a bride in bathrobes, all hop on one leg past the Dude, who stands there like a general.](pictures/board.webp "It's on the board. Everybody hops.")
 
 Then you start a section called Shortcuts. A shortcut is one word that stands for a sentence. You type the word, and the Dude does what the line says. But the box is out of dashes, so you push in a star. It'll do. Nobody's going to notice.
 
@@ -662,6 +662,8 @@ The board's for everybody. This one's just for him.
 
 In the pocket of the bathrobe there's a matchbook. It's where he writes the things that he, this one particular dude, can't afford to lose. The barman never touches it. He can sweep the whole counter, and the matchbook's in the pocket.
 
+![The Dude has his bathrobe up over his head, and on the bar lies what was in it: matchbooks, a bowling pin, a long sandwich, an alarm clock, a boot and a roller skate. A friend is tangled in a string of flags.](pictures/matches.webp "He knows it's in here.")
+
 It's called the local. It's that second small file from Chapter 1, the one for his notes, and so far it's got his name in it. The label says `CLAUDE.local.md`, it's in `.claude/dudes/dude/` of your project, and each time he starts he's told where it is, and that his riley, his todos and his rules go in it. The riley is the main thing, so let's give him something to live for. Tell him, in his session:
 
 ```says
@@ -707,8 +709,6 @@ I need to talk to you about the riley, though, because it's the best thing in th
 You know the movie. A man wants his rug back. That's all he wants! It's a perfectly good rug, and it's a reasonable thing to want. And everybody he meets has a better idea. There's a briefcase. There's a kidnapping. There's art. Each one's more interesting than the rug, and each one makes sense at the time, and he keeps saying yes. Two hours later he's been hit on the head by most of Los Angeles, his car's on fire, and he *still hasn't got a rug.*
 
 That man had no riley.
-
-![A hand in a burnt bathrobe sleeve holds up an open matchbook, and a car burns on the street behind it.](pictures/matches.webp "Right. The rug.")
 
 You'd think it's laziness that kills a project, or bad code. But picture yourself at one in the morning with nineteen files changed. Every change is an improvement. It's all been fascinating. And the thing you sat down to do hasn't been started. What gets you is the second good idea. And you've got a partner now who'll chase any idea you mention, instantly, at full speed, and tell you it's a great one.
 
