@@ -3,9 +3,19 @@
 .front.session { color: #2f5d3a; font-weight: 700; }
 
 @media screen {
+  :root[data-theme="matrix"] {
+    --session: #3ba55d;
+  }
+
   :root[data-theme="matrix"] .front.dude { color: #00ff41; }
 
-  :root[data-theme="matrix"] .front.session { color: #3ba55d; }
+  :root[data-theme="matrix"] .front.session { color: var(--session); }
+
+  :root[data-theme="matrix"] pre.says code::before {
+    content: "> ";
+    color: var(--session);
+    font-weight: 700;
+  }
 }
 
 pre .front { user-select: none; display: none; }
