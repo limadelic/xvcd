@@ -1,7 +1,5 @@
-require 'open3'
-require 'tmpdir'
+require_relative 'support/image'
 
-IMAGE = ENV.fetch('IMAGE')
 TOOLS = %w[ruby git tmux ps nano claude dude xvcd].freeze
 ROOT_MESSAGE = 'This folder belongs to root. ' \
                "Start in a folder of your own.\n"
@@ -10,27 +8,6 @@ COMMIT = 'git init -q && git commit -q --allow-empty -m first ' \
          '&& git log -1 --format=%an'
 CLAUDE_A = '/home/reader/.claude/a'
 CLAUDE_B = '/home/reader/.claude/b'
-
-def sudo(*cmd) = system('sudo', *cmd, exception: true)
-
-def owned(dir, uid, gid)
-  sudo('chown', "#{uid}:#{gid}", dir)
-  sudo('chmod', '755', dir)
-  yield dir
-ensure
-  sudo('chown', '-R', "#{Process.uid}:#{Process.gid}", dir)
-end
-
-def with_folder(uid, gid, &block)
-  Dir.mktmpdir { |dir| owned(dir, uid, gid, &block) }
-end
-
-def docker(folder, *cmd, mounts: [])
-  Open3.capture3(
-    'docker', 'run', '--rm', '--init',
-    '-v', "#{folder}:/work", *mounts, IMAGE, *cmd
-  )
-end
 
 RSpec.describe 'xvcd image' do
   [[1234, 1234], [501, 20], [1000, 1000]].each do |uid, gid|
