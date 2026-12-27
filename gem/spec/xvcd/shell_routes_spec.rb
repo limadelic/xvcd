@@ -363,4 +363,45 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     server.stop
     expect(live.live?).to be false
   end
+
+  context 'a page typing into a real shell in a made-up home' do
+    before do
+      @path = ENV['PATH']
+      ENV['PATH'] = "#{StandIns.open_in(ENV['HOME'])}:#{@path}"
+      StandIns.guard!
+    end
+
+    after { ENV['PATH'] = @path }
+
+    def made_folder
+      path = File.join(ENV['HOME'], 'made')
+      Dir.mkdir(path)
+      File.realpath(path)
+    end
+
+    def sleeping?(live)
+      live.send(:ttys).any? { `ps -o comm= -p #{_1}`.include?('sleep') }
+    end
+
+    it 'holds a cd at one prompt for the next line' do
+      folder = made_folder
+      first, = stream(shared)
+      wait_for_shell
+      type_line("cd #{folder}\r")
+      type_line("pwd\r")
+      expect(read_match(first, /\n(\/[^\r\n]*made)\r\n/)).to eq folder
+    end
+
+    it 'keeps the same shell after a Ctrl-C from the page and runs on' do
+      first, = stream(shared)
+      wait_for_shell
+      type_line("echo pid-$$\r")
+      pid = read_match(first, /pid-(\d+)/)
+      type_line("sleep 60\r")
+      Timeout.timeout(5) { sleep 0.05 until sleeping?(shell) }
+      type_line("\u0003")
+      type_line("echo \"back=$((40+2))|$$\"\r")
+      expect(read_match(first, /back=42\|(\d+)/)).to eq pid
+    end
+  end
 end
