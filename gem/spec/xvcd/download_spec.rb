@@ -143,11 +143,23 @@ RSpec.describe Xvcd::Download do
     end
   end
 
-  it 'says net when the connection is cut' do
-    thread = serve(nil, reply('200 OK', html, 'hi'))
+  it 'says net when the connection is cut twice' do
+    thread = serve(nil, nil)
     expect(described_class.new(base).call).to eq :net
-    expect(asked.size).to eq 1
+    expect(asked.size).to eq 2
     thread.kill
+  end
+
+  it 'tries once more when the first connection is dropped' do
+    thread = serve(nil, reply('200 OK', html, '<p>hi</p>'))
+    expect(described_class.new(base).call).to eq '<p>hi</p>'
+    expect(asked.size).to eq 2
+    thread.join
+  end
+
+  it 'does not try again on bad' do
+    expect(fetch(reply('404 Not Found', html, 'no'))).to eq :bad
+    expect(asked.size).to eq 1
   end
 
   it 'says net when the body is cut short of Content-Length' do
@@ -178,6 +190,95 @@ RSpec.describe Xvcd::Download do
   it 'says net with no connection' do
     url = URI("http://127.0.0.1:#{closed}/matrix.html")
     expect(described_class.new(url).call).to eq :net
+  end
+
+  def reason_of(out)
+    thread = serve(out)
+    client = described_class.new(base)
+    client.call
+    thread.join
+    client.reason
+  end
+
+  it 'gives no reason on a good page' do
+    expect(reason_of(reply('200 OK', html, 'x'))).to be_nil
+  end
+
+  it 'gives the status on 404' do
+    expect(reason_of(reply('404 Not Found', html, 'no'))).to eq 'status 404'
+  end
+
+  it 'gives the status on 500' do
+    expect(reason_of(reply('500 Internal Server Error'))).to eq 'status 500'
+  end
+
+  it 'gives no reason on the wrong type' do
+    out = reply('200 OK', "Content-Type: text/plain\r\n", 'hi')
+    expect(reason_of(out)).to be_nil
+  end
+
+  it 'gives no reason on bad bytes' do
+    expect(reason_of(reply('200 OK', html, "\xff\xfe".b))).to be_nil
+  end
+
+  it 'gives the reason time limit on a slow drip' do
+    thread = Thread.new do
+      socket = server.accept
+      read_head(socket)
+      socket.write "HTTP/1.1 200 OK\r\n#{html}\r\n"
+      100.times { socket.write '.'; sleep 0.05 }
+    rescue IOError, SystemCallError
+      nil
+    end
+    client = described_class.new(base, 0.3)
+    client.call
+    expect(client.reason).to eq 'time limit'
+    thread.kill
+  end
+
+  it 'gives the reason name lookup when the lookup fails' do
+    allow(Net::HTTP).to receive(:new).and_raise(Socket::ResolutionError)
+    client = described_class.new(base)
+    expect(client.call).to eq :net
+    expect(client.reason).to eq 'name lookup'
+  end
+
+  it 'gives the reason connect when the connection is refused' do
+    url = URI("http://127.0.0.1:#{closed}/matrix.html")
+    client = described_class.new(url)
+    client.call
+    expect(client.reason).to eq 'connect'
+  end
+
+  it 'gives the reason of the last try, connect after a name lookup' do
+    real = Net::HTTP.method(:new)
+    calls = 0
+    allow(Net::HTTP).to receive(:new) do |*args|
+      calls += 1
+      raise Socket::ResolutionError if calls == 1
+
+      real.call(*args)
+    end
+    url = URI("http://127.0.0.1:#{closed}/matrix.html")
+    client = described_class.new(url)
+    expect(client.call).to eq :net
+    expect(client.reason).to eq 'connect'
+  end
+
+  it 'clears the reason of a try that then gets the page' do
+    real = Net::HTTP.method(:new)
+    calls = 0
+    allow(Net::HTTP).to receive(:new) do |*args|
+      calls += 1
+      raise Socket::ResolutionError if calls == 1
+
+      real.call(*args)
+    end
+    thread = serve(reply('200 OK', html, '<p>hi</p>'))
+    client = described_class.new(base)
+    expect(client.call).to eq '<p>hi</p>'
+    expect(client.reason).to be_nil
+    thread.join
   end
 
   it 'is https to xvcd.org with the certificate checked' do

@@ -8,7 +8,7 @@ Feature: The book opens in the browser beside a real shell
   Scenario: With no internet xvcd says so in one line and ends
     Given the internet is down
     When I run xvcd
-    Then the error says "The book comes from the internet. Connect, then run xvcd again."
+    Then the error says "The book comes from the internet. Connect, then run xvcd again. (connect)"
     And xvcd ends with exit 1
 
   Scenario: A clicked line stands at the prompt and does not run by itself

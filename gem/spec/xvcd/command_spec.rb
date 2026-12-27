@@ -122,7 +122,7 @@ RSpec.describe 'the xvcd command' do
     run = start(url: MadeUpBook.closed)
     expect(run.out.read).to eq ''
     expect(run.finish).to eq 1
-    expect(run.err.read).to eq "#{NET}\n"
+    expect(run.err.read).to eq "#{NET} (connect)\n"
   end
 
   it 'says bad on a page that is not the book and exits 1' do
