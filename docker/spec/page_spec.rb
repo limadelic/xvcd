@@ -115,6 +115,19 @@ RSpec.describe 'xvcd --container' do
     end
   end
 
+  it 'ends with 0 in under 10 seconds on Ctrl-C' do
+    with_folder(1234, 1234) do |dir|
+      id = boot(dir, 'ctrlc')
+      link_of(id)
+
+      began = now
+      sent = Open3.capture3('docker', 'kill', '--signal', 'INT', id)
+      expect(sent.last).to be_success
+      expect(Timeout.timeout(10) { wait_for(id) }).to eq 0
+      expect(now - began).to be < 10
+    end
+  end
+
   it 'says one line and exits 1 with no network' do
     with_folder(1234, 1234) do |dir|
       id = boot(dir, 'offline', publish: false, flags: %w[--network none])
