@@ -53,6 +53,12 @@ describe Book::Frame do
     expect(css).to include(rule)
   end
 
+  it 'lets the touch of a finger reach the row under it, not the span' do
+    css = described_class.new(root: root).files['guide.css']
+    rule = '.live_shell .xterm-rows span { pointer-events: none; }'
+    expect(css).to include(rule)
+  end
+
   it 'has no exit in the foot bar' do
     expect(foot).to start_with('<nav id="status"')
     expect(foot).not_to include('>exit<')
