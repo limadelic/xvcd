@@ -170,6 +170,7 @@ function liveShell(send, log, lost, back) {
       if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
       keepBox(job.line);
       cur.term.focus();
+      cur.wire.show();
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
     } else if (got.status === 409) noteAt(job.spot, busyWords(got));
     else if (got.status === 400) noteAt(job.spot, PLAIN);

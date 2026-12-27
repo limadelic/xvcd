@@ -128,7 +128,7 @@ RSpec.describe 'the page script of the guide' do
     setup = <<~JS
       const posted = [];
       const term = { element: { offsetParent: {} }, rows: 24, cols: 80,
-        onData() {}, dispose() {} };
+        onData() {}, onRender() {}, dispose() {} };
       const wire = termWire((path, body) => posted.push(body),
         { term, size: { fit() {} } }, 'lost');
     JS
@@ -203,6 +203,7 @@ RSpec.describe 'the page script of the guide' do
           clear() {}
           dispose() {}
           onData(run) { this.data = run; }
+          onRender() {}
         }
         class FakeFit { fit() {} }
         termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
@@ -386,6 +387,7 @@ RSpec.describe 'the page script of the guide' do
           clear() {}
           dispose() {}
           onData(run) { this.data = run; }
+          onRender() {}
         }
         class FakeFit { fit() {} }
         globalThis.Terminal = FakeTerm;
@@ -566,6 +568,182 @@ RSpec.describe 'the page script of the guide' do
 
   def frame
     File.read(File.expand_path('../../lib/xvcd/page/frame.html', __dir__))
+  end
+
+  describe 'the row of the cursor in the live box' do
+    let(:stub) do
+      <<~'JS'
+        const made = [];
+        class FakeTerm {
+          constructor() {
+            this.cols = 80; this.rows = 24;
+            this.buffer = { normal: { length: 0, getLine: () => null }, active: { baseY: 0, cursorY: 23, viewportY: 0 } };
+            made.push(this);
+          }
+          loadAddon() {}
+          attachCustomKeyEventHandler() {}
+          open(box) {
+            this.area = new Element('textarea');
+            this.grid = Object.assign(new Element('div'), { className: 'xterm-screen' });
+            box.append(this.area, this.grid);
+          }
+          write() {}
+          focus() { document.activeElement = this.area; }
+          clear() {}
+          dispose() {}
+          onData(run) { this.data = run; }
+          onRender(run) { this.render = run; }
+        }
+        class FakeFit { fit() {} }
+        termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
+        document.getElementById('screen').rect = { top: 300, bottom: 866, height: 566 };
+        const parts = [];
+        let finishRead = null;
+        const reader = { read: () => Promise.resolve(parts.shift()), cancel: async () => {} };
+        globalThis.fetch = async path => ({ status: path === '/run' ? 200 : 204, body: { getReader: () => reader }, text: async () => '' });
+        const bytesOf = words => new TextEncoder().encode(words);
+        const wait = ms => new Promise(done => setTimeout(done, ms));
+        const theLog = document.getElementById('log');
+        const theTty = liveShell((path, body) => fetch(path, { method: 'POST', body }), theLog, LOST, () => {});
+        const theSpot = { after: node => theLog.append(node) };
+      JS
+    end
+
+    let(:arrived) do
+      <<~'JS'
+        await wait(20);
+        const term = made.at(-1);
+        const screen = document.getElementById('screen');
+        term.grid.rect = { top: 100, height: 768 };
+      JS
+    end
+
+    def cursor_run(body)
+      steps = [
+        stub, 'parts.push(new Promise(done => { finishRead = done; }));',
+        "theTty.at(theSpot, 'dude ls');", report(arrived + body)
+      ]
+      play(*steps)
+    end
+
+    it 'scrolls the screen down by the part of the cursor row below it' do
+      body = <<~'JS'
+        screen.scrollTop = 0;
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 10)
+    end
+
+    it 'does not scroll when the cursor row is in view' do
+      body = <<~'JS'
+        screen.scrollTop = 50;
+        term.buffer.active.cursorY = 10;
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 50)
+    end
+
+    it 'scrolls the screen up by the part of the cursor row above it' do
+      body = <<~'JS'
+        screen.scrollTop = 300;
+        term.buffer.active.cursorY = 0;
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 100)
+    end
+
+    it 'does not pull the page back after a wheel away, until a key' do
+      body = <<~'JS'
+        screen.scrollTop = 200;
+        screen.fire('wheel');
+        term.grid.rect = { top: -600, height: 768 };
+        screen.fire('scroll');
+        term.render();
+        const quiet = screen.scrollTop;
+        term.data('x');
+        return { quiet, back: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('quiet' => 200, 'back' => 36)
+    end
+
+    it 'does not follow the cursor in the scrollback of the terminal' do
+      body = <<~'JS'
+        screen.scrollTop = 0;
+        term.buffer.active.baseY = 100;
+        term.buffer.active.viewportY = 50;
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 0)
+    end
+
+    it 'takes its listeners off the screen when the terminal ends' do
+      counts = <<~'JS'
+        const counts = () => ['wheel', 'touchmove', 'scroll'].map(type => (document.getElementById('screen').runs[type] ?? []).length);
+      JS
+      body = <<~'JS'
+        await wait(20);
+        const open = counts();
+        parts.push({ done: true });
+        finishRead({ value: bytesOf('\x1b]777;exit=0\x07') });
+        await wait(20);
+        return { added: open.map((n, i) => n - before[i]), left: counts().map((n, i) => n - before[i]) };
+      JS
+      steps = [
+        stub, 'parts.push(new Promise(done => { finishRead = done; }));',
+        counts, 'const before = counts();',
+        "theTty.at(theSpot, 'dude ls');", report(body)
+      ]
+      expect(play(*steps)).to eq('added' => [1, 1, 1], 'left' => [0, 0, 0])
+    end
+
+    it 'keeps the wheeled screen when the row is out of view' do
+      body = <<~'JS'
+        screen.scrollTop = 200;
+        term.buffer.active.cursorY = 10;
+        screen.fire('wheel');
+        screen.fire('scroll');
+        term.grid.rect = { top: -600, height: 768 };
+        screen.fire('scroll');
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 200)
+    end
+
+    it 'does not pull the screen when the focus is outside the box' do
+      body = <<~'JS'
+        screen.scrollTop = 200;
+        term.grid.rect = { top: -600, height: 768 };
+        document.activeElement = theLog;
+        term.render();
+        return { scroll: screen.scrollTop };
+      JS
+      expect(cursor_run(body)).to eq('scroll' => 200)
+    end
+
+    it 'brings the row back when a put line lands after a wheel away' do
+      steps = [
+        stub,
+        'parts.push({ value: bytesOf("hi") }, ' +
+          'new Promise(done => { finishRead = done; }));',
+        "theTty.at(theSpot, 'dude ls');"
+      ]
+      body = <<~'JS'
+        await wait(300);
+        screen.scrollTop = 200;
+        screen.fire('wheel');
+        term.grid.rect = { top: -600, height: 768 };
+        screen.fire('scroll');
+        theTty.at(theSpot, 'dude cat');
+        await wait(300);
+        return { scroll: screen.scrollTop };
+      JS
+      expect(play(*steps, report(arrived + body))).to eq('scroll' => 36)
+    end
   end
 
   it 'has no picture of the author in the gem' do

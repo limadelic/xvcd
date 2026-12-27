@@ -127,14 +127,19 @@ function termOpen(kit, stage) {
   term.loadAddon(fit);
   term.attachCustomKeyEventHandler(e => !e.metaKey);
   term.open(stage.box);
-  return { term, size: fit };
+  return { term, size: fit, box: stage.box };
 }
 
-function termWire(post, { term, size }, lost) {
+function termWire(post, { term, size, box }, lost) {
   const keys = termKeys(post, lost);
   const fit = termSize(post, term, size);
   const quiet = termQuiet(fit);
-  term.onData(keys.add);
+  const row = rowFollow(term, box);
+  term.onData(data => {
+    keys.add(data);
+    row.key();
+  });
+  term.onRender(row.pull);
   addEventListener('resize', quiet.later);
   document.addEventListener('themed', fit);
   fit();
@@ -143,8 +148,9 @@ function termWire(post, { term, size }, lost) {
     document.removeEventListener('themed', fit);
     quiet.stop();
     keys.stop();
+    row.close();
     term.dispose();
   };
-  return { keys, fit, close };
+  return { keys, fit, close, show: row.key };
 }
 

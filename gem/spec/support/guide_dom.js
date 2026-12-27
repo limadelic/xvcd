@@ -47,8 +47,9 @@ class Element {
   querySelector(sel) { return this.querySelectorAll(sel)[0] ?? null; }
   closest() { return null; }
   addEventListener(type, run) { (this.runs[type] ||= []).push(run); }
+  removeEventListener(type, run) { this.runs[type] = (this.runs[type] ?? []).filter(kept => kept !== run); }
   fire(type, event = {}) { (this.runs[type] ?? []).forEach(run => run({ target: this, preventDefault() {}, ...event })); }
-  getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, width: 0, height: 0 }; }
+  getBoundingClientRect() { return this.rect ?? { top: 0, bottom: 0, left: 0, width: 0, height: 0 }; }
   removeAttribute() {}
   setAttribute() {}
   focus() { document.activeElement = this; }

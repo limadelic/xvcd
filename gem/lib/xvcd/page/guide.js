@@ -841,14 +841,19 @@ function termOpen(kit, stage) {
   term.loadAddon(fit);
   term.attachCustomKeyEventHandler(e => !e.metaKey);
   term.open(stage.box);
-  return { term, size: fit };
+  return { term, size: fit, box: stage.box };
 }
 
-function termWire(post, { term, size }, lost) {
+function termWire(post, { term, size, box }, lost) {
   const keys = termKeys(post, lost);
   const fit = termSize(post, term, size);
   const quiet = termQuiet(fit);
-  term.onData(keys.add);
+  const row = rowFollow(term, box);
+  term.onData(data => {
+    keys.add(data);
+    row.key();
+  });
+  term.onRender(row.pull);
   addEventListener('resize', quiet.later);
   document.addEventListener('themed', fit);
   fit();
@@ -857,11 +862,56 @@ function termWire(post, { term, size }, lost) {
     document.removeEventListener('themed', fit);
     quiet.stop();
     keys.stop();
+    row.close();
     term.dispose();
   };
-  return { keys, fit, close };
+  return { keys, fit, close, show: row.key };
 }
 
+const ROW_GAP = 8;
+
+function rowShift(term, box, screen) {
+  const view = screen.getBoundingClientRect();
+  if (!view.height) return 0;
+  const { active } = term.buffer;
+  const row = active.baseY + active.cursorY - active.viewportY;
+  if (row < 0 || row >= term.rows) return 0;
+  const grid = box.querySelector('.xterm-screen').getBoundingClientRect();
+  const high = grid.height / term.rows;
+  const top = grid.top + row * high;
+  if (top < view.top) return top - view.top;
+  const low = top + high - (view.bottom - ROW_GAP);
+  return low > 0 ? low : 0;
+}
+
+function rowFollow(term, box) {
+  const screen = document.getElementById('screen');
+  let away = false;
+  let moved = false;
+  const pull = () => {
+    if (!away && box.contains(document.activeElement)) screen.scrollTop += rowShift(term, box, screen);
+  };
+  const key = () => {
+    away = false;
+    moved = false;
+    screen.scrollTop += rowShift(term, box, screen);
+  };
+  const wheel = () => {
+    moved = true;
+  };
+  const scroll = () => {
+    if (moved) away = rowShift(term, box, screen) !== 0;
+  };
+  screen.addEventListener('wheel', wheel, { passive: true });
+  screen.addEventListener('touchmove', wheel, { passive: true });
+  screen.addEventListener('scroll', scroll);
+  const close = () => {
+    screen.removeEventListener('wheel', wheel);
+    screen.removeEventListener('touchmove', wheel);
+    screen.removeEventListener('scroll', scroll);
+  };
+  return { pull, key, close };
+}
 const LIVE_END = /\x1b\]777;(?:exit=(\d+)|(taken))\x07$/;
 const LIVE_HOLD = /^\x1b\]777;(?:exit=\d*|taken)\x07?$/;
 const LIVE_MARKS = ['\x1b]777;exit=', '\x1b]777;taken'];
@@ -1034,6 +1084,7 @@ function liveShell(send, log, lost, back) {
       if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
       keepBox(job.line);
       cur.term.focus();
+      cur.wire.show();
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
     } else if (got.status === 409) noteAt(job.spot, busyWords(got));
     else if (got.status === 400) noteAt(job.spot, PLAIN);
