@@ -609,9 +609,9 @@ These are the faults that you see most. The file and the line number, which come
 - `lines 208 > 200`: the file is too long.
 - `Core rules bullets 8 > 7`: the section has too many rules. Shortcuts can have twenty.
 - `Core rules chars 279 > 255`: the rule is too long.
-- `Core rules is missing`: the file has no section with that name. Add one. In the next release you do not need it.
-- `Music is not a region`: Eli calls a section a region, and it does not know this name. Use one of these: Core rules, KLD is always on, Dudes, Projects, Delegate like a boss (abide), Baby steps, Haiku, Shortcuts, Pro, Perms, Git, Plan mode, Wispr, Compact instructions. Capitals do not matter. In the next release you can use any name.
 - `Git link a.md is not there`: in the section Git, a link such as `[x](a.md)` points to a file that does not exist. Correct the name of the file or take the link out.
+
+If you see `is missing` or `is not a region`, your Eli is an older version. In the shell, type `gem update elint`.
 
 Eli never changes the file. It checks only the form, and it does not know if a rule is a good one.
 
