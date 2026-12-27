@@ -11,7 +11,8 @@
   let down = null;
   let touch = null;
 
-  const controls = 'a, button, input, select, textarea, label, #drawer, .themes, #status';
+  const fields = 'button, input, select, textarea, label, #drawer, .themes, #status';
+  const controls = `a, ${fields}`;
   const inside = (box, x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
   const onPaper = (x, y) => pages.some(p => p.classList.contains('open') && inside(p.getBoundingClientRect(), x, y));
   const spine = () => {
@@ -202,7 +203,7 @@
 
   book.addEventListener('touchstart', e => {
     const t = e.changedTouches[0];
-    touch = onPaper(t.clientX, t.clientY) && !e.target.closest(controls) ? { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') } : null;
+    touch = onPaper(t.clientX, t.clientY) && !e.target.closest(fields) ? { x: t.clientX, y: t.clientY, pre: e.target.closest('pre') } : null;
   }, { passive: true });
 
   book.addEventListener('touchend', e => {

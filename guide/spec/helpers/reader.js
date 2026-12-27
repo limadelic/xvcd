@@ -77,8 +77,13 @@ const key = (name, at = target) => {
   fire('keydown', { key: name, target: at, preventDefault: () => (prevented = true) });
   return prevented;
 };
-const swipe = dx => {
-  const at = x => ({ target, changedTouches: [{ clientX: x, clientY: 400 }] });
+const stands = (...names) => ({
+  closest: sel => (sel.split(',').some(part => names.includes(part.trim())) ? {} : null)
+});
+const swipe = (dx, from = target) => {
+  const at = x => ({ target: from, changedTouches: [{ clientX: x, clientY: 400 }] });
+  let count = 0;
   fire('touchstart', at(500));
-  fire('touchend', at(500 + dx));
+  fire('touchend', { ...at(500 + dx), preventDefault: () => count++ });
+  return count;
 };
