@@ -385,7 +385,7 @@
     }
     if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
-    if (command === 'clear') { log.replaceChildren(); return draw(); }
+    if (command === 'clear') { guest?.wiped(); log.replaceChildren(); return draw(); }
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
     const echo = node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + command);
     const entry = node('div', { className: 'entry' }, echo);
@@ -487,8 +487,12 @@
     here = null;
     const first = runFor(location.hash.slice(1));
     guest?.begin(first);
-    if (first === 'home' && !calm.matches && !woken) wake(() => run(first, false));
-    else run(first, false);
+    const show = () => {
+      run(first, false);
+      guest?.comeBack();
+    };
+    if (first === 'home' && !calm.matches && !woken) wake(show);
+    else show();
     woken = true;
   }
 

@@ -916,6 +916,28 @@ const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
 const LOST = 'I lost the line to your machine. Start me again with xvcd.';
 const TAKEN = 'Another tab has the shell now. Click a line to bring it here.';
 
+const BOX = 'dude_box';
+const keepBox = line => {
+  try {
+    sessionStorage.setItem(BOX, JSON.stringify({ topic: location.hash, line }));
+  } catch (e) {}
+};
+const dropBox = () => {
+  try {
+    sessionStorage.removeItem(BOX);
+  } catch (e) {}
+};
+const takeBox = () => {
+  try {
+    const note = JSON.parse(sessionStorage.getItem(BOX));
+    sessionStorage.removeItem(BOX);
+    return note;
+  } catch (e) {
+    return null;
+  }
+};
+const reloaded = () => performance.getEntriesByType('navigation')[0]?.type === 'reload';
+
 function liveShell(send, log, lost, back) {
   let now = null;
   let note = null;
@@ -946,6 +968,7 @@ function liveShell(send, log, lost, back) {
   const fail = cur => halt(cur, lost);
   const take = cur => {
     hush();
+    dropBox();
     note = halt(cur, TAKEN);
   };
   const ended = (cur, end) => {
@@ -957,6 +980,12 @@ function liveShell(send, log, lost, back) {
     leave(cur);
     shellPast(cur.term, cur.box, false);
     shut(cur);
+    dropBox();
+    cur.box.remove();
+  };
+  const gone = cur => {
+    shut(cur);
+    dropBox();
     cur.box.remove();
   };
   const move = (cur, spot) => {
@@ -995,6 +1024,7 @@ function liveShell(send, log, lost, back) {
   const land = async (cur, job, got) => {
     if (got.status === 204) {
       if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
+      keepBox(job.line);
       cur.term.focus();
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
     } else if (got.status === 409) noteAt(job.spot, busyWords(got));
@@ -1006,6 +1036,7 @@ function liveShell(send, log, lost, back) {
     if (got.status !== 410) return land(cur, job, got);
     if (again) return fail(cur);
     shut(cur);
+    dropBox();
     cur.box.remove();
     return open(job, true);
   };
@@ -1020,11 +1051,13 @@ function liveShell(send, log, lost, back) {
       const view = termOpen(await termLoad(), { font: fontOf(), box });
       cur.term = view.term;
       view.size.fit();
-      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols }));
+      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols, ...(job.back && { living: 1 }) }));
+      if (res.status === 204) return gone(cur);
       if (res.status !== 200) return fail(cur);
+      keepBox(job.line);
       reader = res.body.getReader();
       cur.wire = termWire(post, view, lose);
-      view.term.focus();
+      if (!job.back) view.term.focus();
       const ready = settle();
       let closed = false;
       termPour(reader, bytes => {
@@ -1051,7 +1084,10 @@ function liveShell(send, log, lost, back) {
     queue = queue.then(() => go(job));
     return queue;
   };
-  return { at };
+  const reopen = (spot, line) => {
+    queue = queue.then(() => open({ spot, line, press: false, back: true }));
+  };
+  return { at, reopen };
 }
 
 function liveGuest(page) {
@@ -1124,6 +1160,14 @@ function liveGuest(page) {
     ran: command => {
       shown = location.hash;
       if (command === 'home') tell();
+    },
+    wiped: dropBox,
+    comeBack: () => {
+      if (!live || !reloaded()) return;
+      const note = takeBox();
+      if (note?.topic !== location.hash) return;
+      const put = [...log.querySelectorAll('[data-put]')].find(el => putFill(el.dataset.put, true) === note.line);
+      tty.reopen(put ? shellSpot(put) : log.lastElementChild, note.line);
     },
     begin: first => {
       if (first !== 'home') tell();
@@ -1525,7 +1569,7 @@ try {
     }
     if (seeking) clear();
     if (command === 'split') return split(tree.hidden);
-    if (command === 'clear') { log.replaceChildren(); return draw(); }
+    if (command === 'clear') { guest?.wiped(); log.replaceChildren(); return draw(); }
     if (['exit', 'classic', 'blue'].includes(command)) return document.querySelector('[data-pick="classic"]').click();
     const echo = node('p', { className: 'echo' }, node('span', {}, ps()), ' ' + command);
     const entry = node('div', { className: 'entry' }, echo);
@@ -1627,8 +1671,12 @@ try {
     here = null;
     const first = runFor(location.hash.slice(1));
     guest?.begin(first);
-    if (first === 'home' && !calm.matches && !woken) wake(() => run(first, false));
-    else run(first, false);
+    const show = () => {
+      run(first, false);
+      guest?.comeBack();
+    };
+    if (first === 'home' && !calm.matches && !woken) wake(show);
+    else show();
     woken = true;
   }
 
