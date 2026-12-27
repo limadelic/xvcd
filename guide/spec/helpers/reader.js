@@ -80,10 +80,10 @@ const key = (name, at = target) => {
 const stands = (...names) => ({
   closest: sel => (sel.split(',').some(part => names.includes(part.trim())) ? {} : null)
 });
-const swipe = (dx, from = target) => {
+const swipe = (dx, from = target, cancelable = true) => {
   const at = x => ({ target: from, changedTouches: [{ clientX: x, clientY: 400 }] });
   let count = 0;
   fire('touchstart', at(500));
-  fire('touchend', { ...at(500 + dx), preventDefault: () => count++ });
+  fire('touchend', { ...at(500 + dx), cancelable, preventDefault: () => count++ });
   return count;
 };
