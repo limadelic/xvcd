@@ -746,6 +746,77 @@ RSpec.describe 'the page script of the guide' do
     end
   end
 
+  describe 'the log at its limit of 30 with the live box in it' do
+    def log_with(*kids)
+      <<~JS
+        const log = document.getElementById('log');
+        const entry = words => {
+          const it = new Element('div');
+          it.className = 'entry';
+          it.append(words);
+          return it;
+        };
+        const box = new Element('div');
+        box.className = 'live_shell';
+        #{kids.join("\n")}
+      JS
+    end
+
+    def fill(total)
+      "for (let n = 1; n <= #{total}; n++) log.append(entry(`old ${n}`));"
+    end
+
+    def state
+      <<~JS
+        const log = document.getElementById('log');
+        const kids = log.children;
+        return {
+          box: log.querySelectorAll('.live_shell').length,
+          kids: kids.length,
+          first: kids.some(kid => kid.textContent === 'first'),
+          old1: kids.some(kid => kid.textContent === 'old 1'),
+          old2: kids.some(kid => kid.textContent === 'old 2')
+        };
+      JS
+    end
+
+    let(:submit) do
+      "document.getElementById('command').value = 'nope';\n" \
+        "document.getElementById('prompt').fire('submit');"
+    end
+
+    it 'keeps the entry that holds the live box and takes the next' do
+      holder = 'const top = entry("first"); top.append(box); log.append(top);'
+      steps = [log_with(holder, fill(29)), submit, report(state)]
+      expect(play(*steps)).to eq(
+        'box' => 1, 'kids' => 30, 'first' => true,
+        'old1' => false, 'old2' => true
+      )
+    end
+
+    it 'keeps the live box when it is a child of the log' do
+      steps = [
+        log_with('log.append(box);', 'log.append(entry("first"));', fill(28)),
+        submit, report(state)
+      ]
+      expect(play(*steps)).to eq(
+        'box' => 1, 'kids' => 30, 'first' => false,
+        'old1' => true, 'old2' => true
+      )
+    end
+
+    it 'takes the first entry when no live box is in the log' do
+      steps = [
+        log_with('log.append(entry("first"));', fill(29)),
+        submit, report(state)
+      ]
+      expect(play(*steps)).to eq(
+        'box' => 0, 'kids' => 30, 'first' => false,
+        'old1' => true, 'old2' => true
+      )
+    end
+  end
+
   it 'has no picture of the author in the gem' do
     files = Dir.glob(File.expand_path('../../lib/**/*', __dir__))
     found = files.select do |f|
