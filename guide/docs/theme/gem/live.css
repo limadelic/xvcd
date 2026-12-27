@@ -1,4 +1,5 @@
-.live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; padding: 0.5rem 0.75rem; overflow: hidden; background: #030604; }
+.live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; overflow: hidden; background: #030604; }
+.live_shell .xterm { padding: 0.5rem 0.75rem; }
 @media (max-width: 700px) { .live_shell { margin-inline: 0; } }
 .front.you { color: var(--ink); font-weight: 700; }
 @media screen {

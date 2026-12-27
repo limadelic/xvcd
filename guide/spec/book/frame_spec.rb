@@ -40,6 +40,12 @@ describe Book::Frame do
     expect(css).not_to match(/border:\s*0|width|height|margin|display/)
   end
 
+  it 'puts the padding of the live box on its terminal, not the box' do
+    css = described_class.new(root: root).files['guide.css']
+    expect(css).to include('.live_shell .xterm { padding: 0.5rem 0.75rem; }')
+    expect(css).not_to match(/\.live_shell \{[^}]*padding/)
+  end
+
   it 'has no exit in the foot bar' do
     expect(foot).to start_with('<nav id="status"')
     expect(foot).not_to include('>exit<')

@@ -396,7 +396,9 @@
     }
     log.append(entry);
     guest?.ran(command);
-    while (log.children.length > 30) log.firstChild.remove();
+    const shell = log.querySelector('.live_shell');
+    const old = kid => kid !== shell && !kid.contains(shell);
+    while (log.children.length > 30) [...log.children].find(old).remove();
     draw();
     entry.querySelectorAll('article pre').forEach(narrow);
     print(entry);
