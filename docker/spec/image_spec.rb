@@ -8,6 +8,7 @@ COMMIT = 'git init -q && git commit -q --allow-empty -m first ' \
          '&& git log -1 --format=%an'
 CLAUDE_A = '/home/reader/.claude/a'
 CLAUDE_B = '/home/reader/.claude/b'
+KEPT = 'kept by the first container'
 
 RSpec.describe 'xvcd image' do
   [[1234, 1234], [501, 20], [1000, 1000]].each do |uid, gid|
@@ -53,6 +54,25 @@ RSpec.describe 'xvcd image' do
       with_folder(501, 20) do |other|
         _out, _err, status = docker(other, 'touch', CLAUDE_B, mounts: mounts)
         expect(status).to be_success
+      end
+    end
+  ensure
+    system('docker', 'volume', 'remove', volume)
+  end
+
+  it 'reads the claude folder text in the next container' do
+    volume = "xvcd-spec-text-#{Process.pid}"
+    mounts = ['-v', "#{volume}:/home/reader/.claude"]
+    write = "echo '#{KEPT}' > #{CLAUDE_A}"
+
+    with_folder(1234, 1234) do |dir|
+      _out, _err, status = docker(dir, 'sh', '-c', write, mounts: mounts)
+      expect(status).to be_success
+
+      with_folder(1234, 1234) do |other|
+        out, _err, status = docker(other, 'cat', CLAUDE_A, mounts: mounts)
+        expect(status).to be_success
+        expect(out).to eq("#{KEPT}\n")
       end
     end
   ensure
