@@ -6,7 +6,7 @@ module Book
       HEAD = 'gem/head.js'.freeze
       READY = %w[
         gem/here.js gem/list.js book.js search.js drawer.js rain.js tape.js
-        gem/term.js gem/row.js gem/live.js shell.js theme.js
+        gem/term.js gem/row.js gem/finger.js gem/live.js shell.js theme.js
       ].freeze
       GUARDED = %w[gem/list.js book.js drawer.js shell.js theme.js].freeze
 

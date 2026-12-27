@@ -130,7 +130,7 @@ RSpec.describe 'the page script of the guide' do
       const term = { element: { offsetParent: {} }, rows: 24, cols: 80,
         onData() {}, onRender() {}, dispose() {} };
       const wire = termWire((path, body) => posted.push(body),
-        { term, size: { fit() {} } }, 'lost');
+        { term, size: { fit() {} }, box: new Element() }, 'lost');
     JS
     switch = "document.dispatchEvent(new Event('themed'));"
     steps = [
@@ -593,6 +593,7 @@ RSpec.describe 'the page script of the guide' do
           dispose() {}
           onData(run) { this.data = run; }
           onRender(run) { this.render = run; }
+          scrollLines(n) { (this.moves ??= []).push(n); }
         }
         class FakeFit { fit() {} }
         termKit = Promise.resolve({ Terminal: FakeTerm, Fit: FakeFit });
@@ -743,6 +744,105 @@ RSpec.describe 'the page script of the guide' do
         return { scroll: screen.scrollTop };
       JS
       expect(play(*steps, report(arrived + body))).to eq('scroll' => 36)
+    end
+
+    def buffer(base, at)
+      "term.buffer.active.baseY = #{base};\n" \
+        "term.buffer.active.viewportY = #{at};"
+    end
+
+    def start(y)
+      "shell.fire('touchstart', { touches: [{ clientX: 0, clientY: #{y} }] });"
+    end
+
+    def drag(y, x: 0, fingers: 1)
+      point = "{ clientX: #{x}, clientY: #{y} }"
+      touches = ([point] * fingers).join(', ')
+      "shell.fire('touchmove', { touches: [#{touches}], " \
+        "cancelable: true, preventDefault() { blocked += 1; } });"
+    end
+
+    def lift = "shell.fire('touchend', { touches: [] });"
+
+    def swipe(*steps)
+      <<~JS
+        let blocked = 0;
+        const shell = theLog.querySelectorAll('.live_shell')[0];
+        #{steps.join("\n")}
+        return { blocked, moves: term.moves ?? [] };
+      JS
+    end
+
+    it 'takes a finger down over the rows above and cancels its move' do
+      body = swipe(buffer(10, 5), start(100), drag(140))
+      expect(cursor_run(body)).to eq('blocked' => 1, 'moves' => [-1])
+    end
+
+    it 'leaves a finger up at the bottom of the buffer to the page' do
+      body = swipe(buffer(10, 10), start(200), drag(160))
+      expect(cursor_run(body)).to eq('blocked' => 0, 'moves' => [])
+    end
+
+    it 'leaves a finger down with no scrollback to the page' do
+      body = swipe(buffer(0, 0), start(100), drag(140))
+      expect(cursor_run(body)).to eq('blocked' => 0, 'moves' => [])
+    end
+
+    it 'cancels a move under one row and counts its pixels later' do
+      body = swipe(buffer(10, 5), start(100), drag(110), drag(130), drag(140))
+      expect(cursor_run(body)).to eq('blocked' => 3, 'moves' => [-1])
+    end
+
+    it 'leaves a sideways swipe and a two finger swipe to the page' do
+      body = swipe(
+        buffer(10, 5), start(100), drag(140, x: 100), lift,
+        start(100), drag(140, fingers: 2)
+      )
+      expect(cursor_run(body)).to eq('blocked' => 0, 'moves' => [])
+    end
+
+    it 'leaves two fingers that come down at once to the page, no throw' do
+      down = <<~JS
+        shell.fire('touchstart', {
+          touches: [{ clientX: 0, clientY: 100 }, { clientX: 0, clientY: 100 }]
+        });
+      JS
+      body = swipe(buffer(10, 5), down, drag(140, fingers: 2))
+      expect(cursor_run(body)).to eq('blocked' => 0, 'moves' => [])
+    end
+
+    it 'keeps the owner of one swipe until its touchend' do
+      body = swipe(
+        buffer(10, 5), start(100), drag(100, x: 100), drag(140), lift,
+        start(100), drag(140), drag(140, x: 100)
+      )
+      expect(cursor_run(body)).to eq('blocked' => 2, 'moves' => [-1])
+    end
+
+    it 'keeps the owner when a second finger comes and goes, no jump' do
+      second = <<~JS
+        shell.fire('touchstart', {
+          touches: [{ clientX: 0, clientY: 140 }, { clientX: 0, clientY: 300 }]
+        });
+      JS
+      lift_first = <<~JS
+        shell.fire('touchend', { touches: [{ clientX: 0, clientY: 300 }] });
+      JS
+      body = swipe(
+        buffer(10, 5), start(100), drag(140), second, lift_first, drag(310)
+      )
+      expect(cursor_run(body)).to eq('blocked' => 2, 'moves' => [-1])
+    end
+
+    it 'lets a move the browser cannot cancel go on, not cancelled' do
+      lone = <<~JS
+        shell.fire('touchmove', {
+          touches: [{ clientX: 0, clientY: 190 }], cancelable: false,
+          preventDefault() { blocked += 1; }
+        });
+      JS
+      body = swipe(buffer(10, 5), start(100), drag(140), lone)
+      expect(cursor_run(body)).to eq('blocked' => 1, 'moves' => [-1, -1])
     end
   end
 

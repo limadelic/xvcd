@@ -135,6 +135,7 @@ function termWire(post, { term, size, box }, lost) {
   const fit = termSize(post, term, size);
   const quiet = termQuiet(fit);
   const row = rowFollow(term, box);
+  const finger = fingerFollow(term, box);
   term.onData(data => {
     keys.add(data);
     row.key();
@@ -149,6 +150,7 @@ function termWire(post, { term, size, box }, lost) {
     quiet.stop();
     keys.stop();
     row.close();
+    finger.close();
     term.dispose();
   };
   return { keys, fit, close, show: row.key };
