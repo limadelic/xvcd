@@ -82,6 +82,11 @@ describe 'the paper of the book' do
     expect([ground['hash'], link['prevented']]).to eq(['#back', 1])
   end
 
+  it 'turns the page with a swipe that cannot be cancelled, cancels nothing' do
+    result = gesture('one', 'prevented = swipe(-200, target, false);')
+    expect([result['hash'], result['prevented']]).to eq(['#back', 0])
+  end
+
   it 'opens nothing and turns nothing with a tap on a link' do
     tap = gesture('one', "prevented = swipe(4, stands('a'));")
     expect(tap).to eq('hash' => '#one', 'prevented' => 0, 'spins' => [])

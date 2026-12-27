@@ -214,7 +214,7 @@
     const wide = touch.pre?.scrollWidth > touch.pre?.clientWidth;
     touch = null;
     if (wide || Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     turn(dx < 0 ? 1 : -1);
   }, { passive: false });
 
