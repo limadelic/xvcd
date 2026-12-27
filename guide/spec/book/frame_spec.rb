@@ -46,6 +46,13 @@ describe Book::Frame do
     expect(css).not_to match(/\.live_shell \{[^}]*padding/)
   end
 
+  it 'makes the viewport of the live terminal show the colour of the box' do
+    css = described_class.new(root: root).files['guide.css']
+    rule = '.live_shell .xterm .xterm-viewport { ' \
+           'background-color: transparent; }'
+    expect(css).to include(rule)
+  end
+
   it 'has no exit in the foot bar' do
     expect(foot).to start_with('<nav id="status"')
     expect(foot).not_to include('>exit<')
