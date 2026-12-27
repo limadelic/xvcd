@@ -441,7 +441,9 @@ RSpec.describe 'the page script of the guide' do
 
     def reloaded(before, check, at: '#one', nav: 'reload', answer: 200)
       first = visit({}, before + broken)
-      visit(first['kept'], check, nav: nav, answer: answer, hash: at)
+      page = visit(first['kept'], check, nav: nav, answer: answer, hash: at)
+      page['sent'] -= ['/here'] if page.key?('sent')
+      page
     end
 
     def boxes
@@ -553,6 +555,13 @@ RSpec.describe 'the page script of the guide' do
         'boxes' => 0, 'sent' => []
       )
     end
+
+    it 'says /here one time after a reload' do
+      first = visit({}, opened('dude ls') + broken)
+      check = "#{pause}return { sent };"
+      sent = visit(first['kept'], check, nav: 'reload')['sent']
+      expect(sent.count('/here')).to eq(1)
+    end
   end
 
   def frame
@@ -589,5 +598,39 @@ RSpec.describe 'the page script of the guide' do
     ]
     body = report('return { clicked: clicked.length };')
     expect(play(*steps, body, live: false)).to eq('clicked' => 1)
+  end
+
+  def here_stub(reply)
+    <<~JS
+      const calls = [];
+      const later = setTimeout;
+      globalThis.setTimeout = (fn, ms) => (ms === 1000 ? fn() : later(fn, ms));
+      #{reply}
+    JS
+  end
+
+  it 'opens the here stream and stops on 204' do
+    stub = here_stub(<<~JS)
+      globalThis.fetch = async path => { calls.push(path); return { status: 204, text: async () => '' }; };
+    JS
+    expect(play(stub, 'hereOpen();', report('return calls;')))
+      .to eq(['/here'])
+  end
+
+  it 'opens the here stream again when a stream ends' do
+    stub = here_stub(<<~JS)
+      let n = 0;
+      globalThis.fetch = async path => { calls.push(path); n += 1; return { status: n === 1 ? 200 : 204, text: async () => '' }; };
+    JS
+    expect(play(stub, 'hereOpen();', report('return calls;')))
+      .to eq(['/here', '/here'])
+  end
+
+  it 'stops when the here stream is refused' do
+    stub = here_stub(<<~JS)
+      globalThis.fetch = async path => { calls.push(path); throw new TypeError('refused'); };
+    JS
+    expect(play(stub, 'hereOpen();', report('return calls;')))
+      .to eq(['/here'])
   end
 end

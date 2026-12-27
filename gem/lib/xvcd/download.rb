@@ -25,15 +25,40 @@ module Xvcd
       @limit = limit
     end
 
+    attr_reader :reason
+
     def call
+      first = attempt
+      first == :net ? again : first
+    end
+
+    private
+
+    def again
+      @reason = nil
+      attempt
+    end
+
+    def attempt
       Timeout.timeout(@limit) { fetch }
-    rescue *NET
-      :net
+    rescue *NET => error
+      lost(error)
     rescue *BAD
       :bad
     end
 
-    private
+    def lost(error)
+      @reason = why(error)
+      :net
+    end
+
+    def why(error)
+      case error
+      when Socket::ResolutionError then 'name lookup'
+      when Timeout::Error then 'time limit'
+      else 'connect'
+      end
+    end
 
     def fetch
       http.start do |net|
@@ -64,7 +89,12 @@ module Xvcd
     end
 
     def reply(res)
-      res.code == '200' ? page(res) : :bad
+      res.code == '200' ? page(res) : status(res)
+    end
+
+    def status(res)
+      @reason = "status #{res.code}"
+      :bad
     end
 
     def page(res)

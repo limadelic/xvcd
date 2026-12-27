@@ -1,4 +1,5 @@
 require 'socket'
+require_relative 'here'
 require_relative 'look'
 require_relative 'pass'
 require_relative 'prompt'
@@ -10,14 +11,15 @@ require_relative 'steer'
 module Xvcd
   class Server
     include Look
+    include Here
     include Steer
 
     HOST = '127.0.0.1'
     PAGE = '/matrix.html'
     ICON = '/favicon.ico'
 
-    def initialize(pages, parts, address: HOST, port: 0, idle: 60)
-      @pages, @parts = pages, parts
+    def initialize(pages, parts, address: HOST, port: 0, idle: 60, here: nil)
+      @pages, @parts, @here = pages, parts, here
       @prompt = Prompt.new(idle: idle)
       @door = TCPServer.new(address, port)
       @host = "#{HOST}:#{@door.addr[1]}"
@@ -27,6 +29,11 @@ module Xvcd
     attr_reader :prompt
 
     def url = "http://#{@host}/?token=#{@pass.token}#key=#{@pass.key}"
+
+    def again
+      @pass.renew
+      url
+    end
 
     def call
       loop { Thread.new(accept) { |io| serve(io) } }
@@ -64,7 +71,7 @@ module Xvcd
     def answer(request, io, reply)
       check(request)
       return reply.done if request.verb == 'GET' && request.path == ICON
-      return get(request, reply) if request.verb == 'GET'
+      return get(request, io, reply) if request.verb == 'GET'
       raise Reject, 405 unless request.verb == 'POST'
 
       post(request, io, reply)

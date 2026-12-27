@@ -9,13 +9,19 @@ module Xvcd
     BAD = 'The book did not arrive complete. Run xvcd again later.'
 
     def call
-      text = Download.new.call
-      return { line: text == :net ? NET : BAD } unless text.is_a?(String)
+      download = Download.new
+      text = download.call
+      return { line: refused(text, download.reason) } unless text.is_a?(String)
 
       parts(text) || { line: BAD }
     end
 
     private
+
+    def refused(text, reason)
+      words = text == :net ? NET : BAD
+      reason ? "#{words} (#{reason})" : words
+    end
 
     def parts(text)
       Parts.new(text, TAKEN).call&.merge(line: nil)

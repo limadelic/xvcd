@@ -7,7 +7,8 @@ require_relative '../../spec/support/stand_ins'
 require_relative '../../spec/support/xvcd_run'
 
 module XvcdWorld
-  NET = 'The book comes from the internet. Connect, then run xvcd again.'
+  NET = 'The book comes from the internet. Connect, then run xvcd again. ' \
+        '(connect)'
 
   def setup_stands
     @home = Dir.mktmpdir
