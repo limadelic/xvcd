@@ -67,6 +67,36 @@ describe 'the paper of the book' do
     expect(turn('cover', move)).to eq(['#cover'])
   end
 
+  def gesture(from, move)
+    setup = "const START = '##{from}', PHONE = false;\n"
+    result = 'console.log(JSON.stringify({ hash: location.hash, ' \
+             'prevented, spins }))'
+    code = [setup, read('../helpers/reader.js'), script, move, result]
+    JSON.parse(Open3.capture2('node', '-', stdin_data: code.join("\n")).first)
+  end
+
+  it 'turns the page with a swipe that starts on a link' do
+    link = gesture('one', "prevented = swipe(-200, stands('a'));")
+    ground = gesture('one', 'prevented = swipe(-200);')
+    expect(link).to eq(ground)
+    expect([ground['hash'], link['prevented']]).to eq(['#back', 1])
+  end
+
+  it 'opens nothing and turns nothing with a tap on a link' do
+    tap = gesture('one', "prevented = swipe(4, stands('a'));")
+    expect(tap).to eq('hash' => '#one', 'prevented' => 0, 'spins' => [])
+  end
+
+  it 'turns nothing with a swipe that starts on a button' do
+    button = gesture('one', "prevented = swipe(-200, stands('button'));")
+    expect(button).to eq('hash' => '#one', 'prevented' => 0, 'spins' => [])
+  end
+
+  it 'turns nothing with a swipe that starts on a link in the drawer' do
+    link = gesture('one', "prevented = swipe(-200, stands('a', '#drawer'));")
+    expect(link).to eq('hash' => '#one', 'prevented' => 0, 'spins' => [])
+  end
+
   it 'turns nothing with a swipe that starts on the ground' do
     move = <<~JS
       const at = x => ({ target, changedTouches: [{ clientX: x, clientY: 400 }] });
