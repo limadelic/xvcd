@@ -286,6 +286,16 @@
     color: var(--dim);
   }
 
+  #shell .more a {
+    position: relative;
+  }
+
+  #shell .more a::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+
   #shell .ls {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20ch, max-content));

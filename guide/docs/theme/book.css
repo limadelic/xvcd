@@ -556,6 +556,16 @@ body:has(#book.bound) {
     font-size: 17px;
   }
 
+  #book .contents .text li > a {
+    position: relative;
+  }
+
+  #book .contents .text li > a::after {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+  }
+
   #book.bound .index .text {
     columns: 2;
     column-gap: 1.4rem;
