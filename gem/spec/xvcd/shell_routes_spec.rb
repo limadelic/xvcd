@@ -17,6 +17,16 @@ RSpec.describe Xvcd::Server, 'shell routes' do
     exec /bin/sh -i
   SH
 
+  YOLO = <<~SH
+    #!/bin/sh
+    stty -icanon -echo min 1
+    printf '\\033[?1049hYOLO-SCREEN\\r\\n'
+    key=$(dd bs=1 count=1 2>/dev/null)
+    printf 'key=%s\\r\\n' "$key"
+    printf '\\033[?1049l'
+    stty icanon echo
+  SH
+
   let(:parts) do
     -> { { title: 'T', book: '<p>hi</p>', banner: {}, search: [] } }
   end
@@ -369,6 +379,7 @@ RSpec.describe Xvcd::Server, 'shell routes' do
       @path = ENV['PATH']
       ENV['PATH'] = "#{StandIns.open_in(ENV['HOME'])}:#{@path}"
       StandIns.guard!
+      File.write(File.join(ENV['HOME'], '.profile'), "PATH=$HOME:$PATH\n")
     end
 
     after { ENV['PATH'] = @path }
@@ -402,6 +413,21 @@ RSpec.describe Xvcd::Server, 'shell routes' do
       type_line("\u0003")
       type_line("echo \"back=$((40+2))|$$\"\r")
       expect(read_match(first, /back=42\|(\d+)/)).to eq pid
+    end
+
+    it 'runs dude yolo in the real shell, reads one key raw and ends' do
+      StandIns.stand_in(ENV['HOME'], 'dude', YOLO)
+      first, = stream(shared)
+      wait_for_shell
+      type_line("printf 'WH%s\\n' \"$(command -v dude)\"\r")
+      want = File.join(ENV['HOME'], 'dude')
+      expect(read_match(first, /WH(\/[^\r\n]*)\r\n/)).to eq want
+      type_line("dude yolo\r")
+      expect(collect(first, 'YOLO-SCREEN')).to include "\e[?1049h"
+      expect(ask('POST', '/keys', shared, 'keys=k').code).to eq '204'
+      expect(collect(first, "\e[?1049l")).to include 'key=k'
+      type_line("echo \"back=$((40+2))\"\r")
+      expect(collect(first, 'back=42')).to include 'back=42'
     end
   end
 end

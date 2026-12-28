@@ -406,8 +406,18 @@ RSpec.describe 'the page script of the guide' do
       JS
     end
 
-    def visit(seed, body, nav: 'navigate', answer: 200, hash: '#one')
+    def tape_dom(json)
+      <<~JS
+        const tapes = new Element('pre');
+        tapes.textContent = #{json.to_json};
+        const getTape = document.getElementById.bind(document);
+        document.getElementById = id => (id === 'tapes' ? tapes : getTape(id));
+      JS
+    end
+
+    def visit(seed, body, nav: 'navigate', answer: 200, hash: '#one', tape: nil)
       parts = [dom, prelude(seed, nav, answer, hash), page_with(report(body))]
+      parts.insert(1, tape_dom(tape)) if tape
       script = parts.join("\n")
       JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
     end
@@ -457,6 +467,22 @@ RSpec.describe 'the page script of the guide' do
     def note = 'JSON.parse(kept.dude_box)'
 
     let(:living) { ['/run rows=24&cols=80&living=1'] }
+
+    it 'sends a typed dude yolo to the live shell with no screen note' do
+      body = <<~JS
+        const puts = [];
+        const sendNow = globalThis.fetch;
+        globalThis.fetch = (path, init) => {
+          if (path === '/put') puts.push(init.body.toString());
+          return sendNow(path, init);
+        };
+        #{opened('dude yolo')}
+        #{pause}return { puts, screen: #{count('opens a full screen')} };
+      JS
+      expect(visit({}, body, tape: '{}')).to eq(
+        'puts' => ['line=dude+yolo'], 'screen' => 0
+      )
+    end
 
     it 'comes back after a reload with the box open, unfocused' do
       check = <<~JS

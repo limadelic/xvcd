@@ -133,6 +133,34 @@ RSpec.describe Xvcd::Download do
     thread.kill
   end
 
+  it 'gives the page after a first byte that waits past the wait' do
+    thread = Thread.new do
+      socket = server.accept
+      read_head(socket)
+      sleep 3
+      socket.write reply('200 OK', html, '<p>hi</p>')
+      socket.close
+    rescue IOError, SystemCallError
+      nil
+    end
+    expect(described_class.new(base).call).to eq '<p>hi</p>'
+    thread.join
+  end
+
+  it 'gives the page sent in parts for longer than the old limit' do
+    thread = Thread.new do
+      socket = server.accept
+      read_head(socket)
+      socket.write "HTTP/1.1 200 OK\r\n#{html}Connection: close\r\n\r\n"
+      8.times { socket.write '<p>hi</p>'; sleep 1 }
+      socket.close
+    rescue IOError, SystemCallError
+      nil
+    end
+    expect(described_class.new(base).call).to eq '<p>hi</p>' * 8
+    thread.join
+  end
+
   [
     [Net::ProtocolError, :bad], [Net::HTTPHeaderSyntaxError, :bad],
     [IOError, :net]
