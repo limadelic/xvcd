@@ -2,7 +2,8 @@ const flat = x => {
   if (typeof x === 'string') return x;
   return x?.kids ? x.kids.map(flat).join('') : '';
 };
-const fronts = FRONTS.map(textContent => ({ textContent, nextSibling: null }));
+const link = nodes => nodes.reduceRight((after, [textContent, cls = '']) => ({ textContent, classList: { contains: c => cls.split(' ').includes(c) }, nextSibling: after }), null);
+const fronts = FRONTS.map(front => (typeof front === 'string' ? { textContent: front, nextSibling: null } : { textContent: front[0], nextSibling: link(front[1]) }));
 const glossary = ['glossary', 'index'].map(id => ({ parentElement: { id } }));
 const reel = { 6: [{ command: 'dude ls', pieces: [[0, 'one dude']] }] };
 class El {

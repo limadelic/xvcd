@@ -33,7 +33,10 @@ describe Book::Pages do
 
   it 'renders a ``` block as one code block, lines and spaces kept' do
     html = sut.html("```\nA -> B\n  |  C\n```")
-    expect(html).to eq("<pre><code>A -&gt; B\n  |  C\n</code></pre>\n")
+    expect(html).to eq(
+      "<pre><code>A <span class=\"word\">-&gt;</span> B\n  |  C\n" \
+      "</code></pre>\n"
+    )
   end
 
   it 'renders a ``` block with a language word as a code block' do

@@ -1,5 +1,6 @@
 require_relative '../spec_helper'
 require_relative '../../book/pages'
+require 'cgi'
 require 'json'
 require 'open3'
 
@@ -17,19 +18,31 @@ describe 'the answer to a command the book has no take for' do
   let(:fronts) do
     text = File.read(File.expand_path('../../text/clear.md', __dir__))
     html = Book::Pages.html(text, front: true)
-    html.scan(%r{<span class="front [^"]*">[^<]*</span>([^<\n]*)}).flatten
-      .map(&:strip).reject(&:empty?)
+    front = %r{<span class="front [^"]*">([^<]*)</span>(.*?)}m
+    stop = %r{(?=</code>|<span class="front|\z)}
+    found = html.scan(/#{front}#{stop}/)
+    found.map { |text, rest| [CGI.unescapeHTML(text), siblings(rest)] }
   end
 
-  def script(commands)
+  def siblings(rest)
+    piece = %r{<span class="([^"]*)">([^<]*)</span>|([^<]+)}
+    rest.scan(piece).map do |cls, span, text|
+      cls ? [CGI.unescapeHTML(span), cls] : [CGI.unescapeHTML(text), '']
+    end
+  end
+
+  def script(commands, lines = fronts)
     files = %w[tape search shell].map { File.read("#{theme}/#{_1}.js") }
     call = "console.log(JSON.stringify(#{commands.to_json}.map(reply)))"
-    ["const FRONTS = #{fronts.to_json};", File.read(helper), *files, call]
+    ["const FRONTS = #{lines.to_json};", File.read(helper), *files, call]
       .join("\n")
   end
 
-  def reply(*commands)
-    out, status = Open3.capture2('node', '-', stdin_data: script(commands))
+  def reply(*commands, lines: fronts)
+    out, status = Open3.capture2(
+      'node', '-',
+      stdin_data: script(commands, lines)
+    )
     expect(status).to be_success
     JSON.parse(out).last
   end
@@ -47,6 +60,22 @@ describe 'the answer to a command the book has no take for' do
 
   it 'says the screen for dude yolo, which opens a whole screen' do
     expect(reply('dude yolo')).to include('text' => screen)
+  end
+
+  describe 'a line with a word span behind the front' do
+    let(:lines) do
+      first = [[' ls ', ''], ['-la', 'word'], ["\n", '']]
+      first += [['>', 'front session'], [' ruby -v', '']]
+      [['dude:~$', first], ['>', [[' ruby -v', '']]]]
+    end
+
+    it 'gives the whole first line as said, flags included' do
+      expect(reply('ls -la', lines: lines)).to include('text' => none)
+    end
+
+    it 'gives the second line of the same block as said too' do
+      expect(reply('ruby -v', lines: lines)).to include('text' => none)
+    end
   end
 
   it 'says a word the book does not have is not a command' do

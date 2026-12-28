@@ -257,7 +257,7 @@
 
   #shell article pre {
     padding: 0 0 0 2ch;
-    overflow: visible;
+    overflow-x: auto;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     color: #e4ffea;
@@ -284,6 +284,16 @@
 
   #shell .more {
     color: var(--dim);
+  }
+
+  #shell .more a {
+    position: relative;
+  }
+
+  #shell .more a::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
   }
 
   #shell .ls {
