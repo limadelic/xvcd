@@ -8,8 +8,8 @@ module Xvcd
   class Download
     URL = URI('https://xvcd.org/matrix.html')
     BYTES = 10 * 1024 * 1024
-    WAIT = 2
-    LIMIT = 5
+    WAIT = 10
+    LIMIT = 60
     Over = Class.new(StandardError)
     NET = [
       Timeout::Error, SocketError, SystemCallError, IOError, EOFError,
