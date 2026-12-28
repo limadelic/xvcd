@@ -1436,7 +1436,7 @@ body:has(#book.bound) {
 
   #shell article pre {
     padding: 0 0 0 2ch;
-    overflow: visible;
+    overflow-x: auto;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     color: #e4ffea;
@@ -1935,6 +1935,7 @@ pre.look { display: none; }
 :is(.text, article) figure img { display: block; width: 100%; max-width: 48rem; height: auto; margin: 0 auto; }
 :is(.text, article) figcaption { margin-top: 0.35em; font-size: 0.85em; font-style: italic; line-height: 1.4; color: var(--muted); }
 :root[data-theme="matrix"] #shell figcaption { color: var(--text); }
+.word { white-space: nowrap; }
 .live_shell { position: relative; box-sizing: border-box; width: 100%; height: calc(24 * 1.25em); margin: 1em 0; overflow: hidden; background: #030604; }
 .live_shell .xterm { padding: 0.5rem 0.75rem; }
 .live_shell .xterm .xterm-viewport { background-color: transparent; }

@@ -195,8 +195,13 @@
     screen: 'This command opens a full screen, so it has no recorded output here. Type it in your own terminal.',
     none: 'This command has no recorded output here. Type it in your own terminal.',
   };
+  const lineAfter = front => {
+    let text = front.textContent;
+    for (let el = front.nextSibling; el && !el.classList?.contains('front'); el = el.nextSibling) text += el.textContent;
+    return text;
+  };
   const SAID = new Set(!reel ? [] : [...document.querySelectorAll('#book .front')]
-    .map(front => (front.textContent + (front.nextSibling?.textContent ?? '')).split('\n')[0].replace(/^(dude:~\$|you\$|>)/, '').trim())
+    .map(front => lineAfter(front).split('\n')[0].replace(/^(dude:~\$|you\$|>)/, '').trim())
     .filter(Boolean));
   const say = text => node('p', { className: 'say' }, text);
   const pause = ms => new Promise(ok => setTimeout(ok, Math.min(ms, 300)));

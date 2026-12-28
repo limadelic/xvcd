@@ -40,7 +40,8 @@ describe 'a fixed line in a small window' do
 
     def shown(start, width)
       line = /<pre(?: class="(\w+)")?><code>#{Regexp.escape(start)}/
-      style(358, width, '', html.match(line)[1])
+      plain = html.gsub(%r{<span class="word">([^<]*)</span>}, '\1')
+      style(358, width, '', plain.match(line)[1])
     end
 
     it 'wraps the sentence in Recap in normal letters' do
