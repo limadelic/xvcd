@@ -1679,6 +1679,15 @@ try {
     lines.forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: Math.min(i * 22, 700), fill: 'backwards' }));
   }
 
+  const bring = entry => {
+    screen.scrollTop += entry.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
+  };
+
+  const aim = () => {
+    if (touch.matches) document.activeElement?.closest('[data-run]')?.blur();
+    else if (!document.activeElement?.closest('.themes')) input.focus({ preventScroll: true });
+  };
+
   function run(text, address = true) {
     const command = text.trim();
     if (command.startsWith('/') && !SAID.has(command)) {
@@ -1695,6 +1704,7 @@ try {
     if (command) {
       const [out, id] = answer(command);
       entry.append(out);
+      if (id) entry.dataset.topic = id;
       if (id && address && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
     log.append(entry);
@@ -1709,9 +1719,22 @@ try {
     const picture = hero?.querySelector('.dude img');
     if (picture) rain(hero, picture);
     haunt(Boolean(hero));
-    screen.scrollTop += entry.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
-    if (touch.matches) document.activeElement?.closest('[data-run]')?.blur();
-    else if (!document.activeElement?.closest('.themes')) input.focus({ preventScroll: true });
+    bring(entry);
+    aim();
+  }
+
+  function revisit(hash) {
+    const topic = hash || 'cover';
+    const blocks = [...log.children].filter(block => block.dataset.topic === topic);
+    const block = blocks.find(one => one.querySelector('.live_shell')) ?? blocks.at(-1);
+    if (!block) return run(runFor(hash), false);
+    if (seeking) clear();
+    here = topic === 'cover' ? null : (units.find(u => u.id === topic && u.kind !== 'part') ?? here);
+    guest?.ran(runFor(topic));
+    draw();
+    haunt(Boolean(block.querySelector('.motd')));
+    bring(block);
+    aim();
   }
 
   let seeking = false;
@@ -1864,7 +1887,7 @@ try {
   });
   document.addEventListener('keydown', e => guest?.key(e));
   input.addEventListener('input', look);
-  addEventListener('popstate', () => on() && run(runFor(location.hash.slice(1)), false));
+  addEventListener('popstate', () => on() && revisit(location.hash.slice(1)));
   document.addEventListener('themed', start);
   const guest = typeof liveGuest === 'function' ? liveGuest({ on, node, line, ps, log, screen, form, input, follow, look, clear, run, runFor, rewind: () => (back = past.length) }) : null;
   plant();

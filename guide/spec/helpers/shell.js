@@ -18,7 +18,7 @@ class Element {
   addEventListener(type, run) { (this.runs[type] ||= []).push(run); }
   fire(type, event = {}) { this.runs[type].forEach(run => run({ target: this, preventDefault() {}, ...event })); }
   click() { this.fire('click', { detail: 0 }); }
-  querySelector() { return null; }
+  querySelector(sel) { return this.children.find(kid => kid.classList?.contains(sel.slice(1))) ?? null; }
   querySelectorAll() { return []; }
   getBoundingClientRect() { return { top: 0 }; }
   setAttribute() {}
