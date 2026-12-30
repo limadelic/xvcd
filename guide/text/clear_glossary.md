@@ -53,7 +53,7 @@ A subagent that does one small job for the dude with its own context, and return
 The mark on what is written and works, but is not in the version that you install today. [[The guide]]
 
 ### Recap
-It runs before a compact and saves what you typed in the local, word for word. After the compact it runs again and tells the dude to merge your words (next release). [[Recap]]
+Before a compact, it saves what you typed in the local, word for word, and after the compact it tells the dude to merge your words (next release). [[Recap]]
 
 ### Riley
 The main thing that the dude works on. There is only one, and it is a line in the local. [[Local]]

@@ -79,7 +79,7 @@ In XVC, the Dude isn't a tool you prompt. It's the pair. A pair has opinions. A 
 
 ## The guide
 
-Part 1 has four chapters: Bootstrap, Bar, Rules and Abide. You make one dude in Chapter 1 and use the same one to the end. Do the chapters in order, in your own project, because each one uses what you made before.
+Part 1 has four chapters: Bootstrap, Bar, Rules and Abide. You make one dude in Chapter 1 and use the same one to the end. Do the chapters in order, in the folder that you make in Chapter 1, because each one uses what you made before.
 
 There are two places to type:
 
@@ -140,7 +140,7 @@ git init
 git commit --allow-empty -m "first commit"
 ```
 
-The last line gives the repository its first commit. Then:
+The last line gives the repository its first commit. If git asks who you are, type the two `git config` lines that it shows, with your name and email, and run the last line again. Then:
 
 ```
 dude yolo
@@ -232,7 +232,7 @@ dude off
 off: dude
 ```
 
-This stops the session and keeps the conversation. If the dude is in the middle of some work, nothing stops, and you get a message that he is busy. Wait until the work is done and run the command again. To start it again:
+This stops the session and keeps the conversation. If the dude is in the middle of some work, nothing stops, and you get a message that it is busy. Wait until the work is done and run the command again. To start it again:
 
 ```
 dude on
@@ -470,7 +470,7 @@ For now, turn the bar on again with `dude bar on` and `dude bar models on`: Chap
 
 The global is the file `~/.claude/CLAUDE.md`. Claude Code reads it at the start of every session, in every project, so all your dudes get the same one. Put a rule there when it is true for all your work and you do not want to type it again in each session.
 
-Open `~/.claude/CLAUDE.md` in your editor. If it is not there, make it with the lines below. If it is there, keep what you have and add them:
+Open `~/.claude/CLAUDE.md` in your editor. If you don't have one, on a Mac you can use TextEdit: in the shell, type `touch ~/.claude/CLAUDE.md`, which makes the file if it is not there, and then `open -e ~/.claude/CLAUDE.md`. If the file has lines already, keep them. Add these:
 
 ```
 # Core rules
@@ -546,7 +546,7 @@ You do not have to edit the file. Tell the dude in its session what to write:
 The main thing is: ship the demo. Write it in your local as the riley.
 ```
 
-The dude writes it in its own words, so your file can differ a little from this one:
+The dude writes it in its own words, so your file can differ a little. The Todo and Rules lines here only show what goes in those sections. Your file has what you told the dude:
 
 ```
 ## Riley
@@ -634,7 +634,7 @@ dude on
 Open the session, look at the brain in the bar, and give the dude a job with the shortcut in front:
 
 ```says
-abide: find every place where we read an environment variable, and list the file and line
+abide: list each file in this folder and its subfolders, with its size, and leave out .git
 ```
 
 The dude starts a minion and tells you when the list is there. Look at the bar again: the brain has grown only a little, and the share of Haiku 🐸 can go up.
