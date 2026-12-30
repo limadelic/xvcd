@@ -232,7 +232,7 @@ dude off
 off: dude
 ```
 
-This stops the session and keeps the conversation. If the dude is in the middle of some work, you get `failed: dude: busy` and nothing stops. Wait until it is done and run the command again. To start it again:
+This stops the session and keeps the conversation. If the dude is in the middle of some work, nothing stops, and you get a message that he is busy. Wait until the work is done and run the command again. To start it again:
 
 ```
 dude on
@@ -574,15 +574,7 @@ To see what is in the file, type this in the session. The `!` at the start runs 
 - riley: ship the demo
 ```
 
-The word after `dude local` is the section that you want to see. With no word after it, `! dude local` prints the whole file. The command works only in a session, because it prints the local of the dude that you are in. In a plain shell you get this:
-
-```
-dude local
-```
-
-```
-failed: no session
-```
+The word after `dude local` is the section that you want to see. With no word after it, `! dude local` prints the whole file. In the session, it is the local of the dude that you are in.
 
 ## Eli
 
