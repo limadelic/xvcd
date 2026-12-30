@@ -546,7 +546,7 @@ You do not have to edit the file. Tell the dude in its session what to write:
 The main thing is: ship the demo. Write it in your local as the riley.
 ```
 
-The dude writes it in its own words, so your file can differ a little from this one:
+The dude writes it in its own words, so your file can differ a little. The Todo and Rules lines here only show what goes in those sections. Your file has what you told the dude:
 
 ```
 ## Riley
