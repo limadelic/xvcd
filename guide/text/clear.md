@@ -562,7 +562,7 @@ The dude writes it in its own words, so your file can differ a little. The Todo 
 - tests: run them before a push
 ```
 
-To see what is in the file, type this in the session. The `!` at the start runs the line as a shell command, and it does not go to the dude as a message:
+To see what is in the file, type this in the session. The `!` at the start runs the line as a shell command. The dude sees the output too, and it can say something about it:
 
 ```
 ! dude local riley
