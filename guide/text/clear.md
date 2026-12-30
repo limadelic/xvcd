@@ -634,7 +634,7 @@ dude on
 Open the session, look at the brain in the bar, and give the dude a job with the shortcut in front:
 
 ```says
-abide: find every place where we read an environment variable, and list the file and line
+abide: list each file in this folder and its subfolders, with its size, and leave out .git
 ```
 
 The dude starts a minion and tells you when the list is there. Look at the bar again: the brain has grown only a little, and the share of Haiku 🐸 can go up.
