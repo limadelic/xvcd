@@ -49,11 +49,8 @@ The notes file of one dude, with its riley, todo and rules. It stays after a com
 ### Minion
 A subagent that does one small job for the dude with its own context, and returns only the answer. [[Minion]]
 
-### Next release
-The mark on what is written and works, but is not in the version that you install today. [[The guide]]
-
 ### Recap
-Before a compact, it saves what you typed in the local, word for word, and after the compact it tells the dude to merge your words (next release). [[Recap]]
+Before a compact, it saves what you typed in the local, word for word, and after the compact it tells the dude to merge your words. [[Recap]]
 
 ### Riley
 The main thing that the dude works on. There is only one, and it is a line in the local. [[Local]]

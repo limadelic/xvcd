@@ -1,4 +1,4 @@
-duder: 0.2.6
+duder: 0.2.7
 elint: 0.0.2
 
 install:
@@ -22,14 +22,7 @@ skip:
   The dude: [gem install duder, dude off, gem uninstall duder]
   The guide: [dude off, dude on]
 
-next:
-  - dude bar
-  - dude bar brain
-  - dude bar brain off
-  - dude bar brain on
-  - dude hooks on
-  - dude hooks off
-  - dude minion
+next: []
 
 before:
   dude new:
@@ -54,6 +47,19 @@ before:
         ## Rules
 
         - tests: run them before a push
+  dude set demo ship it on Friday:
+    local: |
+        ## Riley
+
+        - riley: ship the demo
+
+        ## Todo
+
+        - car: get it back
+
+        ## Rules
+
+        - tests: run them before a push
   dude eli global:
     swap: ['- tldr', '* tldr']
   'dude eli global #2':
@@ -66,16 +72,15 @@ own: {}
 part: []
 
 quiet:
-  clear.md: []
+  clear.md: [dude set demo ship it on Friday]
 
 prose:
   - shows: claude agents --dangerously-skip-permissions
     run: dude yolo
   - shows: '%<duder>s'
-    run: gem list duder
+    run: dude version
   - shows: no bar yet for dude
-    run: mv ~/.claude/dude/bars ~/.claude/dude/barsgone && dude bar
-    next: true
+    run: mv ~/.claude/dude/bars ~/.claude/dude/barsgone && dude bar on > /dev/null && dude bar
   - shows: another status line is there
     settings: '{"statusLine": {"type": "command", "command": "mine"}}'
     run: dude bar on
@@ -106,12 +111,12 @@ inline:
     proof: cat ~/.claude/dude/roster.json
     shows: '"removed": true'
   - command: dude minion
-    next: true
-    given: [dude new]
+    given:
+      - dude new
+      - mkdir -p $HOME/.claude/dude && touch $HOME/.claude/dude/disk.lock
     stdin: '{"session_id":"SESSION","tool_name":"Bash","tool_input":{"command":"ls"},"cwd":"/"}'
     shows: send the minion
   - command: dude recap
-    next: true
     given:
       - dude new
       - >-
@@ -120,15 +125,23 @@ inline:
     proof: cat ~/.claude/dudes/dude/CLAUDE.local.md
     shows: '- ship the demo'
   - command: dude bar usage on
-    given: [dude bar usage off]
-    proof: dude bar
-    shows: usage on
-    hides: usage off
+    given:
+      - dude new
+      - dude bar on
+      - >-
+        ! printf '{"session_id":"6f1c2a3e-1111-4222-8333-444455556666","model":{"id":"claude-haiku-5-5","display_name":"Haiku 5.5"},"workspace":{"current_dir":"/"},"context_window":{"used_percentage":55},"rate_limits":{"five_hour":{"used_percentage":40,"resets_at":2000000000},"seven_day":{"used_percentage":20,"resets_at":2000000000}}}' | dude bar
+      - dude bar usage off
+    proof: CLAUDE_CODE_SESSION_ID=6f1c2a3e-1111-4222-8333-444455556666 dude bar
+    shows: '🌞'
   - command: dude bar models on
-    given: [dude bar models off]
-    proof: dude bar
-    shows: models on
-    hides: models off
+    given:
+      - dude new
+      - dude bar on
+      - >-
+        ! printf '{"session_id":"6f1c2a3e-1111-4222-8333-444455556666","model":{"id":"claude-haiku-5-5","display_name":"Haiku 5.5"},"workspace":{"current_dir":"/"},"context_window":{"used_percentage":55},"rate_limits":{"five_hour":{"used_percentage":40,"resets_at":2000000000},"seven_day":{"used_percentage":20,"resets_at":2000000000}}}' | dude bar
+      - dude bar models off
+    proof: CLAUDE_CODE_SESSION_ID=6f1c2a3e-1111-4222-8333-444455556666 dude bar
+    shows: '🐸'
   - command: '! dude local'
     given:
       - dude new
@@ -155,3 +168,17 @@ inline:
       ## Todo
 
       - readme: add a picture
+  - command: '! dude set demo off'
+    given:
+      - dude new
+      - >-
+        printf "## Riley\n\n- riley: ship the demo\n\n## Todo\n\n- demo: ship it on Friday\n- car: get it back\n\n## Rules\n\n- tests: run them before a push\n" > $HOME/.claude/dudes/dude/CLAUDE.local.md
+    proof: cat ~/.claude/dudes/dude/CLAUDE.local.md
+    shows: '- car: get it back'
+    hides: '- demo:'
+  - command: dude local
+    given:
+      - dude new
+      - >-
+        printf "## Todo\n\n- readme: add a picture\n" > $HOME/CLAUDE.local.md
+    shows: "~/CLAUDE.local.md\n## Todo"

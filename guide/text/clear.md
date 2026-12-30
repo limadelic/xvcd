@@ -57,9 +57,9 @@ dude bar off
 gem uninstall duder
 ```
 
-This removes the command. The dudes and their files stay.
+This removes the command.
 
-When you remove the last version of duder on your computer, the uninstall also takes out what the command put in place, and each stopped dude whose files are still as `dude new` made them (next release). A dude with files that you changed stays. Your rules and your sessions stay. In your Claude Code settings, only the lines of `dude` go out, and a copy of the file is made first. Nothing is deleted: it all moves to a temp folder, and you see the path.
+When you remove the last version of duder on your computer, the uninstall also takes out what the command put in place, and each stopped dude whose files are still as `dude new` made them. A dude stays if it runs, if you changed its files, or if git tracks them. The uninstall prints what stayed. Your rules and your sessions stay. In your Claude Code settings, only the lines of `dude` go out, and a copy of the file is made first. Nothing is deleted: it all moves to a temp folder, and you see the path.
 
 ## Extreme vibe coding
 
@@ -97,21 +97,15 @@ dude on
 
 Type both in the shell. With no name, they are for the dude with the name dude.
 
-This book describes duder 0.2.6. What is marked (next release) is not in that version. To see which version you have:
+This book describes duder 0.2.7. To see which version you have:
 
 ```
-gem list duder
+dude version
 ```
 
-You can also read this book with a command line beside it (next release). In the shell, go to your project folder and type `dude guide`. The guide opens in your browser. The shell shows its address and how to close it: press Ctrl-C there. The first start needs the internet, because it gets the book. Later, with no connection, it opens the last copy that it saved.
-
-The commands run on your own computer, in the folder where you typed `dude guide`:
-
-- Commands that only show something run at once, for example `dude ls` and `dude eli global`.
-- `dude new` and `dude yolo` ask first. Type `y` to go on or `n` to stop.
-- The other commands that change something, for example `dude on`, `dude off` and `dude bar on`, do not run there yet. Type them in your own terminal. The same goes for each command that does not start with `dude`, such as `git init`.
-
-When a command does not run in the guide, the guide says so, and nothing changes.
+```
+0.2.7
+```
 
 # Part 1: Solo Dude
 
@@ -344,16 +338,16 @@ When Claude runs out of space, it does a compact: it replaces the conversation w
 /compact
 ```
 
-You can also see the bar without opening the session (next release). The first command prints the whole line in the shell, and the second prints only the brain:
+You can also see the bar without opening the session. The first command prints the whole line in the shell, and the second prints only the brain:
 
 ```
 dude bar
 dude bar brain
 ```
 
-If the dude has not shown a bar yet, you get `no bar yet for dude` (next release).
+If the dude has not shown a bar yet, you get `no bar yet for dude`.
 
-You can take the brain out of the bar and put it back (next release):
+You can take the brain out of the bar and put it back:
 
 ```
 dude bar brain off
@@ -395,7 +389,7 @@ So a long green bar is fine, and a short red bar is a warning. The moon works in
 
 At 100 percent the bar is full, and nothing is left until the limit starts again. The color can still be yellow then, or red: it shows the pace, not what is left.
 
-If your company pays by the token on an enterprise plan, the sun is for what you spent today and the moon is for what you spent this month. The blocks show how much that is of a budget. For the moon, the budget is the monthly limit. For the sun, it is what was left of that limit at the start of the day, divided by the days left in the month, today included. duder 0.2.6 counts with a fixed limit of 175 dollars a month. The next version takes the limit of your plan, and if no limit is known, you see dollars and no blocks (next release).
+If your company pays by the token on an enterprise plan, the sun is for what you spent today and the moon is for what you spent this month. The blocks show how much that is of a budget. For the moon, the budget is the monthly limit. For the sun, it is what was left of that limit at the start of the day, divided by the days left in the month, today included. The limit is the one of your plan. If no limit is known, you see dollars and no blocks.
 
 The bar only shows the usage. It does not slow the dude down, and it does not stop it at red. To use less, choose a smaller model in the session. From small to large, they are Haiku, Sonnet, Opus and Fable:
 
@@ -562,6 +556,14 @@ The dude writes it in its own words, so your file can differ a little. The Todo 
 - tests: run them before a push
 ```
 
+You can also write a line yourself, in the session:
+
+```
+! dude set demo ship it on Friday
+```
+
+It prints nothing. The first word is the key, and the rest is the line. A new line goes at the end of Todo. To cut it, use `! dude set demo off`.
+
 To see what is in the file, type this in the session. The `!` at the start runs the line as a shell command. The dude sees the output too, and it can say something about it:
 
 ```
@@ -575,6 +577,8 @@ To see what is in the file, type this in the session. The `!` at the start runs 
 ```
 
 The word after `dude local` is the section that you want to see. With no word after it, `! dude local` prints the whole file. In the session, it is the local of the dude that you are in.
+
+Outside a session, `dude local` prints the nearest local, from the folder that you are in and up. The first line is the path of the file.
 
 ## Eli
 
@@ -645,10 +649,10 @@ A minion does not know your conversation. It gets only the job that the dude wri
 - Good: "list each file that reads an environment variable, with the line".
 - Bad: "look into the config and improve it". The answer is long, and the dude has to read all of it.
 
-A minion can get lost, and from outside it looks the same as one that works. So with the hooks of this chapter on (the topic Hooks turns them on), a minion has ten minutes for a job (next release). After that, the next time the minion uses a tool, it gets this line. The line goes to the minion, not to you:
+A minion can get lost, and from outside it looks the same as one that works. So with the hooks of this chapter on (the topic Hooks turns them on), a minion has five minutes for a job. After that, the next time the minion uses a tool, it gets this line. The line goes to the minion, not to you:
 
 ```
-time is up: report what is done and what is left, then stop
+time is up: stop now, report what is done and what is left. Tell the dude: BABY STEPS, cut the job smaller and send a new minion
 ```
 
 The dude sends the next minion, and it must not give it the same job again. If it does, type this in its session:
@@ -659,7 +663,7 @@ take what is left, cut it into smaller parts, and send a minion for the first pa
 
 ## Recap
 
-Recap saves your own words before a compact (next release). A compact replaces the conversation with a summary, and a summary can drop something that you asked for. Recap writes what you typed into the local of the dude, and the local is a file, so it stays.
+Recap saves your own words before a compact. A compact replaces the conversation with a summary, and a summary can drop something that you asked for. Recap writes what you typed into the local of the dude, and the local is a file, so it stays.
 
 It works in two steps:
 
@@ -667,10 +671,10 @@ It works in two steps:
 2. Just after the compact, the dude is told where its local is and what to do with the new section:
 
 ```says
-Merge its New section into Todo and Rules, then remove the New section and its heading.
+Merge its New section into Todo and Rules, remove the New section and its heading, then tidy the whole local with dude set KEY WORDS, dude set KEY off cuts a line: one short line per key, cut what is done or old, move the details of a dude to its local, 40 lines and 6 KB at most. Never cut or reword the riley line.
 ```
 
-After your next message, the dude puts each one where it belongs and removes the New section. The next compact makes a new one.
+After your next message, the dude puts each one where it belongs, removes the New section and tidies the local. The next compact makes a new one.
 
 You do not type `dude recap` yourself. A hook runs it, and the next topic turns the hooks on.
 
@@ -678,9 +682,7 @@ You do not type `dude recap` yourself. A hook runs it, and the next topic turns 
 
 A hook is a command that Claude Code runs by itself at a fixed moment, for example before each use of a tool. A line in CLAUDE.md is a request: Claude follows it most of the time, but not always. A hook runs every time. Use a hook for what must never be forgotten.
 
-All steps of this topic need the next release: with duder 0.2.6 you can read them, but not do them yet.
-
-One command turns on the three hooks of this chapter (next release). In the shell:
+One command turns on the hooks of this chapter. In the shell:
 
 ```
 dude hooks on
@@ -692,9 +694,11 @@ hooks are on
 
 They are written in `~/.claude/settings.json`:
 
-- Before a dude or its minion uses a tool, `dude minion` runs. It makes the dude send a minion, and it holds the minion to its ten minutes.
+- Before a dude or its minion uses a tool, `dude minion` runs. It makes the dude send a minion, and it holds the minion to its five minutes.
+- When a minion needs your permission for something, `dude minion` says no for you, and the minion does it another way or reports it to the dude.
 - Before a compact, `dude recap` runs and saves your words.
 - After a compact, `dude recap` runs again and tells the dude to merge them.
+- After a `/clear`, and with each message that you send, `dude recap` tells the dude where its local is.
 
 The first hook does the work of the `abide` shortcut, without the word. When the dude tries to run a command, change a file, search or go to the web itself, the hook stops it, and the dude reads:
 
@@ -760,7 +764,7 @@ This is the first recap of the session, so your messages from Chapter 1 are ther
 
 Send the dude another message, so that it does the merge. Then `! dude local new` says that there is no section named new, and `! dude local todo` shows the picture.
 
-To turn the three hooks off, use this in the shell. Hooks that you made yourself stay:
+To turn the hooks off, use this in the shell. Hooks that you made yourself stay:
 
 ```
 dude hooks off
