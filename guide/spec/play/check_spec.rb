@@ -40,7 +40,7 @@ describe Play::Check do
 
   it 'wants every message in a whole text' do
     expect(faults('clear.md', "```\n$ dude on\n```\n"))
-      .to include('clear.md: `failed: no session` is not in the text')
+      .to include('clear.md: `no bar yet for dude` is not in the text')
   end
 
   it 'installs elint before duder on the next release' do

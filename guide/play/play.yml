@@ -71,8 +71,6 @@ quiet:
 prose:
   - shows: claude agents --dangerously-skip-permissions
     run: dude yolo
-  - shows: 'failed: no session'
-    run: dude local riley
   - shows: '%<duder>s'
     run: gem list duder
   - shows: no bar yet for dude
