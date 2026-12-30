@@ -232,7 +232,7 @@ dude off
 off: dude
 ```
 
-This stops the session and keeps the conversation. If the dude is in the middle of some work, nothing stops, and you get a message that he is busy. Wait until the work is done and run the command again. To start it again:
+This stops the session and keeps the conversation. If the dude is in the middle of some work, nothing stops, and you get a message that it is busy. Wait until the work is done and run the command again. To start it again:
 
 ```
 dude on
