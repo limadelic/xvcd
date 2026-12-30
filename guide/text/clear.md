@@ -470,7 +470,7 @@ For now, turn the bar on again with `dude bar on` and `dude bar models on`: Chap
 
 The global is the file `~/.claude/CLAUDE.md`. Claude Code reads it at the start of every session, in every project, so all your dudes get the same one. Put a rule there when it is true for all your work and you do not want to type it again in each session.
 
-Open `~/.claude/CLAUDE.md` in your editor. If it is not there, make it with the lines below. If it is there, keep what you have and add them:
+Open `~/.claude/CLAUDE.md` in your editor. If you don't have one, on a Mac you can use TextEdit: in the shell, type `touch ~/.claude/CLAUDE.md`, which makes the file if it is not there, and then `open -e ~/.claude/CLAUDE.md`. If the file has lines already, keep them. Add these:
 
 ```
 # Core rules
