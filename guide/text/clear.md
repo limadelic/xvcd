@@ -79,7 +79,7 @@ In XVC, the Dude isn't a tool you prompt. It's the pair. A pair has opinions. A 
 
 ## The guide
 
-Part 1 has four chapters: Bootstrap, Bar, Rules and Abide. You make one dude in Chapter 1 and use the same one to the end. Do the chapters in order, in your own project, because each one uses what you made before.
+Part 1 has four chapters: Bootstrap, Bar, Rules and Abide. You make one dude in Chapter 1 and use the same one to the end. Do the chapters in order, in the folder that you make in Chapter 1, because each one uses what you made before.
 
 There are two places to type:
 
