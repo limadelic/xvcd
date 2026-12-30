@@ -140,7 +140,7 @@ git init
 git commit --allow-empty -m "first commit"
 ```
 
-The last line gives the repository its first commit. Then:
+The last line gives the repository its first commit. If git asks who you are, type the two `git config` lines that it shows, with your name and email, and run the last line again. Then:
 
 ```
 dude yolo
