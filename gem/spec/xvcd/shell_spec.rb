@@ -200,6 +200,35 @@ RSpec.describe Xvcd::Shell do
     expect(drain(box)).not_to include '777'
   end
 
+  def run(prompt, form = {})
+    reply = double('reply', done: nil, stream: nil)
+    prompt.call({ 'rows' => '24', 'cols' => '80' }.merge(form), nil, reply)
+  end
+
+  def shell_of(prompt) = prompt.instance_variable_get(:@shell)
+
+  def pid_of(prompt) = shell_of(prompt).instance_variable_get(:@pid)
+
+  it 'starts a new process on a run with fresh and ends the old one' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    first = shell_of(prompt)
+    old = pid_of(prompt)
+    run(prompt, 'fresh' => '')
+    started << shell_of(prompt)
+    expect(pid_of(prompt)).not_to eq old
+    expect(first.live?).to be false
+  end
+
+  it 'keeps the same process on a run with no fresh' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    started << shell_of(prompt)
+    old = pid_of(prompt)
+    run(prompt)
+    expect(pid_of(prompt)).to eq old
+  end
+
   def page(program)
     StandIns.program_in(ENV['HOME'], 'dude', program)
     prompt = Xvcd::Prompt.new

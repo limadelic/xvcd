@@ -15,7 +15,7 @@ module Xvcd
     end
 
     def call(form, io, reply)
-      box = attach(area(form), form.key?('living'))
+      box = attach(area(form), form.key?('living'), form.key?('fresh'))
       return reply.done unless box
 
       reply.stream { |out| pour(box, io, out) }
@@ -30,13 +30,21 @@ module Xvcd
 
     private
 
-    def attach(size, living = false)
-      @gate.synchronize do
-        raise Reject, 410 if @closed
-        return @shell&.attach if living
+    def attach(size, living = false, reset = false)
+      @gate.synchronize { choose(size, living, reset) }
+    end
 
-        @shell&.attach || fresh(size).attach
-      end
+    def choose(size, living, reset)
+      raise Reject, 410 if @closed
+      return renew(size).attach if reset
+      return @shell&.attach if living
+
+      @shell&.attach || fresh(size).attach
+    end
+
+    def renew(size)
+      @shell&.stop
+      fresh(size)
     end
 
     def fresh(size)

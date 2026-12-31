@@ -597,6 +597,222 @@ RSpec.describe 'the page script of the guide' do
       expect(sent.count('/here')).to eq(1)
     end
 
+    describe 'a shell that stays silent' do
+      def quiet(body)
+        script = [
+          dom, prelude({}, 'navigate', 200, '#one'), holding_runs,
+          page_with(report(body))
+        ].join("\n")
+        JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
+      end
+
+      def holding_runs
+        <<~JS
+          const realTimeout = globalThis.setTimeout;
+          globalThis.setTimeout = (done, ms, ...rest) => realTimeout(
+            done, ms === 10000 ? 400 : ms === 3000 ? 100 : ms, ...rest
+          );
+          const runs = [];
+          const terms = [];
+          class RecordTerm extends FakeTerm {
+            constructor() {
+              super();
+              this.wrote = [];
+              terms.push(this);
+            }
+            write(bytes) { this.wrote.push(new TextDecoder().decode(bytes)); }
+          }
+          globalThis.Terminal = RecordTerm;
+          globalThis.fetch = (path, init) => {
+            sent.push(path === '/run' ? `${path} ${init.body}` : path);
+            if (path !== '/run') {
+              return Promise.resolve({ status: 204, text: async () => '' });
+            }
+            return new Promise(resolve => {
+              const queue = [];
+              let wake = null;
+              const reader = {
+                read: () => (queue.length
+                  ? Promise.resolve(queue.shift())
+                  : new Promise(done => (wake = done))),
+                cancel: async () => {}
+              };
+              runs.push({
+                answer: status => resolve({
+                  status, body: { getReader: () => reader }, text: async () => ''
+                }),
+                push: chunk => {
+                  if (wake) wake(chunk);
+                  else queue.push(chunk);
+                  wake = null;
+                }
+              });
+            });
+          };
+        JS
+      end
+
+      def gives(n, status) = "runs[#{n}]?.answer(#{status});\n"
+
+      def prints(n, words)
+        "runs[#{n}]?.push({ value: bytesOf('#{words}') });\n"
+      end
+
+      def ends(n) = "runs[#{n}]?.push({ done: true });\n"
+
+      def click(line) = "{\n#{clicked(line)}}\n"
+
+      def past = "await wait(500);\n"
+
+      def lost
+        count('I lost the line to your machine. Start me again with xvcd.')
+      end
+
+      def wrote = "terms.map(term => term.wrote.join(''))"
+
+      def fresh(page) = page['runs'].map { |run| run[/fresh=1/] }
+
+      def after_reload(seed, body)
+        script = [
+          dom, prelude(seed, 'reload', 200, '#one'), holding_runs,
+          page_with(report(body))
+        ].join("\n")
+        JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
+      end
+
+      def throwing(line)
+        <<~JS
+          process.on('unhandledRejection', () => {});
+          {
+            const put = lineOf('#{line}');
+            const after = put.after.bind(put);
+            let thrown = false;
+            put.after = kid => {
+              if (thrown) return after(kid);
+              thrown = true;
+              throw new Error('stuck');
+            };
+            document.getElementById('log').append(put);
+            document.getElementById('shell').fire('click', {
+              target: { closest: sel => (sel === '[data-put]' ? put : null) },
+              stopPropagation() {}
+            });
+          }
+        JS
+      end
+
+      it 'says the lost line once when /run answers and prints nothing' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "return { lost: #{lost} };\n"
+        expect(quiet(body)).to eq('lost' => 1)
+      end
+
+      it 'opens a fresh shell on the next click after a lost one' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          click('dude cat') + pause + gives(1, 200) + pause +
+          "const shown = #{boxes};\n" + prints(1, 'hi') + pause +
+          "return { runs: sent.filter(p => p.startsWith('/run')), " \
+          "boxes: shown, lost: #{lost} };\n"
+        page = quiet(body)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+        expect(page.values_at('boxes', 'lost')).to eq([1, 0])
+      end
+
+      it 'takes the lost note away when a byte comes late' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + prints(0, 'late') + pause +
+          "return { before, lost: #{lost}, boxes: #{boxes}, " \
+          "wrote: #{wrote} };\n"
+        expect(quiet(body)).to eq(
+          'before' => 1, 'lost' => 0, 'boxes' => 1, 'wrote' => ['late']
+        )
+      end
+
+      it 'says the lost line when /run never answers, then sends fresh' do
+        body = click('dude ls') + pause + past +
+          "const before = #{lost};\n" + click('dude cat') + pause +
+          "return { before, runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = quiet(body)
+        expect(page['before']).to eq(1)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'shows the shell and drops the lost note when /run answers late' do
+        body = click('dude ls') + pause + past +
+          "const before = #{lost};\n" + gives(0, 200) + prints(0, 'late') +
+          pause +
+          "return { before, lost: #{lost}, boxes: #{boxes}, " \
+          "wrote: #{wrote} };\n"
+        expect(quiet(body)).to eq(
+          'before' => 1, 'lost' => 0, 'boxes' => 1, 'wrote' => ['late']
+        )
+      end
+
+      it 'keeps one box when the first /run answers after a second click' do
+        body = click('dude ls') + pause + past + click('dude cat') + pause +
+          gives(1, 200) + pause + gives(0, 200) + prints(0, 'first') + pause +
+          "return { boxes: #{boxes}, wrote: #{wrote} };\n"
+        page = quiet(body)
+        expect(page['boxes']).to eq(1)
+        expect(page['wrote'][1]).to eq('')
+      end
+
+      it 'keeps no lost note when a byte comes within the limit' do
+        body = click('dude ls') + pause + gives(0, 200) + prints(0, 'hi') +
+          pause + "return { lost: #{lost} };\n"
+        expect(quiet(body)).to eq('lost' => 0)
+      end
+
+      it 'says the lost line after a click throws, and sends the next put' do
+        body = click('dude ls') + pause + gives(0, 200) + prints(0, 'hi') +
+          pause + throwing('dude cat') + pause +
+          "const lost_now = #{lost};\n" \
+          "const puts = () => sent.filter(path => path === '/put').length;\n" \
+          "const before = puts();\n" +
+          click('dude top') + pause +
+          "return { lost: lost_now, more: puts() - before };\n"
+        expect(quiet(body)).to eq('lost' => 1, 'more' => 1)
+      end
+
+      it 'says the lost line after a reload with no click, then sends fresh' do
+        seen = click('dude ls') + pause + gives(0, 200) +
+          prints(0, 'hi') + pause
+        kept = quiet(seen + "return { kept };\n")['kept']
+        body = pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + click('dude top') + pause +
+          gives(1, 200) + pause +
+          "return { before, runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = after_reload(kept, body)
+        expect(page['before']).to eq(1)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'opens no shell for a late 410 of a shell that was replaced' do
+        hold = <<~JS
+          const holdFetch = globalThis.fetch;
+          let freePut = null;
+          globalThis.fetch = (path, init) => {
+            if (path !== '/put' || freePut) return holdFetch(path, init);
+            sent.push(path);
+            return new Promise(done => (freePut = () => done({ status: 410, text: async () => '' })));
+          };
+        JS
+        body = hold + click('dude ls') + pause + gives(0, 200) + pause +
+          click('dude cat') + pause + gives(1, 200) + pause +
+          "freePut();\n" + pause +
+          "return { runs: sent.filter(p => p.startsWith('/run')).length, " \
+          "boxes: #{boxes} };\n"
+        expect(quiet(body)).to eq('runs' => 2, 'boxes' => 1)
+      end
+
+      it 'says the lost line one time when the stream ends after it' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + ends(0) + pause +
+          "return { before, lost: #{lost}, boxes: #{boxes} };\n"
+        expect(quiet(body)).to eq('before' => 1, 'lost' => 1, 'boxes' => 0)
+      end
+    end
+
     def refusing
       <<~JS
         sent.length = 0;
