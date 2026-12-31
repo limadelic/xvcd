@@ -1,5 +1,6 @@
 require 'timeout'
 require 'tmpdir'
+require 'xvcd/prompt'
 require 'xvcd/shell'
 require_relative '../support/stand_ins'
 
@@ -197,5 +198,70 @@ RSpec.describe Xvcd::Shell do
     box = shell.attach
     shell.detach(box)
     expect(drain(box)).not_to include '777'
+  end
+
+  def page(program)
+    StandIns.program_in(ENV['HOME'], 'dude', program)
+    prompt = Xvcd::Prompt.new
+    shell = prompt.send(:fresh, [24, 80])
+    started << shell
+    [prompt, shell.attach]
+  end
+
+  def typed(prompt, line)
+    prompt.put('line' => line)
+    prompt.keys('keys' => "\r")
+  end
+
+  def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+
+  def marks(box, text, count)
+    Timeout.timeout(5) do
+      text << box.pop.to_s until text.scan('DUDE-UP').size >= count
+    end
+  end
+
+  def heard(box, text, word)
+    Timeout.timeout(5) { text << box.pop.to_s until text.include?(word) }
+  end
+
+  it 'puts again at once after a Ctrl-C when the program ends in 0.5 s' do
+    prompt, box = page(StandIns::DUDE_ENDING)
+    text = +''
+    typed(prompt, 'dude')
+    marks(box, text, 1)
+    prompt.keys('keys' => "\x03")
+    typed(prompt, 'dude')
+    marks(box, text, 2)
+    expect(text.scan('DUDE-UP').size).to eq 2
+  end
+
+  it 'refuses a put after a Ctrl-C while the program lives on' do
+    prompt, box = page(StandIns::DUDE_STUBBORN)
+    text = +''
+    typed(prompt, 'dude')
+    marks(box, text, 1)
+    prompt.keys('keys' => "\x03")
+    began = clock
+    expect { typed(prompt, 'echo PUT-LINE') }
+      .to raise_error(Xvcd::Reject) { |error| expect(error.status).to eq 409 }
+    expect(clock - began).to be < Xvcd::Foreground::START
+    expect(drain(box)).not_to include 'PUT-LINE'
+  end
+
+  it 'keeps keys at once after a Ctrl-C that a program ignores' do
+    prompt, box = page(StandIns::DUDE_READER)
+    text = +''
+    typed(prompt, 'dude')
+    marks(box, text, 1)
+    began = clock
+    prompt.keys('keys' => "\x03")
+    prompt.keys('keys' => "a\r")
+    heard(box, text, 'got=a')
+    prompt.keys('keys' => "\x03")
+    prompt.keys('keys' => "b\r")
+    heard(box, text, 'got=b')
+    expect(clock - began).to be < Xvcd::Foreground::SETTLE
+    expect(text.index('got=a')).to be < text.index('got=b')
   end
 end

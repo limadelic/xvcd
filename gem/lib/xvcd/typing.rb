@@ -4,13 +4,16 @@ require_relative 'reject'
 module Xvcd
   module Typing
     def keys(form)
-      live.type(form['keys'] || raise(Reject, 400))
+      shell = live
+      text = form['keys'] || raise(Reject, 400)
+      shell.interrupt if text.include?("\x03")
+      shell.type(text)
     end
 
     def put(form)
       text = Line.new(form['line']).text
       shell = live
-      shell.ready
+      shell.settle
       raise Reject.new(409, shell.program) if shell.busy?
 
       shell.type("\x15#{text}")
