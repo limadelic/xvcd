@@ -1020,7 +1020,6 @@ const shellNote = (box, words) => {
 };
 
 const PLAIN = 'Only plain ASCII, up to 500 characters.';
-const BUSY = 'One at a time, man.';
 const BUSY_LINE = {
   claude: 'Claude has the shell now. Leave Claude first, then click again.',
   program: 'A program has the shell now. Leave it first, then click again.'
@@ -1133,7 +1132,7 @@ function liveShell(send, log, lost, back) {
     note = Object.assign(document.createElement('p'), { className: 'say', textContent: words });
     spot.after(note);
   };
-  const busyWords = got => (got.text ? (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text) : BUSY);
+  const busyWords = got => (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text);
   const land = async (cur, job, got) => {
     if (got.status === 204) {
       if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
