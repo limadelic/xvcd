@@ -1,4 +1,5 @@
 require 'tmpdir'
+require_relative 'login'
 
 module StandIns
   ROOT = File.expand_path('../..', __dir__)
@@ -24,6 +25,24 @@ module StandIns
       echo "$*"
     fi
   SH
+  DUDE_ENDING = <<~'SH'
+    #!/bin/sh
+    trap 'sleep 0.5; exit 130' INT
+    echo DUDE-UP
+    while :; do sleep 1; done
+  SH
+  DUDE_STUBBORN = <<~'SH'
+    #!/bin/sh
+    trap '' INT
+    echo DUDE-UP
+    while :; do sleep 1; done
+  SH
+  DUDE_READER = <<~'SH'
+    #!/bin/sh
+    trap '' INT
+    echo DUDE-UP
+    while read line; do echo "got=$line"; done
+  SH
   STANDS = {
     'open' => OPEN, 'xdg-open' => OPEN, 'claude' => CLAUDE, 'dude' => DUDE
   }.freeze
@@ -47,6 +66,12 @@ module StandIns
 
   def self.named(folder, name)
     File.write(File.join(folder, 'named'), "#{name}\n")
+  end
+
+  def self.program_in(home, name, body)
+    stand_in(home, name, body)
+    File.write(File.join(home, '.profile'), "PATH=#{home}:$PATH\n")
+    Login.check(home, name)
   end
 
   def self.open_in(folder)

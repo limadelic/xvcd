@@ -2,8 +2,19 @@ module Xvcd
   module Foreground
     QUIET = 0.1
     START = 5
+    SETTLE = 2
 
     def busy? = foreground != @pid
+
+    def interrupt = @interrupted = now
+
+    def settle
+      ready
+      return unless @interrupted
+
+      limit = @interrupted + SETTLE
+      sleep Run::STEP until quiet? || now > limit || @ending
+    end
 
     def program = fore_claude? ? 'claude' : 'program'
 
