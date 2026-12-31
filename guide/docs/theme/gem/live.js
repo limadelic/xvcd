@@ -164,19 +164,26 @@ function liveShell(send, log, lost, back) {
     spot.after(note);
   };
   const busyWords = got => (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text);
+  const reveal = (cur, job) => {
+    keepBox(job.line);
+    cur.term.focus();
+    cur.wire.show();
+  };
   const land = async (cur, job, got) => {
     if (got.status === 204) {
       if (cur.box.previousElementSibling !== job.spot) move(cur, job.spot);
-      keepBox(job.line);
-      cur.term.focus();
-      cur.wire.show();
+      reveal(cur, job);
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
-    } else if (got.status === 409) noteAt(job.spot, busyWords(got));
-    else if (got.status === 400) noteAt(job.spot, PLAIN);
+    } else if (got.status === 409) {
+      noteAt(job.spot, busyWords(got));
+      note.after(cur.box);
+      reveal(cur, job);
+    } else if (got.status === 400) noteAt(job.spot, PLAIN);
     else fail(cur);
   };
   const deliver = async (job, cur, again) => {
     const got = await putLine(job.line);
+    if (got.status !== 410 && now !== cur) return;
     if (got.status !== 410) return land(cur, job, got);
     if (again) return fail(cur);
     shut(cur);

@@ -443,6 +443,12 @@ RSpec.describe 'the page script of the guide' do
       JS
     end
 
+    def on(name)
+      <<~JS
+        document.getElementById('shell').fire('click', { target: { closest: sel => (sel === '[data-put]' ? #{name} : null) }, stopPropagation() {} });
+      JS
+    end
+
     def broken
       <<~JS
         #{pause}breakRead?.(new TypeError('stream broke'));
@@ -589,6 +595,192 @@ RSpec.describe 'the page script of the guide' do
       check = "#{pause}return { sent };"
       sent = visit(first['kept'], check, nav: 'reload')['sent']
       expect(sent.count('/here')).to eq(1)
+    end
+
+    describe 'a refused click on the live box' do
+      def prelude(seed, nav, answer, hash)
+        super(seed, nav, answer, hash) + <<~JS
+          class ShownTerm extends FakeTerm {
+            constructor() {
+              super();
+              this.buffer.active = { baseY: 0, cursorY: 23, viewportY: 0 };
+              this.buffer.normal = { length: 2, getLine: n => ({ isWrapped: false, translateToString: () => ['out', '$ '][n] }) };
+            }
+            clear() { globalThis.cleared = (globalThis.cleared ?? 0) + 1; }
+            dispose() { this.dead = true; }
+            focus() { if (this.dead) throw new Error('disposed'); super.focus(); }
+            open(box) {
+              this.area = new Element('textarea');
+              this.grid = Object.assign(new Element('div'), { className: 'xterm-screen', rect: { top: 900, height: 768 } });
+              box.append(this.area, this.grid);
+            }
+          }
+          globalThis.Terminal = ShownTerm;
+          Element.prototype.before = function (node) { document.getElementById('log').append(node); };
+          Object.defineProperty(Element.prototype, 'previousElementSibling', { get() { return this.parent?.children[this.parent.children.indexOf(this) - 1] ?? null; } });
+          document.getElementById('screen').rect = { top: 300, bottom: 866, height: 566 };
+        JS
+      end
+
+      def refusing
+        <<~JS
+          sent.length = 0;
+          const sendNow = globalThis.fetch;
+          globalThis.fetch = async (path, init) => {
+            if (path !== '/put') return sendNow(path, init);
+            sent.push(path);
+            return { status: 409, text: async () => 'program' };
+          };
+        JS
+      end
+
+      def by_hand
+        <<~JS
+          const wake = {};
+          reader.read = () => (feed.length ? Promise.resolve(feed.shift()) : new Promise(done => (wake.done = done)));
+        JS
+      end
+
+      def holding(status, later = status)
+        <<~JS
+          let release = null;
+          const gate = new Promise(done => (release = done));
+          const sendNow = globalThis.fetch;
+          let answers = 0;
+          globalThis.fetch = async (path, init) => {
+            if (path !== '/put') return sendNow(path, init);
+            sent.push(path);
+            answers += 1;
+            if (answers === 1) await gate;
+            return { status: answers === 1 ? #{status} : #{later}, text: async () => 'program' };
+          };
+        JS
+      end
+
+      def shell_ends
+        <<~'JS'
+          feed.push({ done: true });
+          wake.done({ value: bytesOf('\x1b]777;exit=0\x07') });
+        JS
+      end
+
+      def counting
+        <<~'JS'
+          const shells = () => document.getElementById('log').querySelectorAll('.live_shell').length;
+          const runs = () => sent.filter(path => path.startsWith('/run')).length;
+          const puts = () => sent.filter(path => path === '/put').length;
+        JS
+      end
+
+      def ends_before(status)
+        by_hand + counting + opened('dude ls') + pause + holding(status) + gone
+      end
+
+      def gone
+        "{\n#{clicked('dude cat')}}\nawait wait(20);\n#{shell_ends}#{pause}" \
+          "release();\n#{pause}" + state
+      end
+
+      def reopened
+        by_hand + counting + opened('dude ls') + pause + holding(410, 204) +
+          "{\n#{clicked('dude cat')}}\nawait wait(20);\n#{shell_ends}#{pause}" \
+            "release();\nawait wait(3500);\n" + found
+      end
+
+      def found
+        "const box = kept.dude_box ? JSON.parse(kept.dude_box) : null;\n" \
+          "const kept_line = box?.line ?? null;\n" \
+          "const counts = { shells: shells(), runs: runs(), puts: puts() };\n" \
+          "return { ...counts, kept_line };\n"
+      end
+
+      def state
+        "const kept_box = kept.dude_box !== undefined;\n" \
+          "const ended = { shells: shells(), kept: kept_box };\n" \
+          "{\n#{clicked('dude top')}}\nawait wait(3500);\n" \
+          "const again = { shells: shells(), runs: runs(), puts: puts() };\n" \
+          "return { ended, again };\n"
+      end
+
+      def scene
+        <<~JS
+          const log = document.getElementById('log');
+          const box = log.querySelectorAll('.live_shell')[0];
+          const kids = log.children;
+          const note = kids.find(kid => kid.textContent?.startsWith('A program'));
+          const place = kid => (kid === note ? 'note' : kid?.dataset?.put);
+          return {
+            boxes: log.querySelectorAll('.live_shell').length,
+            after: place(kids[kids.indexOf(box) - 1]),
+            before: place(kids[kids.indexOf(box) - 2]),
+            shown: document.getElementById('screen').scrollTop > 0,
+            typed: box.contains(document.activeElement),
+            notes: kids.filter(kid => kid.textContent?.startsWith('A program')).length,
+            keys: sent.filter(path => path === '/keys').length,
+            tapes: log.querySelectorAll('.tape').length,
+            cleared: globalThis.cleared ?? 0
+          };
+        JS
+      end
+
+      let(:landed) do
+        {
+          'boxes' => 1, 'after' => 'note', 'before' => 'dude cat',
+          'shown' => true,
+          'typed' => true, 'notes' => 1, 'keys' => 0, 'tapes' => 0,
+          'cleared' => 0
+        }
+      end
+
+      it 'after a reload puts the box at the clicked line and focuses it' do
+        check = "#{refusing}#{clicked('dude cat')}await wait(3500);\n#{scene}"
+        expect(reloaded(opened('dude ls'), check)).to eq(landed)
+      end
+
+      it 'with no reload puts the box at the clicked line and focuses it' do
+        body = opened('dude ls') + pause + refusing +
+          clicked('dude cat') + pause + scene
+        expect(visit({}, body)).to eq(landed)
+      end
+
+      it 'keeps one note and moves the box on a second refused click' do
+        body = opened('dude ls') + pause + refusing +
+          "{\n#{clicked('dude cat')}}\n" + pause +
+          "{\n#{clicked('dude top')}}\n" + pause + scene
+        expect(visit({}, body)).to eq(landed.merge('before' => 'dude top'))
+      end
+
+      it 'puts the box back after the line when the same line gets 204' do
+        body = opened('dude ls') + pause + holding(409, 204) +
+          "const line = lineOf('dude cat');\n" \
+          "document.getElementById('log').append(line);\n" +
+          "{\n#{on('line')}}\n" + "release();\n" + pause +
+          "{\n#{on('line')}}\n" + pause + scene
+        expect(visit({}, body)).to include(
+          'boxes' => 1, 'after' => 'dude cat', 'notes' => 0,
+          'tapes' => 0, 'cleared' => 0
+        )
+      end
+
+      it 'drops the box when the shell ends before a 409 answer' do
+        expect(visit({}, ends_before(409))).to eq(
+          'ended' => { 'shells' => 0, 'kept' => false },
+          'again' => { 'shells' => 1, 'runs' => 2, 'puts' => 3 }
+        )
+      end
+
+      it 'runs the line in a new shell when the shell ends before a 410' do
+        expect(visit({}, reopened)).to eq(
+          'shells' => 1, 'runs' => 2, 'puts' => 3, 'kept_line' => 'dude cat'
+        )
+      end
+
+      it 'drops the box when the shell ends before a 204 answer' do
+        expect(visit({}, ends_before(204))).to eq(
+          'ended' => { 'shells' => 0, 'kept' => false },
+          'again' => { 'shells' => 1, 'runs' => 2, 'puts' => 3 }
+        )
+      end
     end
   end
 
