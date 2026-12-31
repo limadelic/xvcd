@@ -4,6 +4,10 @@ Given('I run xvcd and open the page') { open_page }
 
 Given('the reader has a shell open') { @shell = @client.open_shell }
 
+Given('the reader has a dude named {string}') do |name|
+  StandIns.named(@stand, name)
+end
+
 When('I run xvcd') { start }
 
 When('the page clicks {string}') { |line| @reply = @client.put(line) }
