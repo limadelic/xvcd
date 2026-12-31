@@ -603,10 +603,13 @@ RSpec.describe 'the page script of the guide' do
           class ShownTerm extends FakeTerm {
             constructor() {
               super();
+              const lines = ['out', '$ '];
+              this.lines = lines;
+              globalThis.shown = this;
               this.buffer.active = { baseY: 0, cursorY: 23, viewportY: 0 };
-              this.buffer.normal = { length: 2, getLine: n => ({ isWrapped: false, translateToString: () => ['out', '$ '][n] }) };
+              this.buffer.normal = { get length() { return lines.length; }, getLine: n => ({ isWrapped: false, translateToString: () => lines[n] }) };
             }
-            clear() { globalThis.cleared = (globalThis.cleared ?? 0) + 1; }
+            clear() { globalThis.cleared = (globalThis.cleared ?? 0) + 1; this.lines.splice(0, this.lines.length - 1); }
             dispose() { this.dead = true; }
             focus() { if (this.dead) throw new Error('disposed'); super.focus(); }
             open(box) {
@@ -630,6 +633,18 @@ RSpec.describe 'the page script of the guide' do
             if (path !== '/put') return sendNow(path, init);
             sent.push(path);
             return { status: 409, text: async () => 'program' };
+          };
+        JS
+      end
+
+      def answering(*codes)
+        <<~JS
+          const sendNow = globalThis.fetch;
+          const codes = #{codes.to_json};
+          globalThis.fetch = async (path, init) => {
+            if (path !== '/put') return sendNow(path, init);
+            sent.push(path);
+            return { status: codes.shift(), text: async () => 'program' };
           };
         JS
       end
@@ -779,6 +794,29 @@ RSpec.describe 'the page script of the guide' do
         expect(visit({}, ends_before(204))).to eq(
           'ended' => { 'shells' => 0, 'kept' => false },
           'again' => { 'shells' => 1, 'runs' => 2, 'puts' => 3 }
+        )
+      end
+
+      it 'moves the box with no old text left once the program ends' do
+        check = <<~JS
+          const log = document.getElementById('log');
+          const box = log.querySelectorAll('.live_shell')[0];
+          const kids = log.children;
+          const tapes = [...log.querySelectorAll('.tape')].map(tape => tape.textContent).join('');
+          return {
+            boxes: log.querySelectorAll('.live_shell').length,
+            after: kids[kids.indexOf(box) - 1]?.dataset.put,
+            tapes: log.querySelectorAll('.tape').length,
+            tape: tapes.split('out').length - 1,
+            box: globalThis.shown.lines.join('').split('out').length - 1
+          };
+        JS
+        body = opened('dude ls') + pause + answering(409, 204) +
+          "{\n#{clicked('dude cat')}}\n" + pause +
+          "{\n#{clicked('dude top')}}\n" + pause + check
+        expect(visit({}, body)).to eq(
+          'boxes' => 1, 'after' => 'dude top', 'tapes' => 1,
+          'tape' => 1, 'box' => 0
         )
       end
     end
