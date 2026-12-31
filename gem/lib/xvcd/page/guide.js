@@ -867,7 +867,7 @@ function termWire(post, { term, size, box }, lost) {
     finger.close();
     term.dispose();
   };
-  return { keys, fit, close, show: row.key };
+  return { keys, fit, close, show: row.show };
 }
 
 const ROW_GAP = 8;
@@ -886,17 +886,41 @@ function rowShift(term, box, screen) {
   return low > 0 ? low : 0;
 }
 
+function fits(box, view) {
+  return box.getBoundingClientRect().height <= view.getBoundingClientRect().height;
+}
+
+function wholeShift(box, spot, view) {
+  const frame = view.getBoundingClientRect();
+  if (!frame.height) return 0;
+  const shell = box.getBoundingClientRect();
+  const line = spot.getBoundingClientRect();
+  const head = shell.bottom - line.top <= frame.height ? line.top : shell.top;
+  if (head < frame.top) return head - frame.top;
+  return Math.max(0, shell.bottom - frame.bottom);
+}
+
 function rowFollow(term, box) {
   const screen = document.getElementById('screen');
   let away = false;
   let moved = false;
+  const along = () => {
+    const shift = rowShift(term, box, screen);
+    return shift && fits(box, screen) ? wholeShift(box, box, screen) : shift;
+  };
   const pull = () => {
-    if (!away && box.contains(document.activeElement)) screen.scrollTop += rowShift(term, box, screen);
+    if (!away && box.contains(document.activeElement)) screen.scrollTop += along();
   };
   const key = () => {
     away = false;
     moved = false;
-    screen.scrollTop += rowShift(term, box, screen);
+    screen.scrollTop += along();
+  };
+  const show = spot => {
+    away = false;
+    moved = false;
+    const view = box.closest('.text') ?? screen;
+    view.scrollTop += fits(box, view) ? wholeShift(box, spot, view) : rowShift(term, box, view);
   };
   const wheel = () => {
     moved = true;
@@ -912,7 +936,7 @@ function rowFollow(term, box) {
     screen.removeEventListener('touchmove', wheel);
     screen.removeEventListener('scroll', scroll);
   };
-  return { pull, key, close };
+  return { pull, key, show, close };
 }
 function fingerRoom(term, down) {
   const { viewportY, baseY } = term.buffer.active;
@@ -1136,7 +1160,7 @@ function liveShell(send, log, lost, back) {
   const reveal = (cur, job) => {
     keepBox(job.line);
     cur.term.focus();
-    cur.wire.show();
+    cur.wire.show(job.spot);
   };
   const land = async (cur, job, got) => {
     if (got.status === 204) {
@@ -1177,7 +1201,10 @@ function liveShell(send, log, lost, back) {
       keepBox(job.line);
       reader = res.body.getReader();
       cur.wire = termWire(post, view, lose);
-      if (!job.back) view.term.focus();
+      if (!job.back) {
+        view.term.focus();
+        cur.wire.show(job.spot);
+      }
       const ready = settle();
       let closed = false;
       termPour(reader, bytes => {

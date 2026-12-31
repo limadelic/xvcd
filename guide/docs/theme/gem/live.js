@@ -167,7 +167,7 @@ function liveShell(send, log, lost, back) {
   const reveal = (cur, job) => {
     keepBox(job.line);
     cur.term.focus();
-    cur.wire.show();
+    cur.wire.show(job.spot);
   };
   const land = async (cur, job, got) => {
     if (got.status === 204) {
@@ -208,7 +208,10 @@ function liveShell(send, log, lost, back) {
       keepBox(job.line);
       reader = res.body.getReader();
       cur.wire = termWire(post, view, lose);
-      if (!job.back) view.term.focus();
+      if (!job.back) {
+        view.term.focus();
+        cur.wire.show(job.spot);
+      }
       const ready = settle();
       let closed = false;
       termPour(reader, bytes => {

@@ -597,6 +597,18 @@ RSpec.describe 'the page script of the guide' do
       expect(sent.count('/here')).to eq(1)
     end
 
+    def refusing
+      <<~JS
+        sent.length = 0;
+        const sendNow = globalThis.fetch;
+        globalThis.fetch = async (path, init) => {
+          if (path !== '/put') return sendNow(path, init);
+          sent.push(path);
+          return { status: 409, text: async () => 'program' };
+        };
+      JS
+    end
+
     describe 'a refused click on the live box' do
       def prelude(seed, nav, answer, hash)
         super(seed, nav, answer, hash) + <<~JS
@@ -616,24 +628,15 @@ RSpec.describe 'the page script of the guide' do
               this.area = new Element('textarea');
               this.grid = Object.assign(new Element('div'), { className: 'xterm-screen', rect: { top: 900, height: 768 } });
               box.append(this.area, this.grid);
+              box.getBoundingClientRect = () => ({ top: 900, bottom: 1100, height: 200 });
             }
           }
           globalThis.Terminal = ShownTerm;
           Element.prototype.before = function (node) { document.getElementById('log').append(node); };
           Object.defineProperty(Element.prototype, 'previousElementSibling', { get() { return this.parent?.children[this.parent.children.indexOf(this) - 1] ?? null; } });
           document.getElementById('screen').rect = { top: 300, bottom: 866, height: 566 };
-        JS
-      end
-
-      def refusing
-        <<~JS
-          sent.length = 0;
-          const sendNow = globalThis.fetch;
-          globalThis.fetch = async (path, init) => {
-            if (path !== '/put') return sendNow(path, init);
-            sent.push(path);
-            return { status: 409, text: async () => 'program' };
-          };
+          let scrolled = 0;
+          Object.defineProperty(document.getElementById('screen'), 'scrollTop', { get: () => scrolled, set: v => { scrolled = Math.max(0, v); } });
         JS
       end
 
@@ -820,6 +823,141 @@ RSpec.describe 'the page script of the guide' do
         )
       end
     end
+
+    shared_context 'shell in view helpers' do
+      def prelude(seed, nav, answer, hash)
+        super(seed, nav, answer, hash) + <<~JS
+          globalThis.boxAt = [70, 120];
+          const view = #{scroller};
+          #{text_names}
+          let scrollAt = 0;
+          let cursorAt = 23;
+          Object.defineProperty(view, 'scrollTop', { get: () => scrollAt, set: v => { scrollAt = Math.max(0, v); } });
+          view.clientHeight = 100;
+          const band = (top, bottom) => ({ top: top - view.scrollTop, bottom: bottom - view.scrollTop, height: bottom - top });
+          view.getBoundingClientRect = () => ({ top: 0, bottom: 100, height: 100 });
+          class Placed extends FakeTerm {
+            open(box) {
+              super.open(box);
+              this.buffer.active = { baseY: 0, cursorY: cursorAt, viewportY: 0 };
+              this.grid = Object.assign(new Element('div'), { className: 'xterm-screen' });
+              box.append(this.grid);
+              box.getBoundingClientRect = () => band(...boxAt);
+              this.grid.getBoundingClientRect = () => band(...boxAt);
+              globalThis.placed = this;
+            }
+            onRender(run) { this.render = run; }
+          }
+          globalThis.Terminal = Placed;
+        JS
+      end
+
+      def first = "feed.push({ value: bytesOf('hi') });\n"
+
+      def cursor(row) = "cursorAt = #{row};\n"
+
+      def tap(line, top)
+        <<~JS
+          {
+            const put = lineOf('#{line}');
+            put.getBoundingClientRect = () => band(#{top}, #{top + 10});
+            view.append(put);
+            document.getElementById('shell').fire('click', { target: { closest: sel => (sel === '[data-put]' ? put : null) }, stopPropagation() {} });
+          }
+        JS
+      end
+
+      def boxed(top, bottom) = "boxAt = [#{top}, #{bottom}];\n"
+
+      def scrolled = "await wait(300);\nreturn { top: view.scrollTop };\n"
+    end
+
+    shared_examples 'the shell in view' do
+      it 'scrolls the smallest amount to show the shell after a first click' do
+        body = cursor(2) + look + first + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'scrolls the same after a move on 204' do
+        body = cursor(2) + look + first + boxed(10, 60) +
+          tap('dude ls', 0) + pause +
+          boxed(70, 120) + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'scrolls the same after a refused click on 409' do
+        body = cursor(2) + look + first + boxed(10, 60) +
+          tap('dude ls', 0) + pause +
+          refusing + boxed(70, 120) + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'does not scroll when the shell is in view' do
+        body = look + first + boxed(30, 80) + tap('dude cat', 20) +
+          pause + scrolled
+        expect(visit({}, body)).to eq('top' => 0)
+      end
+
+      it 'brings the row of the cursor into view when the shell is too high' do
+        body = look + first + boxed(70, 220) + tap('dude cat', 60) +
+          pause + scrolled
+        expect(visit({}, body)).to eq('top' => 128)
+      end
+
+      it 'does not scroll when a reload brings the shell back' do
+        before = look + first + tap('dude cat', 60) + pause
+        check = look + <<~JS
+          await wait(300);
+          const boxes = [view, document.getElementById('log')].reduce((all, el) => all + el.querySelectorAll('.live_shell').length, 0);
+          return { boxes, top: view.scrollTop };
+        JS
+        expect(reloaded(before, check)).to eq('boxes' => 1, 'top' => 0)
+      end
+    end
+
+    describe 'the shell in view in light' do
+      include_context 'shell in view helpers'
+
+      let(:look) { light }
+
+      def scroller = "document.querySelectorAll('#book > .page[id] > .text')[0]"
+
+      def text_names
+        <<~JS
+          view.names.add('text');
+          Element.prototype.closest = function (sel) {
+            for (let el = this; el; el = el.parent) if (sel === '.text' && el.names.has('text')) return el;
+            return null;
+          };
+        JS
+      end
+
+      it_behaves_like 'the shell in view'
+    end
+
+    describe 'the shell in view in Matrix' do
+      include_context 'shell in view helpers'
+
+      let(:look) { matrix }
+
+      def scroller = "document.getElementById('screen')"
+
+      def text_names = ''
+
+      it_behaves_like 'the shell in view'
+
+      it 'keeps a shell that fits whole in view when the terminal draws' do
+        body = look + first + boxed(70, 120) + tap('dude cat', 60) + pause +
+          "placed.render();\n" + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'brings the whole shell into view on a draw with the shell out' do
+        body = look + first + boxed(70, 120) + tap('dude cat', 60) + pause +
+          "view.scrollTop = 0;\nplaced.render();\n" + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+    end
   end
 
   def frame
@@ -840,7 +978,8 @@ RSpec.describe 'the page script of the guide' do
           attachCustomKeyEventHandler() {}
           open(box) {
             this.area = new Element('textarea');
-            this.grid = Object.assign(new Element('div'), { className: 'xterm-screen' });
+            this.grid = Object.assign(new Element('div'), { className: 'xterm-screen', rect: { top: 100, height: 768 } });
+            box.getBoundingClientRect = () => this.grid.getBoundingClientRect();
             box.append(this.area, this.grid);
           }
           write() {}
