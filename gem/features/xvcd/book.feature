@@ -12,19 +12,21 @@ Feature: The book opens in the browser beside a real shell
     And xvcd ends with exit 1
 
   Scenario: A clicked line stands at the prompt and does not run by itself
-    Given I run xvcd and open the page
+    Given the reader has a dude named "donny"
+    And I run xvcd and open the page
     And the reader has a shell open
-    When the page clicks "echo clicked-$((1+1))"
-    Then the shell shows "echo clicked-$((1+1))"
-    When the reader clears the line and types "echo sentinel-$((1+1))" and presses Enter
-    Then the shell shows "sentinel-2" and never "clicked-2"
+    When the page clicks "dude ls"
+    Then the shell shows "dude ls"
+    When the reader clears the line and types "dude version" and presses Enter
+    Then the shell shows "0.2.7" and never "donny"
 
   Scenario: The reader's Enter runs the clicked line
-    Given I run xvcd and open the page
+    Given the reader has a dude named "donny"
+    And I run xvcd and open the page
     And the reader has a shell open
-    When the page clicks "echo clicked-$((1+1))"
+    When the page clicks "dude ls"
     And the reader presses Enter
-    Then the shell shows "clicked-2"
+    Then the shell shows "donny"
 
   Scenario: A click while Claude has the shell says so
     Given I run xvcd and open the page

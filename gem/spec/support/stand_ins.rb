@@ -14,7 +14,15 @@ module StandIns
   SH
   DUDE = <<~'SH'
     #!/bin/sh
-    echo "$*"
+    d="$(dirname "$0")"
+    if [ -f "$d/named" ]; then
+      case "$1" in
+        ls) cat "$d/named" ;;
+        version) echo 0.2.7 ;;
+      esac
+    else
+      echo "$*"
+    fi
   SH
   STANDS = {
     'open' => OPEN, 'xdg-open' => OPEN, 'claude' => CLAUDE, 'dude' => DUDE
@@ -35,6 +43,10 @@ module StandIns
     File.write(file, body)
     File.chmod(0o755, file)
     file
+  end
+
+  def self.named(folder, name)
+    File.write(File.join(folder, 'named'), "#{name}\n")
   end
 
   def self.open_in(folder)
