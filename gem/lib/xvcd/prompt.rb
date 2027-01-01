@@ -31,19 +31,24 @@ module Xvcd
     private
 
     def attach(size, living = false, reset = false)
-      @gate.synchronize { choose(size, living, reset) }
+      @gate.synchronize do
+        raise Reject, 410 if @closed
+
+        choose(size, living, reset)
+      end
     end
 
     def choose(size, living, reset)
-      raise Reject, 410 if @closed
-      return renew(size).attach if reset
+      return renew(size).attach if reset && unused?
       return @shell&.attach if living
 
       @shell&.attach || fresh(size).attach
     end
 
+    def unused? = !@shell || @shell.unused?
+
     def renew(size)
-      @shell&.stop
+      @shell&.end_now
       fresh(size)
     end
 

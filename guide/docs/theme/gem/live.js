@@ -184,6 +184,7 @@ function liveShell(send, log, lost, back) {
       reveal(cur, job);
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
     } else if (got.status === 409) {
+      heard(cur);
       noteAt(job.spot, busyWords(got));
       note.after(cur.box);
       reveal(cur, job);

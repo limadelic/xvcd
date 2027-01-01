@@ -1,4 +1,5 @@
 require_relative 'box'
+require_relative 'ending'
 require_relative 'feed'
 require_relative 'foreground'
 require_relative 'replay'
@@ -6,6 +7,7 @@ require_relative 'run'
 
 module Xvcd
   class Shell < Run
+    include Ending
     include Feed
     include Foreground
     include Replay
@@ -106,13 +108,6 @@ module Xvcd
 
     def close_if(since)
       @ending = true if @quiet == since
-    end
-
-    def ttys
-      tty = `ps -o tty= -p #{@pid}`.strip
-      return [] if tty.empty? || tty == '?'
-
-      `ps -t #{tty} -o pid=`.split.map(&:to_i)
     end
 
     def kill_left(pids)

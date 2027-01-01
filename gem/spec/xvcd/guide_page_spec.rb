@@ -44,7 +44,8 @@ RSpec.describe 'the page script of the guide' do
       (async () => {
         await new Promise(done => setTimeout(done, 0));
         #{body}
-      })().then(out => console.log(JSON.stringify(out)));
+      })().then(out => process.stdout.write(JSON.stringify(out) + '\\n',
+        () => process.exit(0)));
     JS
   end
 
@@ -660,6 +661,19 @@ RSpec.describe 'the page script of the guide' do
 
       def ends(n) = "runs[#{n}]?.push({ done: true });\n"
 
+      def refused(status, words)
+        <<~JS
+          const holdPut = globalThis.fetch;
+          globalThis.fetch = (path, init) => {
+            if (path !== '/put') return holdPut(path, init);
+            sent.push(path);
+            return Promise.resolve({ status: #{status}, text: async () => '#{words}' });
+          };
+        JS
+      end
+
+      def busy = count('A program has the shell now.')
+
       def click(line) = "{\n#{clicked(line)}}\n"
 
       def past = "await wait(500);\n"
@@ -810,6 +824,32 @@ RSpec.describe 'the page script of the guide' do
           "const before = #{lost};\n" + ends(0) + pause +
           "return { before, lost: #{lost}, boxes: #{boxes} };\n"
         expect(quiet(body)).to eq('before' => 1, 'lost' => 1, 'boxes' => 0)
+      end
+
+      it 'shows one busy note, no lost note, when /put refuses at the limit' do
+        runs = "sent.filter(p => p.startsWith('/run')).length"
+        body = refused(409, 'program') + click('dude ls') + pause +
+          gives(0, 200) + past + "const sentRuns = #{runs};\n" +
+          click('dude cat') + pause +
+          "return { busy: #{busy}, lost: #{lost}, boxes: #{boxes}, " \
+          "more: #{runs} - sentRuns, " \
+          "puts: sent.filter(p => p === '/put').length };\n"
+        expect(quiet(body)).to eq(
+          'busy' => 1, 'lost' => 0, 'boxes' => 1, 'more' => 0, 'puts' => 2
+        )
+      end
+
+      it 'shows the busy note with the old shell after a fresh /run' do
+        body = refused(409, 'program') + click('dude ls') + pause + past +
+          "const before = #{lost};\n" + click('dude cat') + pause +
+          gives(1, 200) + prints(1, 'old') + pause +
+          "return { before, busy: #{busy}, lost: #{lost}, boxes: #{boxes}, " \
+          "runs: sent.filter(p => p.startsWith('/run')), wrote: #{wrote} };\n"
+        page = quiet(body)
+        expect(page.values_at('before', 'busy', 'lost', 'boxes'))
+          .to eq([1, 1, 0, 1])
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+        expect(page['wrote'].last).to eq('old')
       end
     end
 
