@@ -290,6 +290,67 @@ RSpec.describe Xvcd::Shell do
     expect(pid_of(prompt)).not_to eq old
   end
 
+  it 'holds a put to a mute shell until a fresh run ends it with 410' do
+    stub_const('Xvcd::Foreground::START', 0.2)
+    mute_shell
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    started << shell_of(prompt)
+    put = Thread.new { prompt.put('line' => 'mkdir demo') }
+    put.report_on_exception = false
+    expect(put.join(1)).to be_nil
+    expect(shell_of(prompt).instance_variable_get(:@text)).to be_empty
+    old = pid_of(prompt)
+    run(prompt, 'fresh' => '')
+    started << shell_of(prompt)
+    expect(pid_of(prompt)).not_to eq old
+    expect { put.value }
+      .to raise_error(Xvcd::Reject) { |error| expect(error.status).to eq 410 }
+  end
+
+  it 'types a put once a silent shell starts its prompt' do
+    stub_const('Xvcd::Foreground::START', 0.2)
+    mute_shell("#!/bin/sh\nsleep 1\nexec /bin/sh -i\n")
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    shell = shell_of(prompt)
+    started << shell
+    Thread.new { prompt.put('line' => 'mkdir demo') }.join(5)
+    box = shell.attach
+    text = +''
+    heard(box, text, '$ ')
+    heard(box, text, 'mkdir demo')
+    text << drain(box)
+    expect(text.scan('mkdir demo').size).to eq 1
+    expect(text.index('mkdir demo')).to be > text.index('$ ')
+  end
+
+  it 'refuses a put with 409 when a silent shell holds the terminal' do
+    stub_const('Xvcd::Foreground::START', 0.2)
+    mute_shell("#!/bin/sh\nset -m\nsleep 600\n")
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    shell = shell_of(prompt)
+    started << shell
+    Timeout.timeout(5) { sleep 0.05 until shell.busy? }
+    began = clock
+    expect { prompt.put('line' => 'echo C') }
+      .to raise_error(Xvcd::Reject) { |error| expect(error.status).to eq 409 }
+    expect(clock - began).to be < 1
+  end
+
+  it 'refuses a put with 410 when a silent shell ends during the wait' do
+    stub_const('Xvcd::Foreground::START', 0.2)
+    mute_shell("#!/bin/sh\nsleep 0.5\nexit 0\n")
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    started << shell_of(prompt)
+    put = Thread.new { prompt.put('line' => 'echo D') }
+    put.report_on_exception = false
+    expect { Timeout.timeout(5) { put.value } }
+      .to raise_error(Xvcd::Reject) { |error| expect(error.status).to eq 410 }
+  end
+
   def page(program)
     StandIns.program_in(ENV['HOME'], 'dude', program)
     prompt = Xvcd::Prompt.new

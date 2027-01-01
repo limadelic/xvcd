@@ -1099,6 +1099,7 @@ function liveShell(send, log, lost, back) {
   const heard = cur => {
     clearTimeout(cur.clock);
     cur.silent = false;
+    cur.lagged = new Promise(() => {});
     if (note === cur.lag) hush();
   };
   const leave = cur => {
@@ -1235,16 +1236,16 @@ function liveShell(send, log, lost, back) {
   const open = (job, again = false, fresh = false) => {
     const box = Object.assign(document.createElement('div'), { className: 'live_shell' });
     job.spot.after(box);
-    const cur = { box, term: null, wire: null, reader: null, lag: null, silent: false, clock: null };
+    const cur = { box, term: null, wire: null, reader: null, lag: null, silent: false, clock: null, lagged: null };
     now = cur;
-    const lagged = new Promise(free => {
+    cur.lagged = new Promise(free => {
       cur.clock = setTimeout(() => {
         cur.silent = true;
-        if (!last || job === last) cur.lag = noteAt(job.spot, lost);
+        cur.lag = noteAt((last || job).spot, lost);
         free();
       }, SILENT);
     });
-    return Promise.race([lagged, run(cur, job, again, fresh)]);
+    return Promise.race([cur.lagged, run(cur, job, again, fresh)]);
   };
   const go = async job => {
     if (job !== last) return;
@@ -1254,7 +1255,7 @@ function liveShell(send, log, lost, back) {
       quit(cur);
       return open(job, false, true);
     }
-    return deliver(job, cur, false);
+    return Promise.race([cur.lagged, deliver(job, cur, false)]);
   };
   const at = (spot, line, press = false) => {
     hush();
