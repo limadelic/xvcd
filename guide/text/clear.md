@@ -345,7 +345,7 @@ dude bar
 dude bar brain
 ```
 
-If the dude has not shown a bar yet, you get `no bar yet for dude`.
+If the dude has not shown a bar yet, you get `no bar yet for dude, it comes after the next turn`.
 
 You can take the brain out of the bar and put it back:
 
@@ -456,7 +456,7 @@ bar is off
 
 Your other Claude settings stay as they were. If you took out a status line of your own, `dude bar off` does not put it back. On the day that you stop using the dude bar, add your copy again.
 
-For now, turn the bar on again with `dude bar on` and `dude bar models on`: Chapter 4 uses both.
+For now, turn all of it on again with `dude bar on`, `dude bar usage on` and `dude bar models on`. Chapter 4 uses the bar and the models.
 
 # Chapter 3: Rules
 
@@ -540,7 +540,7 @@ You do not have to edit the file. Tell the dude in its session what to write:
 The main thing is: ship the demo. Write it in your local as the riley.
 ```
 
-The dude writes it in its own words, so your file can differ a little. The Todo and Rules lines here only show what goes in those sections. Your file has what you told the dude:
+The dude writes it in its own words, so your file can differ a little. You told it only the riley. The lines under Todo and Rules here are examples of what goes in those sections, so your file doesn't have them:
 
 ```
 ## Riley
@@ -578,11 +578,11 @@ To see what is in the file, type this in the session. The `!` at the start runs 
 
 The word after `dude local` is the section that you want to see. With no word after it, `! dude local` prints the whole file. In the session, it is the local of the dude that you are in.
 
-Outside a session, `dude local` prints the nearest local, from the folder that you are in and up. The first line is the path of the file.
+Outside a session, `dude local` looks for a local in the folder that you are in, and then in the folders above it. In `demo` it finds none, because the file is further down, in `.claude/dudes/dude/`. It prints `no local here or above, start one with: dude set KEY WORDS`. To see the local from `demo`, name the dude: `dude dude local`.
 
 ## Eli
 
-Eli checks the form of your global. It comes with duder, so you have it already. Eli reads `~/.claude/CLAUDE.md` and prints one line for each fault. Claude reads that file in every session, so a long or untidy file takes space in every brain. Run Eli each time after you change the file.
+Eli checks the form of your global. It is a gem of its own, `elint`, and it comes with duder, so you have it already. Eli reads `~/.claude/CLAUDE.md` and prints one line for each fault. Claude reads that file in every session, so a long or untidy file takes space in every brain. Run Eli each time after you change the file.
 
 In the shell:
 

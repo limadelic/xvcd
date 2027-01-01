@@ -79,7 +79,7 @@ prose:
     run: dude yolo
   - shows: '%<duder>s'
     run: dude version
-  - shows: no bar yet for dude
+  - shows: no bar yet for dude, it comes after the next turn
     run: mv ~/.claude/dude/bars ~/.claude/dude/barsgone && dude bar on > /dev/null && dude bar
   - shows: another status line is there
     settings: '{"statusLine": {"type": "command", "command": "mine"}}'
