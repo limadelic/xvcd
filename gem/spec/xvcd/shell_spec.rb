@@ -200,6 +200,96 @@ RSpec.describe Xvcd::Shell do
     expect(drain(box)).not_to include '777'
   end
 
+  def run(prompt, form = {})
+    reply = double('reply', done: nil, stream: nil)
+    prompt.call({ 'rows' => '24', 'cols' => '80' }.merge(form), nil, reply)
+  end
+
+  def shell_of(prompt) = prompt.instance_variable_get(:@shell)
+
+  def pid_of(prompt) = shell_of(prompt).instance_variable_get(:@pid)
+
+  def mute_shell(body = "#!/bin/sh\nexec sleep 600\n")
+    ENV['SHELL'] = StandIns.stand_in(ENV['HOME'], 'mute', body)
+  end
+
+  it 'starts a new process on a run with fresh and ends the old one' do
+    mute_shell
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    first = shell_of(prompt)
+    started << first
+    old = pid_of(prompt)
+    run(prompt, 'fresh' => '')
+    started << shell_of(prompt)
+    expect(pid_of(prompt)).not_to eq old
+    expect(first.live?).to be false
+  end
+
+  it 'keeps the same process on a run with no fresh' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    started << shell_of(prompt)
+    old = pid_of(prompt)
+    run(prompt)
+    expect(pid_of(prompt)).to eq old
+  end
+
+  it 'kills a mute shell that ignores HUP and TERM at once on fresh' do
+    mute_shell("#!/bin/sh\ntrap '' HUP TERM\nwhile :; do sleep 1; done\n")
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    first = shell_of(prompt)
+    started << first
+    Timeout.timeout(5) { sleep 0.05 until first.send(:ttys).size > 1 }
+    old = pid_of(prompt)
+    began = clock
+    run(prompt, 'fresh' => '')
+    started << shell_of(prompt)
+    expect(clock - began).to be < 1
+    expect(pid_of(prompt)).not_to eq old
+    expect(first.live?).to be false
+  end
+
+  it 'keeps a shell with a quiet program in it on a run with fresh' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    shell = shell_of(prompt)
+    started << shell
+    old = pid_of(prompt)
+    shell.type("sleep 600\n")
+    Timeout.timeout(5) { sleep 0.05 until shell.busy? }
+    kids = shell.send(:ttys)
+    run(prompt, 'fresh' => '')
+    expect(pid_of(prompt)).to eq old
+    expect(kids.map { gone?(_1) }).to all(be false)
+  end
+
+  it 'keeps a shell at its prompt on a run with fresh' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    shell = shell_of(prompt)
+    started << shell
+    old = pid_of(prompt)
+    Timeout.timeout(5) do
+      sleep 0.05 until shell.instance_variable_get(:@text).size.positive?
+    end
+    run(prompt, 'fresh' => '')
+    expect(pid_of(prompt)).to eq old
+  end
+
+  it 'starts a new process on a run with fresh when the shell is dead' do
+    prompt = Xvcd::Prompt.new
+    run(prompt)
+    shell = shell_of(prompt)
+    started << shell
+    old = pid_of(prompt)
+    shell.stop
+    run(prompt, 'fresh' => '')
+    started << shell_of(prompt)
+    expect(pid_of(prompt)).not_to eq old
+  end
+
   def page(program)
     StandIns.program_in(ENV['HOME'], 'dude', program)
     prompt = Xvcd::Prompt.new

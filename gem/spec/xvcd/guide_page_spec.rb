@@ -44,7 +44,8 @@ RSpec.describe 'the page script of the guide' do
       (async () => {
         await new Promise(done => setTimeout(done, 0));
         #{body}
-      })().then(out => console.log(JSON.stringify(out)));
+      })().then(out => process.stdout.write(JSON.stringify(out) + '\\n',
+        () => process.exit(0)));
     JS
   end
 
@@ -597,6 +598,273 @@ RSpec.describe 'the page script of the guide' do
       expect(sent.count('/here')).to eq(1)
     end
 
+    describe 'a shell that stays silent' do
+      def quiet(body)
+        script = [
+          dom, prelude({}, 'navigate', 200, '#one'), holding_runs,
+          page_with(report(body))
+        ].join("\n")
+        JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
+      end
+
+      def holding_runs
+        <<~JS
+          const realTimeout = globalThis.setTimeout;
+          globalThis.setTimeout = (done, ms, ...rest) => realTimeout(
+            done, ms === 10000 ? 400 : ms === 3000 ? 100 : ms, ...rest
+          );
+          const runs = [];
+          const terms = [];
+          class RecordTerm extends FakeTerm {
+            constructor() {
+              super();
+              this.wrote = [];
+              terms.push(this);
+            }
+            write(bytes) { this.wrote.push(new TextDecoder().decode(bytes)); }
+          }
+          globalThis.Terminal = RecordTerm;
+          globalThis.fetch = (path, init) => {
+            sent.push(path === '/run' ? `${path} ${init.body}` : path);
+            if (path !== '/run') {
+              return Promise.resolve({ status: 204, text: async () => '' });
+            }
+            return new Promise(resolve => {
+              const queue = [];
+              let wake = null;
+              const reader = {
+                read: () => (queue.length
+                  ? Promise.resolve(queue.shift())
+                  : new Promise(done => (wake = done))),
+                cancel: async () => {}
+              };
+              runs.push({
+                answer: status => resolve({
+                  status, body: { getReader: () => reader }, text: async () => ''
+                }),
+                push: chunk => {
+                  if (wake) wake(chunk);
+                  else queue.push(chunk);
+                  wake = null;
+                }
+              });
+            });
+          };
+        JS
+      end
+
+      def gives(n, status) = "runs[#{n}]?.answer(#{status});\n"
+
+      def prints(n, words)
+        "runs[#{n}]?.push({ value: bytesOf('#{words}') });\n"
+      end
+
+      def ends(n) = "runs[#{n}]?.push({ done: true });\n"
+
+      def refused(status, words)
+        <<~JS
+          const holdPut = globalThis.fetch;
+          globalThis.fetch = (path, init) => {
+            if (path !== '/put') return holdPut(path, init);
+            sent.push(path);
+            return Promise.resolve({ status: #{status}, text: async () => '#{words}' });
+          };
+        JS
+      end
+
+      def busy = count('A program has the shell now.')
+
+      def click(line) = "{\n#{clicked(line)}}\n"
+
+      def past = "await wait(500);\n"
+
+      def lost
+        count('I lost the line to your machine. Start me again with xvcd.')
+      end
+
+      def wrote = "terms.map(term => term.wrote.join(''))"
+
+      def fresh(page) = page['runs'].map { |run| run[/fresh=1/] }
+
+      def after_reload(seed, body)
+        script = [
+          dom, prelude(seed, 'reload', 200, '#one'), holding_runs,
+          page_with(report(body))
+        ].join("\n")
+        JSON.parse(Open3.capture2('node', '-', stdin_data: script).first)
+      end
+
+      def throwing(line)
+        <<~JS
+          process.on('unhandledRejection', () => {});
+          {
+            const put = lineOf('#{line}');
+            const after = put.after.bind(put);
+            let thrown = false;
+            put.after = kid => {
+              if (thrown) return after(kid);
+              thrown = true;
+              throw new Error('stuck');
+            };
+            document.getElementById('log').append(put);
+            document.getElementById('shell').fire('click', {
+              target: { closest: sel => (sel === '[data-put]' ? put : null) },
+              stopPropagation() {}
+            });
+          }
+        JS
+      end
+
+      it 'says the lost line once when /run answers and prints nothing' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "return { lost: #{lost} };\n"
+        expect(quiet(body)).to eq('lost' => 1)
+      end
+
+      it 'opens a fresh shell on the next click after a lost one' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          click('dude cat') + pause + gives(1, 200) + pause +
+          "const shown = #{boxes};\n" + prints(1, 'hi') + pause +
+          "return { runs: sent.filter(p => p.startsWith('/run')), " \
+          "boxes: shown, lost: #{lost} };\n"
+        page = quiet(body)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+        expect(page.values_at('boxes', 'lost')).to eq([1, 0])
+      end
+
+      it 'takes the lost note away when a byte comes late' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + prints(0, 'late') + pause +
+          "return { before, lost: #{lost}, boxes: #{boxes}, " \
+          "wrote: #{wrote} };\n"
+        expect(quiet(body)).to eq(
+          'before' => 1, 'lost' => 0, 'boxes' => 1, 'wrote' => ['late']
+        )
+      end
+
+      it 'says the lost line when /run never answers, then sends fresh' do
+        body = click('dude ls') + pause + past +
+          "const before = #{lost};\n" + click('dude cat') + pause +
+          "return { before, runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = quiet(body)
+        expect(page['before']).to eq(1)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'shows the shell and drops the lost note when /run answers late' do
+        body = click('dude ls') + pause + past +
+          "const before = #{lost};\n" + gives(0, 200) + prints(0, 'late') +
+          pause +
+          "return { before, lost: #{lost}, boxes: #{boxes}, " \
+          "wrote: #{wrote} };\n"
+        expect(quiet(body)).to eq(
+          'before' => 1, 'lost' => 0, 'boxes' => 1, 'wrote' => ['late']
+        )
+      end
+
+      it 'keeps one box when the first /run answers after a second click' do
+        body = click('dude ls') + pause + past + click('dude cat') + pause +
+          gives(1, 200) + pause + gives(0, 200) + prints(0, 'first') + pause +
+          "return { boxes: #{boxes}, wrote: #{wrote} };\n"
+        page = quiet(body)
+        expect(page['boxes']).to eq(1)
+        expect(page['wrote'][1]).to eq('')
+      end
+
+      it 'keeps no lost note when a byte comes within the limit' do
+        body = click('dude ls') + pause + gives(0, 200) + prints(0, 'hi') +
+          pause + "return { lost: #{lost} };\n"
+        expect(quiet(body)).to eq('lost' => 0)
+      end
+
+      it 'says the lost line after a click throws, and sends the next put' do
+        body = click('dude ls') + pause + gives(0, 200) + prints(0, 'hi') +
+          pause + throwing('dude cat') + pause +
+          "const lost_now = #{lost};\n" \
+          "const puts = () => sent.filter(path => path === '/put').length;\n" \
+          "const before = puts();\n" +
+          click('dude top') + pause +
+          "return { lost: lost_now, more: puts() - before };\n"
+        expect(quiet(body)).to eq('lost' => 1, 'more' => 1)
+      end
+
+      it 'says the lost line after a reload with no click, then sends fresh' do
+        seen = click('dude ls') + pause + gives(0, 200) +
+          prints(0, 'hi') + pause
+        kept = quiet(seen + "return { kept };\n")['kept']
+        body = pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + click('dude top') + pause +
+          gives(1, 200) + pause +
+          "return { before, runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = after_reload(kept, body)
+        expect(page['before']).to eq(1)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'opens no shell for a late 410 of a shell that was replaced' do
+        hold = <<~JS
+          const holdFetch = globalThis.fetch;
+          let freePut = null;
+          globalThis.fetch = (path, init) => {
+            if (path !== '/put' || freePut) return holdFetch(path, init);
+            sent.push(path);
+            return new Promise(done => (freePut = () => done({ status: 410, text: async () => '' })));
+          };
+        JS
+        body = hold + click('dude ls') + pause + gives(0, 200) + pause +
+          click('dude cat') + pause + gives(1, 200) + pause +
+          "freePut();\n" + pause +
+          "return { runs: sent.filter(p => p.startsWith('/run')).length, " \
+          "boxes: #{boxes} };\n"
+        expect(quiet(body)).to eq('runs' => 2, 'boxes' => 1)
+      end
+
+      it 'says the lost line one time when the stream ends after it' do
+        body = click('dude ls') + pause + gives(0, 200) + past +
+          "const before = #{lost};\n" + ends(0) + pause +
+          "return { before, lost: #{lost}, boxes: #{boxes} };\n"
+        expect(quiet(body)).to eq('before' => 1, 'lost' => 1, 'boxes' => 0)
+      end
+
+      it 'shows one busy note, no lost note, when /put refuses at the limit' do
+        runs = "sent.filter(p => p.startsWith('/run')).length"
+        body = refused(409, 'program') + click('dude ls') + pause +
+          gives(0, 200) + past + "const sentRuns = #{runs};\n" +
+          click('dude cat') + pause +
+          "return { busy: #{busy}, lost: #{lost}, boxes: #{boxes}, " \
+          "more: #{runs} - sentRuns, " \
+          "puts: sent.filter(p => p === '/put').length };\n"
+        expect(quiet(body)).to eq(
+          'busy' => 1, 'lost' => 0, 'boxes' => 1, 'more' => 0, 'puts' => 2
+        )
+      end
+
+      it 'shows the busy note with the old shell after a fresh /run' do
+        body = refused(409, 'program') + click('dude ls') + pause + past +
+          "const before = #{lost};\n" + click('dude cat') + pause +
+          gives(1, 200) + prints(1, 'old') + pause +
+          "return { before, busy: #{busy}, lost: #{lost}, boxes: #{boxes}, " \
+          "runs: sent.filter(p => p.startsWith('/run')), wrote: #{wrote} };\n"
+        page = quiet(body)
+        expect(page.values_at('before', 'busy', 'lost', 'boxes'))
+          .to eq([1, 1, 0, 1])
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+        expect(page['wrote'].last).to eq('old')
+      end
+    end
+
+    def refusing
+      <<~JS
+        sent.length = 0;
+        const sendNow = globalThis.fetch;
+        globalThis.fetch = async (path, init) => {
+          if (path !== '/put') return sendNow(path, init);
+          sent.push(path);
+          return { status: 409, text: async () => 'program' };
+        };
+      JS
+    end
+
     describe 'a refused click on the live box' do
       def prelude(seed, nav, answer, hash)
         super(seed, nav, answer, hash) + <<~JS
@@ -616,24 +884,15 @@ RSpec.describe 'the page script of the guide' do
               this.area = new Element('textarea');
               this.grid = Object.assign(new Element('div'), { className: 'xterm-screen', rect: { top: 900, height: 768 } });
               box.append(this.area, this.grid);
+              box.getBoundingClientRect = () => ({ top: 900, bottom: 1100, height: 200 });
             }
           }
           globalThis.Terminal = ShownTerm;
           Element.prototype.before = function (node) { document.getElementById('log').append(node); };
           Object.defineProperty(Element.prototype, 'previousElementSibling', { get() { return this.parent?.children[this.parent.children.indexOf(this) - 1] ?? null; } });
           document.getElementById('screen').rect = { top: 300, bottom: 866, height: 566 };
-        JS
-      end
-
-      def refusing
-        <<~JS
-          sent.length = 0;
-          const sendNow = globalThis.fetch;
-          globalThis.fetch = async (path, init) => {
-            if (path !== '/put') return sendNow(path, init);
-            sent.push(path);
-            return { status: 409, text: async () => 'program' };
-          };
+          let scrolled = 0;
+          Object.defineProperty(document.getElementById('screen'), 'scrollTop', { get: () => scrolled, set: v => { scrolled = Math.max(0, v); } });
         JS
       end
 
@@ -820,6 +1079,141 @@ RSpec.describe 'the page script of the guide' do
         )
       end
     end
+
+    shared_context 'shell in view helpers' do
+      def prelude(seed, nav, answer, hash)
+        super(seed, nav, answer, hash) + <<~JS
+          globalThis.boxAt = [70, 120];
+          const view = #{scroller};
+          #{text_names}
+          let scrollAt = 0;
+          let cursorAt = 23;
+          Object.defineProperty(view, 'scrollTop', { get: () => scrollAt, set: v => { scrollAt = Math.max(0, v); } });
+          view.clientHeight = 100;
+          const band = (top, bottom) => ({ top: top - view.scrollTop, bottom: bottom - view.scrollTop, height: bottom - top });
+          view.getBoundingClientRect = () => ({ top: 0, bottom: 100, height: 100 });
+          class Placed extends FakeTerm {
+            open(box) {
+              super.open(box);
+              this.buffer.active = { baseY: 0, cursorY: cursorAt, viewportY: 0 };
+              this.grid = Object.assign(new Element('div'), { className: 'xterm-screen' });
+              box.append(this.grid);
+              box.getBoundingClientRect = () => band(...boxAt);
+              this.grid.getBoundingClientRect = () => band(...boxAt);
+              globalThis.placed = this;
+            }
+            onRender(run) { this.render = run; }
+          }
+          globalThis.Terminal = Placed;
+        JS
+      end
+
+      def first = "feed.push({ value: bytesOf('hi') });\n"
+
+      def cursor(row) = "cursorAt = #{row};\n"
+
+      def tap(line, top)
+        <<~JS
+          {
+            const put = lineOf('#{line}');
+            put.getBoundingClientRect = () => band(#{top}, #{top + 10});
+            view.append(put);
+            document.getElementById('shell').fire('click', { target: { closest: sel => (sel === '[data-put]' ? put : null) }, stopPropagation() {} });
+          }
+        JS
+      end
+
+      def boxed(top, bottom) = "boxAt = [#{top}, #{bottom}];\n"
+
+      def scrolled = "await wait(300);\nreturn { top: view.scrollTop };\n"
+    end
+
+    shared_examples 'the shell in view' do
+      it 'scrolls the smallest amount to show the shell after a first click' do
+        body = cursor(2) + look + first + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'scrolls the same after a move on 204' do
+        body = cursor(2) + look + first + boxed(10, 60) +
+          tap('dude ls', 0) + pause +
+          boxed(70, 120) + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'scrolls the same after a refused click on 409' do
+        body = cursor(2) + look + first + boxed(10, 60) +
+          tap('dude ls', 0) + pause +
+          refusing + boxed(70, 120) + tap('dude cat', 60) + pause + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'does not scroll when the shell is in view' do
+        body = look + first + boxed(30, 80) + tap('dude cat', 20) +
+          pause + scrolled
+        expect(visit({}, body)).to eq('top' => 0)
+      end
+
+      it 'brings the row of the cursor into view when the shell is too high' do
+        body = look + first + boxed(70, 220) + tap('dude cat', 60) +
+          pause + scrolled
+        expect(visit({}, body)).to eq('top' => 128)
+      end
+
+      it 'does not scroll when a reload brings the shell back' do
+        before = look + first + tap('dude cat', 60) + pause
+        check = look + <<~JS
+          await wait(300);
+          const boxes = [view, document.getElementById('log')].reduce((all, el) => all + el.querySelectorAll('.live_shell').length, 0);
+          return { boxes, top: view.scrollTop };
+        JS
+        expect(reloaded(before, check)).to eq('boxes' => 1, 'top' => 0)
+      end
+    end
+
+    describe 'the shell in view in light' do
+      include_context 'shell in view helpers'
+
+      let(:look) { light }
+
+      def scroller = "document.querySelectorAll('#book > .page[id] > .text')[0]"
+
+      def text_names
+        <<~JS
+          view.names.add('text');
+          Element.prototype.closest = function (sel) {
+            for (let el = this; el; el = el.parent) if (sel === '.text' && el.names.has('text')) return el;
+            return null;
+          };
+        JS
+      end
+
+      it_behaves_like 'the shell in view'
+    end
+
+    describe 'the shell in view in Matrix' do
+      include_context 'shell in view helpers'
+
+      let(:look) { matrix }
+
+      def scroller = "document.getElementById('screen')"
+
+      def text_names = ''
+
+      it_behaves_like 'the shell in view'
+
+      it 'keeps a shell that fits whole in view when the terminal draws' do
+        body = look + first + boxed(70, 120) + tap('dude cat', 60) + pause +
+          "placed.render();\n" + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+
+      it 'brings the whole shell into view on a draw with the shell out' do
+        body = look + first + boxed(70, 120) + tap('dude cat', 60) + pause +
+          "view.scrollTop = 0;\nplaced.render();\n" + scrolled
+        expect(visit({}, body)).to eq('top' => 20)
+      end
+    end
   end
 
   def frame
@@ -840,7 +1234,8 @@ RSpec.describe 'the page script of the guide' do
           attachCustomKeyEventHandler() {}
           open(box) {
             this.area = new Element('textarea');
-            this.grid = Object.assign(new Element('div'), { className: 'xterm-screen' });
+            this.grid = Object.assign(new Element('div'), { className: 'xterm-screen', rect: { top: 100, height: 768 } });
+            box.getBoundingClientRect = () => this.grid.getBoundingClientRect();
             box.append(this.area, this.grid);
           }
           write() {}

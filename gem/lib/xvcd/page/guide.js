@@ -867,7 +867,7 @@ function termWire(post, { term, size, box }, lost) {
     finger.close();
     term.dispose();
   };
-  return { keys, fit, close, show: row.key };
+  return { keys, fit, close, show: row.show };
 }
 
 const ROW_GAP = 8;
@@ -886,17 +886,41 @@ function rowShift(term, box, screen) {
   return low > 0 ? low : 0;
 }
 
+function fits(box, view) {
+  return box.getBoundingClientRect().height <= view.getBoundingClientRect().height;
+}
+
+function wholeShift(box, spot, view) {
+  const frame = view.getBoundingClientRect();
+  if (!frame.height) return 0;
+  const shell = box.getBoundingClientRect();
+  const line = spot.getBoundingClientRect();
+  const head = shell.bottom - line.top <= frame.height ? line.top : shell.top;
+  if (head < frame.top) return head - frame.top;
+  return Math.max(0, shell.bottom - frame.bottom);
+}
+
 function rowFollow(term, box) {
   const screen = document.getElementById('screen');
   let away = false;
   let moved = false;
+  const along = () => {
+    const shift = rowShift(term, box, screen);
+    return shift && fits(box, screen) ? wholeShift(box, box, screen) : shift;
+  };
   const pull = () => {
-    if (!away && box.contains(document.activeElement)) screen.scrollTop += rowShift(term, box, screen);
+    if (!away && box.contains(document.activeElement)) screen.scrollTop += along();
   };
   const key = () => {
     away = false;
     moved = false;
-    screen.scrollTop += rowShift(term, box, screen);
+    screen.scrollTop += along();
+  };
+  const show = spot => {
+    away = false;
+    moved = false;
+    const view = box.closest('.text') ?? screen;
+    view.scrollTop += fits(box, view) ? wholeShift(box, spot, view) : rowShift(term, box, view);
   };
   const wheel = () => {
     moved = true;
@@ -912,7 +936,7 @@ function rowFollow(term, box) {
     screen.removeEventListener('touchmove', wheel);
     screen.removeEventListener('scroll', scroll);
   };
-  return { pull, key, close };
+  return { pull, key, show, close };
 }
 function fingerRoom(term, down) {
   const { viewportY, baseY } = term.buffer.active;
@@ -1027,6 +1051,7 @@ const BUSY_LINE = {
 const plain = line => /^[\x20-\x7e]*$/.test(line) && line.length <= 500;
 const LOST = 'I lost the line to your machine. Start me again with xvcd.';
 const TAKEN = 'Another tab has the shell now. Click a line to bring it here.';
+const SILENT = 10000;
 
 const BOX = 'dude_box';
 const keepBox = line => {
@@ -1066,8 +1091,15 @@ function liveShell(send, log, lost, back) {
   };
   const shut = cur => {
     if (now === cur) now = null;
+    clearTimeout(cur.clock);
+    if (note === cur.lag) hush();
     if (cur.wire) cur.wire.close();
     else cur.term?.dispose();
+  };
+  const heard = cur => {
+    clearTimeout(cur.clock);
+    cur.silent = false;
+    if (note === cur.lag) hush();
   };
   const leave = cur => {
     if (cur.box.contains(document.activeElement)) back();
@@ -1131,12 +1163,13 @@ function liveShell(send, log, lost, back) {
     hush();
     note = Object.assign(document.createElement('p'), { className: 'say', textContent: words });
     spot.after(note);
+    return note;
   };
   const busyWords = got => (Object.hasOwn(BUSY_LINE, got.text) ? BUSY_LINE[got.text] : got.text);
   const reveal = (cur, job) => {
     keepBox(job.line);
     cur.term.focus();
-    cur.wire.show();
+    cur.wire.show(job.spot);
   };
   const land = async (cur, job, got) => {
     if (got.status === 204) {
@@ -1144,6 +1177,7 @@ function liveShell(send, log, lost, back) {
       reveal(cur, job);
       if (job.press && (await post('/keys', { keys: '\r' })) !== 204) fail(cur);
     } else if (got.status === 409) {
+      heard(cur);
       noteAt(job.spot, busyWords(got));
       note.after(cur.box);
       reveal(cur, job);
@@ -1152,6 +1186,7 @@ function liveShell(send, log, lost, back) {
   };
   const deliver = async (job, cur, again) => {
     const got = await putLine(job.line);
+    if (now && now !== cur) return;
     if (got.status !== 410 && now !== cur) return;
     if (got.status !== 410) return land(cur, job, got);
     if (again) return fail(cur);
@@ -1160,40 +1195,65 @@ function liveShell(send, log, lost, back) {
     cur.box.remove();
     return open(job, true);
   };
-  const open = async (job, again = false) => {
-    const box = Object.assign(document.createElement('div'), { className: 'live_shell' });
-    job.spot.after(box);
-    const cur = { box, term: null, wire: null };
-    let reader = null;
-    const lose = () => reader?.cancel().catch(() => {});
-    now = cur;
+  const cancel = cur => cur.reader?.cancel().catch(() => {});
+  const quit = cur => {
+    cancel(cur);
+    gone(cur);
+  };
+  const run = async (cur, job, again, fresh) => {
     try {
-      const view = termOpen(await termLoad(), { font: fontOf(), box });
+      const xterm = await termLoad();
+      if (now !== cur) return;
+      const view = termOpen(xterm, { font: fontOf(), box: cur.box });
       cur.term = view.term;
       view.size.fit();
-      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols, ...(job.back && { living: 1 }) }));
+      const res = await send('/run', new URLSearchParams({ rows: 24, cols: view.term.cols, ...(job.back && { living: 1 }), ...(fresh && { fresh: 1 }) }));
+      if (now !== cur) return res.body?.cancel().catch(() => {});
       if (res.status === 204) return gone(cur);
       if (res.status !== 200) return fail(cur);
       keepBox(job.line);
-      reader = res.body.getReader();
-      cur.wire = termWire(post, view, lose);
-      if (!job.back) view.term.focus();
+      cur.reader = res.body.getReader();
+      cur.wire = termWire(post, view, () => cancel(cur));
+      if (!job.back) {
+        view.term.focus();
+        cur.wire.show(job.spot);
+      }
       const ready = settle();
       let closed = false;
-      termPour(reader, bytes => {
+      termPour(cur.reader, bytes => {
+        if (now !== cur) return;
+        heard(cur);
         view.term.write(bytes);
         ready.write();
-      }).then(end => ended(cur, end), () => fail(cur)).finally(() => (closed = true));
+      }).then(end => now === cur && ended(cur, end), () => now === cur && fail(cur)).finally(() => (closed = true));
       await ready.done;
       if (job === last && !closed) await deliver(job, cur, again);
     } catch (e) {
-      fail(cur);
+      if (now === cur) fail(cur);
     }
+  };
+  const open = (job, again = false, fresh = false) => {
+    const box = Object.assign(document.createElement('div'), { className: 'live_shell' });
+    job.spot.after(box);
+    const cur = { box, term: null, wire: null, reader: null, lag: null, silent: false, clock: null };
+    now = cur;
+    const lagged = new Promise(free => {
+      cur.clock = setTimeout(() => {
+        cur.silent = true;
+        if (!last || job === last) cur.lag = noteAt(job.spot, lost);
+        free();
+      }, SILENT);
+    });
+    return Promise.race([lagged, run(cur, job, again, fresh)]);
   };
   const go = async job => {
     if (job !== last) return;
     const cur = now;
     if (!cur) return open(job);
+    if (cur.silent) {
+      quit(cur);
+      return open(job, false, true);
+    }
     return deliver(job, cur, false);
   };
   const at = (spot, line, press = false) => {
@@ -1201,11 +1261,11 @@ function liveShell(send, log, lost, back) {
     const job = { spot, line, press };
     if (!plain(line)) return noteAt(spot, PLAIN);
     last = job;
-    queue = queue.then(() => go(job));
+    queue = queue.then(() => go(job)).catch(() => noteAt(spot, lost));
     return queue;
   };
   const reopen = (spot, line) => {
-    queue = queue.then(() => open({ spot, line, press: false, back: true }));
+    queue = queue.then(() => open({ spot, line, press: false, back: true })).catch(() => noteAt(spot, lost));
   };
   return { at, reopen };
 }

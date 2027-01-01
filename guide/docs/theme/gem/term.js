@@ -153,6 +153,6 @@ function termWire(post, { term, size, box }, lost) {
     finger.close();
     term.dispose();
   };
-  return { keys, fit, close, show: row.key };
+  return { keys, fit, close, show: row.show };
 }
 
