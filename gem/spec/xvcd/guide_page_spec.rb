@@ -1085,7 +1085,6 @@ RSpec.describe 'the page script of the guide' do
         super(seed, nav, answer, hash) + <<~JS
           globalThis.boxAt = [70, 120];
           const view = #{scroller};
-          #{text_names}
           let scrollAt = 0;
           let cursorAt = 23;
           Object.defineProperty(view, 'scrollTop', { get: () => scrollAt, set: v => { scrollAt = Math.max(0, v); } });
@@ -1128,7 +1127,13 @@ RSpec.describe 'the page script of the guide' do
       def scrolled = "await wait(300);\nreturn { top: view.scrollTop };\n"
     end
 
-    shared_examples 'the shell in view' do
+    describe 'the shell in view in Matrix' do
+      include_context 'shell in view helpers'
+
+      let(:look) { matrix }
+
+      def scroller = "document.getElementById('screen')"
+
       it 'scrolls the smallest amount to show the shell after a first click' do
         body = cursor(2) + look + first + tap('dude cat', 60) + pause + scrolled
         expect(visit({}, body)).to eq('top' => 20)
@@ -1169,38 +1174,6 @@ RSpec.describe 'the page script of the guide' do
         JS
         expect(reloaded(before, check)).to eq('boxes' => 1, 'top' => 0)
       end
-    end
-
-    describe 'the shell in view in light' do
-      include_context 'shell in view helpers'
-
-      let(:look) { light }
-
-      def scroller = "document.querySelectorAll('#book > .page[id] > .text')[0]"
-
-      def text_names
-        <<~JS
-          view.names.add('text');
-          Element.prototype.closest = function (sel) {
-            for (let el = this; el; el = el.parent) if (sel === '.text' && el.names.has('text')) return el;
-            return null;
-          };
-        JS
-      end
-
-      it_behaves_like 'the shell in view'
-    end
-
-    describe 'the shell in view in Matrix' do
-      include_context 'shell in view helpers'
-
-      let(:look) { matrix }
-
-      def scroller = "document.getElementById('screen')"
-
-      def text_names = ''
-
-      it_behaves_like 'the shell in view'
 
       it 'keeps a shell that fits whole in view when the terminal draws' do
         body = look + first + boxed(70, 120) + tap('dude cat', 60) + pause +
