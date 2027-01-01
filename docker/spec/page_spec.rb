@@ -1,15 +1,10 @@
 require 'open3'
 require 'timeout'
-require_relative 'support/client'
-require_relative 'support/image'
-
-PORT = 1999
-ORIGIN = "http://127.0.0.1:#{PORT}".freeze
-LINK = %r{http://127\.0\.0\.1:#{PORT}/\S+}
-NET_LINE = 'The book comes from the internet. Connect, then run xvcd again.'
-AGAIN = 'Open it again at'
+require_relative 'support/page_helpers'
 
 RSpec.describe 'xvcd --container' do
+  include PageHelpers
+
   before { @ids, @volumes = [], [] }
 
   after do |example|
@@ -115,7 +110,7 @@ RSpec.describe 'xvcd --container' do
     end
   end
 
-  it 'ends with 0 in under 10 seconds on Ctrl-C' do
+  it 'ends with 0 in under 10 seconds on INT' do
     with_folder(1234, 1234) do |dir|
       id = boot(dir, 'ctrlc')
       link_of(id)
@@ -174,87 +169,5 @@ RSpec.describe 'xvcd --container' do
       limit = [sleep_ends, last_close + 60].max + 20 - now
       expect(Timeout.timeout(limit) { wait_for(id) }).to eq 0
     end
-  end
-
-  def now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-
-  def volume_of(tag) = "xvcd-page-#{Process.pid}-#{tag}"
-
-  def boot(folder, tag, publish: true, flags: [])
-    @volumes << volume_of(tag)
-    out, err, status = Open3.capture3(
-      *run_args(folder, tag, publish, flags)
-    )
-    expect(status).to be_success, err
-    out.strip.tap { @ids << _1 }
-  end
-
-  def run_args(folder, tag, publish, flags)
-    [
-      'docker', 'run', '-d', '--init', *publish_flags(publish), *flags,
-      '-v', "#{folder}:/work",
-      '-v', "#{volume_of(tag)}:/home/reader/.claude",
-      IMAGE
-    ]
-  end
-
-  def publish_flags(publish)
-    publish ? ['-p', "127.0.0.1:#{PORT}:#{PORT}"] : []
-  end
-
-  def clean(id)
-    Open3.capture2e('docker', 'stop', id)
-    Open3.capture2e('docker', 'container', 'remove', id)
-  end
-
-  def show(ids)
-    ids.each { puts visible(logs(_1)) }
-  end
-
-  def visible(text) = text.lines.reject { _1.include?('token=') }.join
-
-  def logs(id) = Open3.capture2e('docker', 'logs', id).first
-
-  def link_of(id)
-    Timeout.timeout(120) { wait_log(id, 'link') { _1[LINK] } }
-  end
-
-  def wait_again(id)
-    Timeout.timeout(100) do
-      wait_log(id, 'again line') { _1[/#{AGAIN} (\S+)/, 1] }
-    end
-  end
-
-  def wait_log(id, what, &find)
-    loop do
-      found = look(id, what, &find)
-      return found if found
-
-      sleep 0.2
-    end
-  end
-
-  def look(id, what)
-    alive, text = running?(id), logs(id)
-    found = yield text
-    return found if found
-
-    raise "no #{what}, container stopped:\n#{visible(text)}" unless alive
-  end
-
-  def wait_for(id) = Open3.capture2('docker', 'wait', id).first.to_i
-
-  def exit_of(id)
-    Open3.capture2('docker', 'inspect', '-f', '{{.State.ExitCode}}', id)
-      .first.to_i
-  end
-
-  def running?(id)
-    Open3.capture2('docker', 'inspect', '-f', '{{.State.Running}}', id)
-      .first.strip == 'true'
-  end
-
-  def volume?(name)
-    Open3.capture2e('docker', 'volume', 'inspect', name).last.success?
   end
 end

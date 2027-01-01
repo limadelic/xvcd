@@ -196,3 +196,29 @@ RSpec.describe 'the container switch of xvcd' do
     expect(Xvcd::Server).not_to have_received(:new)
   end
 end
+
+RSpec.describe 'the socket of xvcd without the switch' do
+  include MadeUpPages
+
+  let(:source) { double(call: { line: nil }) }
+  let(:pages) { Xvcd::Pages.new(made_up_pages) }
+  let(:opener) { double(call: nil) }
+  let(:bound) { Queue.new }
+
+  before do
+    allow($stdout).to receive(:puts)
+    allow(TCPServer).to receive(:new).and_wrap_original do |make, *args|
+      make.call(*args).tap { bound << _1 }
+    end
+  end
+
+  it 'binds the socket to 127.0.0.1 only' do
+    run = Thread.new do
+      Xvcd::Command.new([], source: source, opener: opener, pages: pages).call
+    end
+    door = Timeout.timeout(10) { bound.pop }
+    expect(door.local_address.ip_address).to eq '127.0.0.1'
+  ensure
+    run&.kill&.join
+  end
+end
