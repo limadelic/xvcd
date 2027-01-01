@@ -3,6 +3,7 @@ module Xvcd
     QUIET = 0.1
     START = 5
     SETTLE = 2
+    PULSE = 0.25
 
     def busy? = foreground != @pid
 
@@ -10,10 +11,9 @@ module Xvcd
 
     def settle
       ready
-      return unless @interrupted
-
-      limit = @interrupted + SETTLE
-      sleep Run::STEP until quiet? || now > limit || @ending
+      until_first
+      ready
+      settle_interrupt
     end
 
     def program = fore_claude? ? 'claude' : 'program'
@@ -21,12 +21,23 @@ module Xvcd
     def ready
       return true if @ready
 
-      limit = @born + START
+      limit = (@first || @born) + START
       sleep Run::STEP until (@ready = quiet?) || now > limit || @ending
       @ready
     end
 
     private
+
+    def until_first
+      sleep PULSE until @first || @ending || busy? || !live?
+    end
+
+    def settle_interrupt
+      return unless @interrupted
+
+      limit = @interrupted + SETTLE
+      sleep Run::STEP until quiet? || now > limit || @ending
+    end
 
     def quiet? = @heard && now - @heard >= QUIET && foreground == @pid
 

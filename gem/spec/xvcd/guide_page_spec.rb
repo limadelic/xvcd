@@ -672,11 +672,24 @@ RSpec.describe 'the page script of the guide' do
         JS
       end
 
+      def unanswered
+        <<~JS
+          const holdPut = globalThis.fetch;
+          globalThis.fetch = (path, init) => {
+            if (path !== '/put') return holdPut(path, init);
+            sent.push(path);
+            return new Promise(() => {});
+          };
+        JS
+      end
+
       def busy = count('A program has the shell now.')
 
       def click(line) = "{\n#{clicked(line)}}\n"
 
       def past = "await wait(500);\n"
+
+      def soon = "await wait(100);\n"
 
       def lost
         count('I lost the line to your machine. Start me again with xvcd.')
@@ -850,6 +863,41 @@ RSpec.describe 'the page script of the guide' do
           .to eq([1, 1, 0, 1])
         expect(fresh(page)).to eq([nil, 'fresh=1'])
         expect(page['wrote'].last).to eq('old')
+      end
+
+      it 'says one lost line when /put never answers, then sends fresh' do
+        body = unanswered + click('dude ls') + pause + gives(0, 200) +
+          past + "const before = #{lost};\n" + click('dude cat') + pause +
+          "return { before, runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = quiet(body)
+        expect(page['before']).to eq(1)
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'moves the lost line to the second click, fresh on the third' do
+        body = unanswered + click('dude ls') + soon + gives(0, 200) +
+          click('dude cat') + past +
+          "const kids = document.getElementById('log').children;\n" \
+          "const note = kids.find(kid => kid.textContent" \
+          ".includes('I lost the line to your machine'));\n" \
+          "const after = kids[kids.indexOf(note) - 1]?.dataset.put;\n" \
+          "const before = #{lost};\n" + click('dude top') + pause +
+          "return { before, after, " \
+          "runs: sent.filter(p => p.startsWith('/run')) };\n"
+        page = quiet(body)
+        expect(page.values_at('before', 'after')).to eq([1, 'dude cat'])
+        expect(fresh(page)).to eq([nil, 'fresh=1'])
+      end
+
+      it 'takes the lost line away when the shell prints after it' do
+        body = unanswered + click('dude ls') + soon + gives(0, 200) +
+          click('dude cat') + past + "const before = #{lost};\n" +
+          prints(0, 'late') + pause +
+          "return { before, lost: #{lost}, boxes: #{boxes}, " \
+          "wrote: #{wrote} };\n"
+        expect(quiet(body)).to eq(
+          'before' => 1, 'lost' => 0, 'boxes' => 1, 'wrote' => ['late']
+        )
       end
     end
 

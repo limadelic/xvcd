@@ -6,6 +6,7 @@ module Xvcd
 
     def keep(text)
       @heard = now
+      @first ||= now
       @text = from_line(@text + text.b)
     end
 

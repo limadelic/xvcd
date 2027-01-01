@@ -12,8 +12,7 @@ module Xvcd
 
     def put(form)
       text = Line.new(form['line']).text
-      shell = live
-      shell.settle
+      shell = settled(live)
       raise Reject.new(409, shell.program) if shell.busy?
 
       shell.type("\x15#{text}")
@@ -29,6 +28,13 @@ module Xvcd
       raise Reject, 410 unless @shell&.live?
 
       @shell
+    end
+
+    def settled(shell)
+      shell.settle
+      raise Reject, 410 unless shell.live?
+
+      shell
     end
   end
 end
